@@ -1,0 +1,4042 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>कक्षा 10 बायो-डायग्राम लैब (NCERT Ch. 5, 6, 7) | Gyanu AI by Rishi Sir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #06101f;
+    --panel-bg: #0f172a;
+    --primary: #1e3a8a;
+    --teal: #0f766e;
+    --accent: #f97316;
+    --gold: #fde047;
+    --sky: #38bdf8;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --header-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+  }
+
+  /* ANTI-COPY & ANTI-PRINT PROTECTION */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  @media print {
+    body { display: none !important; }
+  }
+
+  input {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-dark);
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ================= TOP HEADER ================= */
+  #topHeader {
+    background: var(--header-grad);
+    padding: 6px 9px;
+    border-bottom: 1.5px solid rgba(253, 224, 71, 0.48);
+    z-index: 25;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+  }
+
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .owl-logo {
+    width: 36px;
+    height: 36px;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 2px;
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  }
+
+  .owl-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .brand-text {
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.67rem;
+    color: #fef08a;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .star-pill {
+    background: rgba(250, 204, 21, 0.22);
+    border: 1.5px solid #facc15;
+    color: #fef08a;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .streak-pill {
+    background: rgba(249, 115, 22, 0.34);
+    border: 1.5px solid #fb923c;
+    color: #ffedd5;
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    white-space: nowrap;
+    display: none;
+  }
+  .streak-pill.show { display: inline-flex; align-items: center; gap: 2px; }
+
+  .hdr-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 9px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  .hdr-btn:hover { background: rgba(255, 255, 255, 0.28); }
+  .hdr-btn.intro-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: #fde047; }
+  .hdr-btn.wa-btn-top { background: linear-gradient(135deg, #25D366, #16a34a); border: none; }
+  .hdr-btn.muted-on { background: rgba(239, 68, 68, 0.35); border-color: #fca5a5; }
+
+  /* Navigation Strips */
+  .nav-strips {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .mode-btn {
+    background: rgba(15, 23, 42, 0.68);
+    color: #cbd5e1;
+    border: 1.2px solid rgba(56, 189, 248, 0.35);
+    padding: 5px 4px;
+    border-radius: 8px;
+    font-size: 0.69rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mode-btn.active {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  }
+
+  .mode-tools {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mode-tools::-webkit-scrollbar { display: none; }
+
+  .mini-tool {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    color: #fef08a;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .mini-tool.active {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #86efac;
+  }
+
+  .mini-tool.hint-tool {
+    background: rgba(249, 115, 22, 0.28);
+    border-color: #fb923c;
+    color: #fed7aa;
+  }
+
+  .diagrams-scroll {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .diagrams-scroll::-webkit-scrollbar { display: none; }
+
+  .diag-btn {
+    flex-shrink: 0;
+    background: rgba(15, 23, 42, 0.62);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .diag-btn.active {
+    background: linear-gradient(135deg, #f97316, #facc15);
+    color: #0f172a;
+    border-color: #ffffff;
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.55);
+  }
+
+  .diag-btn.done-diag::after {
+    content: " ✓";
+    color: #4ade80;
+    font-weight: 900;
+  }
+  .diag-btn.active.done-diag::after { color: #14532d; }
+
+  /* ================= BANNER & PROGRESS BAR ================= */
+  #voiceBanner {
+    background: rgba(11, 19, 43, 0.96);
+    color: var(--gold);
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 31px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 3.5px;
+    background: rgba(56, 189, 248, 0.2);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #fde047, #f97316);
+    transition: width 0.35s ease;
+  }
+
+  .skip-peek-btn {
+    background: #f97316;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* ================= MAIN STAGE (DIAGRAM SVG OR MATCH ARENA) ================= */
+  #stageContainer {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #132544 0%, #06101f 100%);
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+  }
+  #stageContainer.panning { cursor: grabbing; }
+
+  #bioSvg {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  #confettiCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  /* Floating Zoom Controls */
+  .zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 18;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1.5px solid rgba(56, 189, 248, 0.5);
+    border-radius: 14px;
+    padding: 5px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  }
+
+  .z-ctrl-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(30, 58, 138, 0.75);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .z-ctrl-btn:active { transform: scale(0.93); }
+  .z-ctrl-btn:hover { background: #2563eb; }
+  .z-ctrl-btn.reset-btn { background: rgba(249, 115, 22, 0.85); font-size: 0.78rem; }
+
+  .zoom-level-badge {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #fde047;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  #comboToast {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: linear-gradient(135deg, #f97316, #eab308);
+    color: #0f172a;
+    border: 2px solid #ffffff;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    box-shadow: 0 8px 22px rgba(249, 115, 22, 0.6);
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  #comboToast.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .map-hud-pill {
+    position: absolute;
+    bottom: 7px;
+    left: 8px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #bae6fd;
+    font-size: 0.67rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  #chapterTag {
+    position: absolute;
+    bottom: 7px;
+    right: 8px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #94a3b8;
+    font-size: 0.63rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* SVG Pointer Slots */
+  .slot-box {
+    cursor: pointer;
+    transition: fill 0.2s, stroke 0.2s;
+  }
+  .slot-box.hint-glow {
+    animation: slotPulse 0.85s ease-in-out infinite alternate;
+  }
+  @keyframes slotPulse {
+    from { fill: rgba(250, 204, 21, 0.25); stroke: #fde047; stroke-width: 2; }
+    to { fill: rgba(249, 115, 22, 0.65); stroke: #ffffff; stroke-width: 3; }
+  }
+
+  /* Match Arena Container (Mode 4) */
+  #matchArenaBox {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 10px 12px 18px;
+    display: none;
+    touch-action: pan-y;
+    cursor: default;
+  }
+  #matchArenaBox.active { display: block; }
+
+  .match-grid {
+    max-width: 780px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .match-col-title {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #7dd3fc;
+    text-align: center;
+    padding: 4px;
+    background: rgba(15, 23, 42, 0.75);
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .match-card {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1.6px solid rgba(56, 189, 248, 0.5);
+    border-radius: 11px;
+    padding: 9px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #f8fafc;
+    cursor: pointer;
+    text-align: center;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3;
+    transition: all 0.16s;
+  }
+
+  .match-card:hover:not(.matched) { border-color: #fde047; background: rgba(30, 58, 138, 0.65); }
+  .match-card.selected { border-color: #fde047; background: rgba(249, 115, 22, 0.35); box-shadow: 0 0 12px rgba(253, 224, 71, 0.6); }
+  .match-card.matched { border-color: #4ade80; background: rgba(22, 163, 74, 0.32); color: #bbf7d0; cursor: default; }
+  .match-card.wrong-shake { border-color: #ef4444; background: rgba(220, 38, 38, 0.45); }
+
+  /* ================= BOTTOM INTERACTIVE PANEL ================= */
+  #bottomPanel {
+    height: 112px;
+    background: #0b1324;
+    border-top: 2px solid var(--gold);
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-shrink: 0;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+
+  .tray-search-box {
+    min-width: 82px;
+    max-width: 82px;
+    height: 92px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1.4px solid rgba(253, 224, 71, 0.45);
+    border-radius: 12px;
+    padding: 6px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .tray-search-input {
+    width: 100%;
+    padding: 5px 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .label-chip {
+    min-width: 112px;
+    max-width: 145px;
+    height: 92px;
+    background: linear-gradient(155deg, rgba(30, 58, 138, 0.65), rgba(15, 23, 42, 0.95));
+    border: 1.6px solid rgba(56, 189, 248, 0.7);
+    border-radius: 12px;
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    cursor: grab;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .label-chip.selected-piece {
+    border-color: #fde047;
+    background: linear-gradient(155deg, rgba(250, 204, 21, 0.3), rgba(249, 115, 22, 0.25));
+    box-shadow: 0 0 14px rgba(253, 224, 71, 0.75);
+    transform: translateY(-3px);
+  }
+
+  .label-chip .chip-tag {
+    font-size: 0.6rem;
+    font-weight: 800;
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.16);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .label-chip .chip-name {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.22;
+  }
+
+  .peek-msg {
+    width: 100%;
+    text-align: center;
+    color: #fde047;
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Explore Board Card */
+  .fact-card-strip {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.92));
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    border-radius: 14px;
+    padding: 7px 12px;
+    overflow: hidden;
+  }
+
+  .fact-main { flex: 1; min-width: 0; }
+  .fact-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .fact-state-name { font-size: 0.9rem; font-weight: 800; color: #fde047; }
+  .fact-cap-pill {
+    background: rgba(34, 197, 94, 0.22);
+    border: 1px solid #4ade80;
+    color: #bbf7d0;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+  .fact-body {
+    font-size: 0.76rem;
+    color: #e2e8f0;
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .fact-speak-btn {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #ffffff;
+    border: none;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Quiz Strip */
+  .quiz-strip {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(15, 23, 42, 0.92));
+    border: 1.5px solid rgba(167, 139, 250, 0.65);
+    border-radius: 14px;
+    padding: 8px 12px;
+  }
+  .quiz-q-col { flex: 1; min-width: 0; }
+  .quiz-meta { font-size: 0.68rem; font-weight: 800; color: #c4b5fd; margin-bottom: 2px; }
+  .quiz-prompt { font-size: 0.84rem; font-weight: 800; color: #ffffff; line-height: 1.34; }
+
+  /* Drag Ghost Pill */
+  #dragGhost {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    display: none;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #f97316, #eab308);
+    color: #0f172a;
+    border: 2px solid #ffffff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+  }
+
+  /* ================= FOOTER ================= */
+  #footerBar {
+    height: 23px;
+    background: #040814;
+    color: #94a3b8;
+    font-size: 0.66rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid rgba(253, 224, 71, 0.25);
+    flex-shrink: 0;
+  }
+
+  /* ================= MODALS & OVERLAYS ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 14, 32, 0.86);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 88vh;
+    overflow-y: auto;
+    color: #f8fafc;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+    text-align: center;
+  }
+  .modal-card.wide-card { max-width: 530px; text-align: left; }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  }
+  .modal-head h2 { font-size: 1.05rem; color: var(--gold); font-weight: 800; }
+
+  .close-x {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .start-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #1e3a8a 0%, #06101f 75%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 95;
+    text-align: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .start-box {
+    background: rgba(15, 23, 42, 0.92);
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 20px 18px;
+    width: 100%;
+    max-width: 470px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .start-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    margin: 0 auto 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .start-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .start-box h1 { font-size: 1.26rem; color: var(--gold); font-weight: 800; line-height: 1.3; }
+  .start-box h2 { font-size: 0.83rem; color: #93c5fd; font-weight: 700; margin: 4px 0 10px; }
+
+  .name-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    margin-bottom: 10px;
+  }
+
+  .start-guide {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 0.78rem;
+    line-height: 1.52;
+    margin-bottom: 12px;
+    color: #e2e8f0;
+  }
+
+  .cta-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #ffffff;
+    border: 2px solid #bbf7d0;
+    padding: 12px 20px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+  }
+
+  .cert-banner {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.5), rgba(15, 118, 110, 0.35));
+    border: 1.5px dashed var(--gold);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .report-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 10px 0;
+  }
+
+  .r-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(148,163,184,0.3);
+    border-radius: 11px;
+    padding: 8px 4px;
+  }
+  .r-stat strong { display: block; font-size: 1.02rem; color: var(--gold); }
+  .r-stat span { font-size: 0.65rem; color: #cbd5e1; font-weight: 700; }
+
+  .hint-list-box {
+    background: rgba(249, 115, 22, 0.14);
+    border: 1px solid rgba(249, 115, 22, 0.45);
+    border-radius: 12px;
+    padding: 9px;
+    font-size: 0.76rem;
+    color: #fed7aa;
+    text-align: left;
+    margin-bottom: 10px;
+  }
+
+  .modal-btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .m-btn {
+    flex: 1;
+    min-width: 105px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: #ffffff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .m-btn.blue { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+  .m-btn.orange { background: linear-gradient(135deg, #ea580c, #f97316); }
+  .m-btn.green { background: linear-gradient(135deg, #16a34a, #25D366); }
+  .m-btn.red { background: #dc2626; flex: 0.5; }
+
+  .intro-box {
+    background: rgba(255,255,255,0.06);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #e2e8f0;
+  }
+  .intro-box ol { margin: 6px 0 6px 18px; }
+
+  /* Lock Screen */
+  .lock-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 24px;
+    text-align: center;
+  }
+  .lock-card {
+    background: #1e293b;
+    border: 2px solid #ef4444;
+    border-radius: 22px;
+    padding: 32px 24px;
+    max-width: 480px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+  }
+  .lock-card h1 { color: #f87171; font-size: 1.4rem; margin-bottom: 10px; }
+  .lock-card p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 12px; }
+
+  @media (max-width: 520px) {
+    .brand-title { font-size: 0.8rem; }
+    .hdr-btn { padding: 4px 6px; font-size: 0.66rem; }
+    .mode-btn { font-size: 0.64rem; padding: 5px 2px; }
+    #bottomPanel { height: 106px; }
+    .match-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="topHeader">
+  <div class="brand-row">
+    <div class="brand-left">
+      <div class="owl-logo" title="Gyanu AI by Rishi Sir">
+        <img src="channels4_profile (1).jpg" alt="Gyanu AI" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%231e3a8a%22/><text x=%2260%22 y=%2260%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2217%22 fill=%22%23fde047%22 text-anchor=%22middle%22>Gyanu AI</text><text x=%2260%22 y=%2280%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2211%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>By Rishi Sir</text></svg>';" />
+      </div>
+      <div class="brand-text">
+        <div class="brand-title" id="hdrBrandTitle">🧬 कक्षा 10 बायो-डायग्राम लैब (NCERT Ch. 5–7)</div>
+        <div class="brand-sub" id="studentTag" onclick="openNameModal()">👋 स्वागत है, विद्यार्थी! (नाम बदलें)</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="streak-pill" id="streakBadge">🔥 0x</div>
+      <div class="star-pill" id="starCounter">⭐ 0</div>
+      <button class="hdr-btn intro-btn" id="introBtn" onclick="openIntroModal()">🎙️ परिचय</button>
+      <a href="https://wa.me/919251477188?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%8B%E0%A4%B7%E0%A4%BF%20%E0%A4%B8%E0%A4%B0!%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Gyanu%20AI%20%E0%A4%95%E0%A4%BE%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%2010%20%E0%A4%AC%E0%A4%BE%E0%A4%AF%E0%A5%8B-%E0%A4%A1%E0%A4%BE%E0%A4%AF%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AE%20%E0%A4%B2%E0%A5%88%E0%A4%AC%20(10thsciencebiolab.vercel.app)%20%E0%A4%89%E0%A4%AA%E0%A4%AF%E0%A5%8B%E0%A4%97%20%E0%A4%95%E0%A4%B0%20%E0%A4%B0%E0%A4%B9%E0%A4%BE%2F%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A4%BE%20%E0%A4%AB%E0%A5%80%E0%A4%A1%E0%A4%AC%E0%A5%88%E0%A4%95%20%E0%A4%B9%E0%A5%88%3A%20" target="_blank" rel="noopener noreferrer" class="hdr-btn wa-btn-top" id="feedbackBtn">💬 फीडबैक</a>
+      <button class="hdr-btn" id="langBtn" onclick="toggleLang()">🌐 हिंदी</button>
+      <button class="hdr-btn" id="muteBtn" onclick="toggleMute()" title="आवाज़ ऑन/ऑफ़">🔊</button>
+    </div>
+  </div>
+
+  <div class="nav-strips">
+    <div class="mode-tabs">
+      <button class="mode-btn" id="modeExploreBtn" onclick="setMode('EXPLORE')">📖 एटलस सीखें</button>
+      <button class="mode-btn active" id="modeLabelBtn" onclick="setMode('LABEL')">🏷️ लेबल पज़ल</button>
+      <button class="mode-btn" id="modeQuizBtn" onclick="setMode('QUIZ')">🧠 कार्य क्विज़</button>
+      <button class="mode-btn" id="modeMatchBtn" onclick="setMode('MATCH')">🔬 मैच एरिना</button>
+    </div>
+
+    <div class="mode-tools" id="modeTools">
+      <!-- Explore tools -->
+      <button class="mini-tool active" id="animFlowBtn" onclick="toggleLiveAnim()" style="display:none;">⚡ लाइव प्रवाह: ON</button>
+      <button class="mini-tool" id="expLabelModeBtn" onclick="cycleExpLabelMode()" style="display:none;">🏷️ नाम + संकेत</button>
+
+      <!-- Label & Quiz tools -->
+      <button class="mini-tool" id="peekBtn" onclick="triggerPeek()">👁️ चित्र देखें</button>
+      <button class="mini-tool hint-tool" id="hintBtn" onclick="triggerHint()">💡 हिंट (Auto-Zoom)</button>
+
+      <!-- Match Arena decks -->
+      <button class="mini-tool active" id="deckReproBtn" onclick="setMatchDeck('REPRO')" style="display:none;">🧬 अलैंगिक जनन (Ch.7)</button>
+      <button class="mini-tool" id="deckHormoneBtn" onclick="setMatchDeck('HORMONES')" style="display:none;">🧪 हार्मोन (Ch.6)</button>
+      <button class="mini-tool" id="deckEnzymeBtn" onclick="setMatchDeck('ENZYMES')" style="display:none;">⚗️ एंजाइम व श्वसन (Ch.5)</button>
+    </div>
+
+    <div class="diagrams-scroll" id="diagramsBar"></div>
+  </div>
+</div>
+
+<div id="voiceBanner"><span id="bannerText">बायो-डायग्राम लैब तैयार हो रहा है...</span></div>
+<div class="progress-track"><div class="progress-fill" id="stageProgressBar"></div></div>
+
+<div id="stageContainer">
+  <canvas id="confettiCanvas"></canvas>
+  <svg id="bioSvg" viewBox="0 0 640 410" preserveAspectRatio="xMidYMid meet"></svg>
+
+  <!-- Match Arena View -->
+  <div id="matchArenaBox"></div>
+
+  <!-- Floating Zoom Controls -->
+  <div class="zoom-controls" id="zoomControls" title="चित्र ज़ूम कंट्रोल">
+    <button class="z-ctrl-btn" onclick="zoomIn()" aria-label="Zoom In">➕</button>
+    <div class="zoom-level-badge" id="zoomLevelText">1.0x</div>
+    <button class="z-ctrl-btn" onclick="zoomOut()" aria-label="Zoom Out">➖</button>
+    <button class="z-ctrl-btn reset-btn" onclick="resetZoom()" aria-label="Reset Zoom">🎯</button>
+  </div>
+
+  <div id="comboToast">🔥 3x Combo! +5 ⭐</div>
+  <div class="map-hud-pill" id="stageProgressPill">0 / 0</div>
+  <div id="chapterTag">NCERT Class 10</div>
+</div>
+
+<div id="bottomPanel"></div>
+<div id="dragGhost"></div>
+
+<div id="footerBar">© 2026 Gyanu AI by Rishi Sir. All Rights Reserved.</div>
+
+<!-- START / WELCOME OVERLAY -->
+<div class="start-overlay" id="startOverlay">
+  <div class="start-box">
+    <div class="start-logo">
+      <img src="channels4_profile (1).jpg" alt="Gyanu AI" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%231e3a8a%22/><text x=%2260%22 y=%2260%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2217%22 fill=%22%23fde047%22 text-anchor=%22middle%22>Gyanu AI</text><text x=%2260%22 y=%2280%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2211%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>By Rishi Sir</text></svg>';" />
+    </div>
+    <h1>कक्षा 10 बायो-डायग्राम लैब 🧬</h1>
+    <h2>NCERT अध्याय 5 (जैव प्रक्रम), अध्याय 6 (नियंत्रण एवं समन्वय) व अध्याय 7 (जनन)</h2>
+    <input type="text" id="studentNameInput" class="name-input" placeholder="अपना नाम लिखें (Enter Your Name)" maxlength="20" />
+    <div class="start-guide">
+      1️⃣ <strong>📖 एटलस व लाइव प्रवाह:</strong> हृदय का दोहरा परिसंचरण, पाचन, श्वसन, नेफ्रॉन, मस्तिष्क, ग्रंथियाँ, पुष्प व जनन तंत्र के चित्र एनिमेशन सहित सीखें।<br>
+      2️⃣ <strong>🏷️ लेबल पज़ल + 🔍 स्मार्ट ज़ूम:</strong> चित्र को <b>➕/➖ या 2-फिंगर पिंच</b> से ज़ूम करें और अंगों के नाम ड्रैग या टैप से जोड़ें।<br>
+      3️⃣ <strong>🧠 कार्य क्विज़ & 🔬 मैच एरिना:</strong> एंजाइम, हार्मोन व अलैंगिक जनन विधियों का अभ्यास कर सर्टिफिकेट पाएँ!
+    </div>
+    <button class="cta-primary" id="startBtn">🚀 बायो-लैब शुरू करें</button>
+  </div>
+</div>
+
+<!-- CERTIFICATE REPORT CARD MODAL -->
+<div class="modal-backdrop" id="reportModal" onclick="if(event.target===this) closeReportModal()">
+  <div class="modal-card">
+    <div class="cert-banner">
+      <div style="font-size:0.7rem;color:#93c5fd;font-weight:800;">🦉 GYANU AI BY RISHI SIR • CLASS 10 BIOLOGY LAB</div>
+      <h2 id="repTitle" style="color:#fde047;font-size:1.18rem;margin-top:3px;">🏆 डायग्राम सर्टिफिकेट व रिपोर्ट कार्ड!</h2>
+      <p id="repSub" style="font-size:0.82rem;color:#e2e8f0;margin-top:4px;"></p>
+    </div>
+    <div class="report-stats-grid">
+      <div class="r-stat"><strong id="repAcc">100%</strong><span id="repAccLbl">सटीकता</span></div>
+      <div class="r-stat"><strong id="repCombo">0x</strong><span id="repComboLbl">बेस्ट कॉम्बो</span></div>
+      <div class="r-stat"><strong id="repStars">+40</strong><span id="repStarsLbl">स्टार्स</span></div>
+      <div class="r-stat"><strong id="repTotal">8/8</strong><span id="repTotalLbl">पूरे किए</span></div>
+    </div>
+    <div class="hint-list-box" id="repHintBox" style="display:none;"></div>
+    <div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;">हस्ताक्षर: ऋषि सर (Gyanu AI Digital Education)</div>
+    <div class="modal-btn-row">
+      <button class="m-btn orange" id="repReplayBtn" onclick="replayCurrentStage()">🔄 दोबारा अभ्यास</button>
+      <button class="m-btn blue" id="repNextBtn" onclick="goNextDiagram()">अगला चित्र ⏭️</button>
+    </div>
+    <div class="modal-btn-row">
+      <a id="repShareLink" href="#" target="_blank" rel="noopener noreferrer" class="m-btn green">📲 रिपोर्ट WhatsApp पर शेयर करें</a>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT NAME MODAL -->
+<div class="modal-backdrop" id="nameModal" onclick="if(event.target===this) closeNameModal()">
+  <div class="modal-card" style="max-width:360px;">
+    <h3 style="color:#fde047;margin-bottom:8px;">👋 अपना नाम बदलें</h3>
+    <input type="text" id="editNameInput" class="name-input" placeholder="अपना नाम लिखें..." maxlength="20" />
+    <div class="modal-btn-row">
+      <button class="m-btn red" onclick="closeNameModal()">रद्द करें</button>
+      <button class="m-btn green" onclick="saveEditedName()">सेव करें ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO AUDIO MODAL -->
+<div class="modal-backdrop" id="introModal" onclick="if(event.target===this) closeIntroModal()">
+  <div class="modal-card wide-card">
+    <div class="modal-head">
+      <h2>🎙️ कक्षा 10 बायो-डायग्राम लैब — परिचय</h2>
+      <button class="close-x" onclick="closeIntroModal()">✕</button>
+    </div>
+    <div class="intro-box">
+      <p><strong>नमस्ते विद्यार्थियों!</strong> <strong>GYANU AI by Rishi Sir</strong> के <strong>कक्षा 10 बायो-डायग्राम लैब</strong> में आपका स्वागत है। यह पोर्टल NCERT विज्ञान के तीन महत्वपूर्ण जीवविज्ञान अध्यायों—<strong>जैव प्रक्रम, नियंत्रण एवं समन्वय, तथा जीव जनन कैसे करते हैं</strong>—के सभी प्रमुख चित्रों को खेल-खेल में याद कराने के लिए बनाया गया है।</p>
+      <ol>
+        <li><strong>📖 एटलस सीखें:</strong> किसी भी अंग पर टैप करके उसका नाम, कार्य, एंजाइम/हार्मोन तथा हृदय के दोहरे परिसंचरण, तंत्रिका आवेग और पराग नलिका का लाइव एनिमेशन देखें।</li>
+        <li><strong>🏷️ लेबल पज़ल + ज़ूम:</strong> चित्र को <strong>➕ / ➖ या पिंच-ज़ूम</strong> से बड़ा करें और नीचे ट्रे से नाम उठाकर या टैप करके सही तीर पर लगाएँ।</li>
+        <li><strong>🧠 कार्य क्विज़ व 🔬 मैच एरिना:</strong> अंगों के कार्य, पाचक एंजाइम, अंतःस्रावी हार्मोन और अलैंगिक जनन विधियों का अभ्यास कर सर्टिफिकेट पाएँ।</li>
+      </ol>
+      <p style="margin-top:6px;color:#86efac;">💬 किसी भी सुझाव के लिए ऊपर हरे <strong>फीडबैक</strong> बटन से सीधे <strong>ऋषि सर</strong> को WhatsApp पर जुड़ें।</p>
+    </div>
+    <div class="modal-btn-row">
+      <button class="m-btn orange" onclick="playIntroAudio()">🔊 परिचय सुनें (Audio Guide)</button>
+      <button class="m-btn red" onclick="stopIntroAudio()">⏹ रोकें</button>
+    </div>
+  </div>
+</div>
+
+<audio id="customIntroAudio" src="intro_biolab.mp3" preload="none"></audio>
+
+<script>
+/* ================= 1. DOMAIN LOCK SECURITY ================= */
+(function enforceDomainLock() {
+  const allowedDomains = [
+    '10thsciencebiolab.vercel.app',
+    'www.10thsciencebiolab.vercel.app',
+    'localhost',
+    '127.0.0.1'
+  ];
+  const currentHost = window.location.hostname.toLowerCase();
+  if (!allowedDomains.includes(currentHost)) {
+    document.body.innerHTML = `
+      <div class="lock-screen">
+        <div class="lock-card">
+          <h1>🔒 Unauthorized Copy Detected</h1>
+          <p>This educational web application is protected and authorized to run only on the official <strong>GYANU AI by Rishi Sir</strong> portal (<strong>10thsciencebiolab.vercel.app</strong>).</p>
+          <p style="font-size:0.82rem;color:#94a3b8;margin-top:16px;">© 2026 Gyanu AI by Rishi Sir. All Rights Reserved.</p>
+        </div>
+      </div>
+    `;
+    throw new Error('Unauthorized Domain');
+  }
+})();
+
+/* ================= 2. ANTI-COPY & ANTI-INSPECT PROTECTION ================= */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if (
+    e.key === 'F12' ||
+    (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+    (e.ctrlKey && ['U', 'S', 'C', 'P'].includes(e.key.toUpperCase()))
+  ) {
+    e.preventDefault();
+  }
+});
+
+/* ================= 3. SAFE STORAGE & DATA ================= */
+const KEY_NAME = 'gyanu_biolab10_name_v1';
+const KEY_STARS = 'gyanu_biolab10_stars_v1';
+const KEY_DONE = 'gyanu_biolab10_done_v1';
+const KEY_LANG = 'gyanu_biolab10_lang_v1';
+const KEY_MUTE = 'gyanu_biolab10_mute_v1';
+
+function safeGet(k, fallback = null) {
+  try { const v = localStorage.getItem(k); return v !== null ? v : fallback; } catch (e) { return fallback; }
+}
+function safeSet(k, v) {
+  try { localStorage.setItem(k, v); } catch (e) {}
+}
+
+let lang = safeGet(KEY_LANG, 'hi');
+let isMuted = safeGet(KEY_MUTE, 'false') === 'true';
+let studentName = safeGet(KEY_NAME, '') || '';
+let totalStars = parseInt(safeGet(KEY_STARS, '0'), 10) || 0;
+let completedDiagrams = [];
+try {
+  const cd = JSON.parse(safeGet(KEY_DONE, '[]'));
+  if (Array.isArray(cd)) completedDiagrams = cd;
+} catch (e) { completedDiagrams = []; }
+
+const DIAGRAMS = [
+  {
+    "id": "HEART",
+    "ch": "Ch. 5",
+    "hi": "मानव हृदय",
+    "en": "Human Heart",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.10 व 5.11 — दोहरा परिसंचरण)",
+    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.10 & 5.11 — Double Circulation)",
+    "hasAnim": true,
+    "animHi": "⚡ दोहरा परिसंचरण एनिमेशन (नीला: अशुद्ध रक्त | लाल: शुद्ध रक्त)",
+    "animEn": "⚡ Double Circulation Flow (Blue: Deoxygenated | Red: Oxygenated)",
+    "labels": [
+      {
+        "id": "H1",
+        "side": "L",
+        "ly": 52,
+        "tx": 265,
+        "ty": 92,
+        "hi": "महाशिरा",
+        "en": "Vena Cava",
+        "fnHi": "शरीर के ऊपरी व निचले भागों से विऑक्सीजनित (अशुद्ध) रक्त को दाएँ अलिंद में लाती है।",
+        "fnEn": "Brings deoxygenated blood from upper and lower body parts into the right atrium."
+      },
+      {
+        "id": "H2",
+        "side": "L",
+        "ly": 136,
+        "tx": 265,
+        "ty": 195,
+        "hi": "दायाँ अलिंद",
+        "en": "Right Atrium",
+        "fnHi": "महाशिरा से विऑक्सीजनित रक्त ग्रहण करता है और संकुचित होकर दाएँ निलय में भेजता है।",
+        "fnEn": "Receives deoxygenated blood from vena cava and contracts to push it into right ventricle."
+      },
+      {
+        "id": "H3",
+        "side": "L",
+        "ly": 226,
+        "tx": 276,
+        "ty": 292,
+        "hi": "दायाँ निलय",
+        "en": "Right Ventricle",
+        "fnHi": "विऑक्सीजनित रक्त को फुफ्फुस धमनी द्वारा ऑक्सीजनीकरण के लिए फेफड़ों में पंप करता है।",
+        "fnEn": "Pumps deoxygenated blood via pulmonary artery to the lungs for oxygenation."
+      },
+      {
+        "id": "H4",
+        "side": "L",
+        "ly": 324,
+        "tx": 318,
+        "ty": 335,
+        "hi": "विभाजिका",
+        "en": "Septum",
+        "fnHi": "हृदय के दाएँ और बाएँ भाग को अलग रखने वाली पेशीय दीवार ताकि शुद्ध व अशुद्ध रक्त न मिलें।",
+        "fnEn": "Muscular dividing wall separating right and left sides so oxygenated & deoxygenated blood do not mix."
+      },
+      {
+        "id": "H5",
+        "side": "R",
+        "ly": 48,
+        "tx": 315,
+        "ty": 82,
+        "hi": "महाधमनी",
+        "en": "Aorta",
+        "fnHi": "शरीर की सबसे बड़ी धमनी जो बाएँ निलय से ऑक्सीजनित रक्त पूरे शरीर में पहुँचाती है।",
+        "fnEn": "Largest artery that carries oxygenated blood from left ventricle to all body organs."
+      },
+      {
+        "id": "H6",
+        "side": "R",
+        "ly": 124,
+        "tx": 358,
+        "ty": 116,
+        "hi": "फुफ्फुस धमनी",
+        "en": "Pulmonary Artery",
+        "fnHi": "अपवादस्वरूप विऑक्सीजनित रक्त को दाएँ निलय से फेफड़ों तक ले जाती है।",
+        "fnEn": "Carries deoxygenated blood from the right ventricle to the lungs."
+      },
+      {
+        "id": "H7",
+        "side": "R",
+        "ly": 200,
+        "tx": 388,
+        "ty": 152,
+        "hi": "फुफ्फुस शिरा",
+        "en": "Pulmonary Vein",
+        "fnHi": "फेफड़ों से ऑक्सीजनित (शुद्ध) रक्त को हृदय के बाएँ अलिंद में लाती है।",
+        "fnEn": "Brings oxygenated blood from the lungs into the left atrium of the heart."
+      },
+      {
+        "id": "H8",
+        "side": "R",
+        "ly": 276,
+        "tx": 374,
+        "ty": 200,
+        "hi": "बायाँ अलिंद",
+        "en": "Left Atrium",
+        "fnHi": "फेफड़ों से आने वाले ऑक्सीजनित रक्त को ग्रहण करता है और बाएँ निलय में भेजता है।",
+        "fnEn": "Collects oxygenated blood from pulmonary veins and transfers it to the left ventricle."
+      },
+      {
+        "id": "H9",
+        "side": "R",
+        "ly": 354,
+        "tx": 362,
+        "ty": 288,
+        "hi": "बायाँ निलय",
+        "en": "Left Ventricle",
+        "fnHi": "सबसे मोटी पेशीय भित्ति वाला कक्ष जो उच्च दाब पर ऑक्सीजनित रक्त को महाधमनी में पंप करता है।",
+        "fnEn": "Thickest-walled chamber that pumps oxygenated blood at high pressure into the aorta."
+      }
+    ]
+  },
+  {
+    "id": "DIGESTIVE",
+    "ch": "Ch. 5",
+    "hi": "मानव पाचन तंत्र",
+    "en": "Human Alimentary Canal",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.6 — पाचन व एंजाइम)",
+    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.6 — Digestion & Enzymes)",
+    "hasAnim": true,
+    "animHi": "⚡ भोजन मार्ग एनिमेशन (मुख → ग्रसिका → आमाशय → क्षुद्रांत्र → बृहदांत्र)",
+    "animEn": "⚡ Food Bolus Pathway (Mouth → Oesophagus → Stomach → Small Intestine)",
+    "labels": [
+      {
+        "id": "D1",
+        "side": "L",
+        "ly": 52,
+        "tx": 304,
+        "ty": 72,
+        "hi": "मुखगुहा",
+        "en": "Mouth (Buccal Cavity)",
+        "fnHi": "दाँत भोजन चबाते हैं; लार ग्रंथि का लार एमाइलेज स्टार्च को सरल शर्करा में तोड़ता है।",
+        "fnEn": "Teeth crush food; salivary amylase in saliva breaks down starch into simple sugar."
+      },
+      {
+        "id": "D2",
+        "side": "L",
+        "ly": 132,
+        "tx": 278,
+        "ty": 202,
+        "hi": "यकृत",
+        "en": "Liver",
+        "fnHi": "शरीर की सबसे बड़ी ग्रंथि; पित्त रस (Bile) बनाती है जो वसा का इमल्सीकरण व माध्यम क्षारीय करता है।",
+        "fnEn": "Largest gland; secretes bile juice to emulsify fats and make acidic food alkaline."
+      },
+      {
+        "id": "D3",
+        "side": "L",
+        "ly": 212,
+        "tx": 292,
+        "ty": 226,
+        "hi": "पित्ताशय",
+        "en": "Gall Bladder",
+        "fnHi": "यकृत द्वारा स्रावित पित्त रस का संग्रहण करता है और पित्त नली से क्षुद्रांत्र में भेजता है।",
+        "fnEn": "Stores bile juice produced by the liver before releasing it into the small intestine."
+      },
+      {
+        "id": "D4",
+        "side": "L",
+        "ly": 292,
+        "tx": 318,
+        "ty": 248,
+        "hi": "अग्न्याशय",
+        "en": "Pancreas",
+        "fnHi": "अग्न्याशयिक रस स्रावित करता है जिसमें प्रोटीन हेतु ट्रिप्सिन और वसा हेतु लाइपेज एंजाइम होते हैं।",
+        "fnEn": "Secretes pancreatic juice containing trypsin (for proteins) and lipase (for emulsified fats)."
+      },
+      {
+        "id": "D5",
+        "side": "R",
+        "ly": 52,
+        "tx": 320,
+        "ty": 135,
+        "hi": "ग्रसिका",
+        "en": "Oesophagus",
+        "fnHi": "क्रमाकुंचन गति (Peristaltic movement) द्वारा भोजन को मुख से आमाशय तक ले जाती है।",
+        "fnEn": "Carries food from mouth to stomach via rhythmic peristaltic muscular contractions."
+      },
+      {
+        "id": "D6",
+        "side": "R",
+        "ly": 128,
+        "tx": 352,
+        "ty": 212,
+        "hi": "आमाशय",
+        "en": "Stomach",
+        "fnHi": "जठर ग्रंथियाँ HCl (अम्लीय माध्यम), पेप्सिन (प्रोटीन पाचक एंजाइम) तथा श्लेष्मा स्रावित करती हैं।",
+        "fnEn": "Gastric glands release HCl (acidic medium), pepsin (digests protein), and protective mucus."
+      },
+      {
+        "id": "D7",
+        "side": "R",
+        "ly": 204,
+        "tx": 324,
+        "ty": 308,
+        "hi": "क्षुद्रांत्र",
+        "en": "Small Intestine",
+        "fnHi": "सबसे लंबा भाग; कार्बोहाइड्रेट, प्रोटीन व वसा का पूर्ण पाचन तथा दीर्घरोम (Villi) द्वारा अवशोषण।",
+        "fnEn": "Longest part; site of complete digestion and nutrient absorption via finger-like villi."
+      },
+      {
+        "id": "D8",
+        "side": "R",
+        "ly": 280,
+        "tx": 366,
+        "ty": 320,
+        "hi": "बृहदांत्र",
+        "en": "Large Intestine",
+        "fnHi": "क्षुद्रांत्र से आए अपचित भोजन से अतिरिक्त जल का अवशोषण करती है।",
+        "fnEn": "Absorbs excess water from unabsorbed food material before waste removal."
+      },
+      {
+        "id": "D9",
+        "side": "R",
+        "ly": 356,
+        "tx": 320,
+        "ty": 388,
+        "hi": "गुदा",
+        "en": "Anus",
+        "fnHi": "गुदा अवरोधिनी (Anal sphincter) के नियंत्रण में अपचित अपशिष्ट को शरीर से बाहर निकालता है।",
+        "fnEn": "Removes solid waste from the body, regulated by the anal sphincter muscle."
+      }
+    ]
+  },
+  {
+    "id": "RESPIRATORY",
+    "ch": "Ch. 5",
+    "hi": "मानव श्वसन तंत्र",
+    "en": "Human Respiratory System",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.9 — गैसीय विनिमय व कूपिका)",
+    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.9 — Gas Exchange & Alveoli)",
+    "hasAnim": true,
+    "animHi": "⚡ श्वसन वायु मार्ग एनिमेशन (नासाद्वार → श्वास नली → श्वसनी → कूपिका)",
+    "animEn": "⚡ Inhaled Air Pathway (Nasal Passage → Trachea → Bronchi → Alveoli)",
+    "labels": [
+      {
+        "id": "R1",
+        "side": "L",
+        "ly": 54,
+        "tx": 292,
+        "ty": 72,
+        "hi": "नासाद्वार",
+        "en": "Nasal Passage",
+        "fnHi": "महीन बालों व श्लेष्मा द्वारा भीतर जाने वाली वायु को छानकर धूल-रहित व नम बनाता है।",
+        "fnEn": "Filters incoming air with fine hairs and mucus before it enters the throat."
+      },
+      {
+        "id": "R2",
+        "side": "L",
+        "ly": 136,
+        "tx": 318,
+        "ty": 115,
+        "hi": "ग्रसनी व कंठ",
+        "en": "Pharynx & Larynx",
+        "fnHi": "वायु को नासाद्वार से श्वास नली (Trachea) में भेजने वाला मार्ग एवं स्वर यंत्र।",
+        "fnEn": "Throat passage and voice box directing inhaled air down into the trachea."
+      },
+      {
+        "id": "R3",
+        "side": "L",
+        "ly": 222,
+        "tx": 284,
+        "ty": 236,
+        "hi": "श्वसनी",
+        "en": "Bronchi",
+        "fnHi": "श्वास नली का दो मुख्य शाखाओं में विभाजन जो दाएँ और बाएँ फेफड़े में प्रवेश करती हैं।",
+        "fnEn": "Two primary branches of the trachea entering the right and left lungs."
+      },
+      {
+        "id": "R4",
+        "side": "L",
+        "ly": 312,
+        "tx": 262,
+        "ty": 274,
+        "hi": "श्वसनिकाएँ",
+        "en": "Bronchioles",
+        "fnHi": "फेफड़ों के भीतर श्वसनी की अत्यधिक पतली शाखाएँ जो कूपिका कोष में खुलती हैं।",
+        "fnEn": "Fine branching air tubes inside the lungs terminating in balloon-like alveoli."
+      },
+      {
+        "id": "R5",
+        "side": "R",
+        "ly": 54,
+        "tx": 320,
+        "ty": 158,
+        "hi": "श्वास नली",
+        "en": "Trachea",
+        "fnHi": "कंठ से वक्ष गुहा तक वायु ले जाने वाली मुख्य नली।",
+        "fnEn": "Main windpipe conducting air from the larynx down toward the lungs."
+      },
+      {
+        "id": "R6",
+        "side": "R",
+        "ly": 136,
+        "tx": 320,
+        "ty": 184,
+        "hi": "उपास्थि वलय",
+        "en": "Rings of Cartilage",
+        "fnHi": "श्वास नली में उपस्थित छल्ले जो वायु कम होने पर भी वायु-मार्ग को पिचकने नहीं देते।",
+        "fnEn": "C-shaped cartilage rings ensuring the air-passage does not collapse when air pressure drops."
+      },
+      {
+        "id": "R7",
+        "side": "R",
+        "ly": 222,
+        "tx": 384,
+        "ty": 258,
+        "hi": "कूपिका कोष",
+        "en": "Alveoli",
+        "fnHi": "गुब्बारे जैसी सूक्ष्म थैलियाँ (~80 m² सतह) जहाँ रक्त केशिकाओं से O₂ व CO₂ का विनिमय होता है।",
+        "fnEn": "Balloon-like sacs (~80 m² surface area) with dense capillaries for O₂ and CO₂ gas exchange."
+      },
+      {
+        "id": "R8",
+        "side": "R",
+        "ly": 312,
+        "tx": 320,
+        "ty": 344,
+        "hi": "डायाफ्राम",
+        "en": "Diaphragm",
+        "fnHi": "श्वास लेते समय चपटा होकर वक्ष गुहा बढ़ाता है जिससे वायु फेफड़ों में भरी जाती है।",
+        "fnEn": "Flattens during inhalation to enlarge the chest cavity and draw air into the lungs."
+      }
+    ]
+  },
+  {
+    "id": "NEPHRON",
+    "ch": "Ch. 5",
+    "hi": "नेफ्रॉन की संरचना",
+    "en": "Structure of Nephron",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.14 — वृक्काणु व मूत्र निर्माण)",
+    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.14 — Filtration & Reabsorption)",
+    "hasAnim": true,
+    "animHi": "⚡ निस्पंदन एनिमेशन (केशिकागुच्छ → बोमन संपुट → नलिका → संग्राहक वाहिनी)",
+    "animEn": "⚡ Filtration Pathway (Glomerulus → Bowman's Capsule → Tubule → Collecting Duct)",
+    "labels": [
+      {
+        "id": "N1",
+        "side": "L",
+        "ly": 54,
+        "tx": 225,
+        "ty": 84,
+        "hi": "वृक्क धमनी शाखा",
+        "en": "Branch of Renal Artery",
+        "fnHi": "यूरिया व यूरिक अम्ल जैसे नाइट्रोजनी अपशिष्ट युक्त रक्त को केशिकागुच्छ में लाती है।",
+        "fnEn": "Brings blood containing nitrogenous wastes (urea/uric acid) into the glomerulus."
+      },
+      {
+        "id": "N2",
+        "side": "L",
+        "ly": 142,
+        "tx": 245,
+        "ty": 122,
+        "hi": "बोमन संपुट",
+        "en": "Bowman's Capsule",
+        "fnHi": "प्याले जैसी संरचना जो केशिकागुच्छ से छने हुए प्रारंभिक निस्पंद (180 L/दिन) को एकत्र करती है।",
+        "fnEn": "Cup-shaped end of the coiled tube that collects initial filtrate from the glomerulus."
+      },
+      {
+        "id": "N3",
+        "side": "L",
+        "ly": 230,
+        "tx": 222,
+        "ty": 218,
+        "hi": "वृक्क शिरा शाखा",
+        "en": "Branch of Renal Vein",
+        "fnHi": "नाइट्रोजनी अपशिष्ट-मुक्त स्वच्छ रक्त को नेफ्रॉन से वापस शरीर में ले जाती है।",
+        "fnEn": "Carries filtered, clean blood away from the nephron back to circulation."
+      },
+      {
+        "id": "N4",
+        "side": "L",
+        "ly": 318,
+        "tx": 292,
+        "ty": 288,
+        "hi": "रक्त केशिकाएँ",
+        "en": "Capillaries",
+        "fnHi": "नलिका के चारों ओर लिपटी केशिकाएँ जो ग्लूकोज़, अमीनो अम्ल व जल को पुनरवशोषित करती हैं।",
+        "fnEn": "Capillary network around the tubule that reabsorbs glucose, amino acids, salts & water."
+      },
+      {
+        "id": "N5",
+        "side": "R",
+        "ly": 66,
+        "tx": 270,
+        "ty": 114,
+        "hi": "केशिकागुच्छ",
+        "en": "Glomerulus",
+        "fnHi": "बोमन संपुट के भीतर पतली भित्ति वाली रक्त केशिकाओं का गुच्छा जहाँ रक्त छनता है।",
+        "fnEn": "Cluster of very thin-walled blood capillaries inside Bowman's capsule where filtration occurs."
+      },
+      {
+        "id": "N6",
+        "side": "R",
+        "ly": 176,
+        "tx": 344,
+        "ty": 154,
+        "hi": "नलिकाकार भाग",
+        "en": "Tubular Part of Nephron",
+        "fnHi": "प्रारंभिक निस्पंद से ग्लूकोज़, अमीनो अम्ल, लवण और अतिरिक्त जल का चयनात्मक पुनरवशोषण करता है।",
+        "fnEn": "Selectively reabsorbs glucose, amino acids, salts, and major amount of water as filtrate flows."
+      },
+      {
+        "id": "N7",
+        "side": "R",
+        "ly": 292,
+        "tx": 412,
+        "ty": 255,
+        "hi": "संग्राहक वाहिनी",
+        "en": "Collecting Duct",
+        "fnHi": "अनेक नेफ्रॉनों से बने मूत्र को एकत्र कर मूत्रवाहिनी (Ureter) की ओर भेजती है।",
+        "fnEn": "Collects urine formed by multiple nephrons and channels it toward the ureter."
+      }
+    ]
+  },
+  {
+    "id": "STOMATA",
+    "ch": "Ch. 5",
+    "hi": "रंध्र (खुला व बंद)",
+    "en": "Stomata (Open & Closed)",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.3 — द्वार कोशिकाएँ व गैसीय विनिमय)",
+    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.3 — Guard Cells & Gas Exchange)",
+    "hasAnim": true,
+    "animHi": "⚡ रंध्र खुलने व बंद होने का एनिमेशन (जल प्रवेश → द्वार कोशिकाएँ फूलना)",
+    "animEn": "⚡ Stomatal Opening & Closing Animation (Water Influx → Guard Cell Swelling)",
+    "labels": [
+      {
+        "id": "S1",
+        "side": "L",
+        "ly": 64,
+        "tx": 236,
+        "ty": 175,
+        "hi": "द्वार कोशिकाएँ",
+        "en": "Guard Cells",
+        "fnHi": "जल अंदर जाने पर फूलती हैं (रंध्र खुलता है) तथा जल बाहर निकलने पर सिकुड़ती हैं (रंध्र बंद होता है)।",
+        "fnEn": "Swell when water flows into them to open the stomatal pore, and shrink to close it."
+      },
+      {
+        "id": "S2",
+        "side": "L",
+        "ly": 176,
+        "tx": 265,
+        "ty": 215,
+        "hi": "रंध्र छिद्र",
+        "en": "Stomatal Pore",
+        "fnHi": "पत्ती की सतह पर स्थित सूक्ष्म छिद्र जिससे प्रकाश संश्लेषण हेतु CO₂, O₂ व जलवाष्प का आदान-प्रदान होता है।",
+        "fnEn": "Tiny pore on leaf surface allowing massive exchange of CO₂, O₂, and transpiration."
+      },
+      {
+        "id": "S3",
+        "side": "L",
+        "ly": 292,
+        "tx": 232,
+        "ty": 248,
+        "hi": "हरितलवक",
+        "en": "Chloroplast",
+        "fnHi": "द्वार कोशिकाओं में उपस्थित हरे बिंदु जिनमें क्लोरोफिल होता है जो प्रकाश ऊर्जा अवशोषित करता है।",
+        "fnEn": "Green organelles inside guard cells containing chlorophyll for absorbing light energy."
+      },
+      {
+        "id": "S4",
+        "side": "R",
+        "ly": 64,
+        "tx": 388,
+        "ty": 140,
+        "hi": "बाह्यत्वचा कोशिका",
+        "en": "Epidermal Cell",
+        "fnHi": "पत्ती की बाहरी सुरक्षात्मक परत की कोशिकाएँ जो द्वार कोशिकाओं को घेरे रहती हैं।",
+        "fnEn": "Outer protective leaf surface cells surrounding the guard cells."
+      },
+      {
+        "id": "S5",
+        "side": "R",
+        "ly": 176,
+        "tx": 374,
+        "ty": 215,
+        "hi": "केंद्रक",
+        "en": "Nucleus",
+        "fnHi": "द्वार कोशिका की सभी उपापचयी व परासरण क्रियाओं का नियंत्रण केंद्र।",
+        "fnEn": "Control centre regulating cellular activities of the guard cell."
+      },
+      {
+        "id": "S6",
+        "side": "R",
+        "ly": 292,
+        "tx": 392,
+        "ty": 245,
+        "hi": "बंद रंध्र छिद्र",
+        "en": "Closed Stomatal Pore",
+        "fnHi": "जब पौधे को प्रकाश संश्लेषण हेतु CO₂ की आवश्यकता नहीं होती तो जल हानि रोकने हेतु रंध्र बंद हो जाता है।",
+        "fnEn": "Closes when guard cells shrink to prevent excess water loss when CO₂ is not needed."
+      }
+    ]
+  },
+  {
+    "id": "NEURON_REFLEX",
+    "ch": "Ch. 6",
+    "hi": "न्यूरॉन व प्रतिवर्ती चाप",
+    "en": "Neuron & Reflex Arc",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 6 (चित्र 6.1a व 6.2 — तंत्रिका आवेग)",
+    "subEn": "Class 10 Science • Chapter 6 (Fig. 6.1a & 6.2 — Nervous Impulse)",
+    "hasAnim": true,
+    "animHi": "⚡ विद्युत आवेग प्रवाह (द्रुमिका → कोशिकाकाय → तंत्रिकाक्ष → प्रतिवर्ती चाप)",
+    "animEn": "⚡ Impulse Flow (Dendrite → Cell Body → Axon → Spinal Reflex Arc)",
+    "labels": [
+      {
+        "id": "NR1",
+        "side": "L",
+        "ly": 52,
+        "tx": 225,
+        "ty": 76,
+        "hi": "द्रुमिका",
+        "en": "Dendrite",
+        "fnHi": "न्यूरॉन के शाखित सिरे जो संवेदी अंगों से सूचना ग्रहण कर विद्युत आवेग उत्पन्न करते हैं।",
+        "fnEn": "Branched tips of a nerve cell that acquire information and trigger an electrical impulse."
+      },
+      {
+        "id": "NR2",
+        "side": "L",
+        "ly": 134,
+        "tx": 265,
+        "ty": 106,
+        "hi": "कोशिकाकाय",
+        "en": "Cell Body",
+        "fnHi": "केंद्रक युक्त मुख्य भाग जहाँ से विद्युत आवेग तंत्रिकाक्ष (Axon) की ओर आगे बढ़ता है।",
+        "fnEn": "Nucleated body of the neuron through which the electrical impulse passes toward the axon."
+      },
+      {
+        "id": "NR3",
+        "side": "L",
+        "ly": 222,
+        "tx": 222,
+        "ty": 334,
+        "hi": "ग्राही अंग (त्वचा)",
+        "en": "Receptors in Skin",
+        "fnHi": "गर्म वस्तु छूने पर ऊष्मा व दर्द के उद्दीपन को पहचानने वाले संवेदी तंत्रिका सिरे।",
+        "fnEn": "Specialised nerve tips in skin detecting heat/pain stimuli when touching a hot object."
+      },
+      {
+        "id": "NR4",
+        "side": "L",
+        "ly": 312,
+        "tx": 292,
+        "ty": 265,
+        "hi": "संवेदी तंत्रिका",
+        "en": "Sensory Neuron",
+        "fnHi": "ग्राही अंग (त्वचा) से संवेदी आवेग को मेरुरज्जु (Spinal Cord) तक ले जाने वाली तंत्रिका।",
+        "fnEn": "Carries sensory impulse from heat/pain receptors in skin to the spinal cord."
+      },
+      {
+        "id": "NR5",
+        "side": "R",
+        "ly": 52,
+        "tx": 348,
+        "ty": 106,
+        "hi": "तंत्रिकाक्ष",
+        "en": "Axon",
+        "fnHi": "सबसे लंबा तंतु जो विद्युत आवेग को कोशिकाकाय से तंत्रिका के अंतिम सिरे तक ले जाता है।",
+        "fnEn": "Long fibre conducting the electrical impulse away from the cell body to its end."
+      },
+      {
+        "id": "NR6",
+        "side": "R",
+        "ly": 134,
+        "tx": 438,
+        "ty": 106,
+        "hi": "तंत्रिका अंतिम सिरा",
+        "en": "Nerve Ending",
+        "fnHi": "यहाँ विद्युत आवेग रसायन मुक्त करता है जो सिनेप्स पार कर अगले न्यूरॉन या पेशी में जाते हैं।",
+        "fnEn": "Releases chemicals across the synapse to start an impulse in the next neuron or muscle."
+      },
+      {
+        "id": "NR7",
+        "side": "R",
+        "ly": 222,
+        "tx": 395,
+        "ty": 256,
+        "hi": "मेरुरज्जु (प्रतिसारण)",
+        "en": "Spinal Cord (Relay)",
+        "fnHi": "केंद्रीय तंत्रिका तंत्र का भाग जहाँ बिना मस्तिष्क के सोचने की प्रतीक्षा किए तुरंत प्रतिवर्ती चाप बनता है।",
+        "fnEn": "CNS hub where relay neurons connect sensory input directly to motor output for quick reflex."
+      },
+      {
+        "id": "NR8",
+        "side": "R",
+        "ly": 312,
+        "tx": 312,
+        "ty": 310,
+        "hi": "प्रेरक तंत्रिका व पेशी",
+        "en": "Motor Neuron & Effector",
+        "fnHi": "मेरुरज्जु से आदेश लाकर भुजा की कार्यकर पेशी (Effector) को संकुचित कर हाथ पीछे हटाती है।",
+        "fnEn": "Carries response signal from spinal cord to arm muscle (effector) to pull hand away."
+      }
+    ]
+  },
+  {
+    "id": "BRAIN",
+    "ch": "Ch. 6",
+    "hi": "मानव मस्तिष्क",
+    "en": "Human Brain",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 6 (चित्र 6.3 — अग्र, मध्य व पश्च मस्तिष्क)",
+    "subEn": "Class 10 Science • Chapter 6 (Fig. 6.3 — Fore, Mid & Hind Brain)",
+    "hasAnim": false,
+    "labels": [
+      {
+        "id": "B1",
+        "side": "L",
+        "ly": 54,
+        "tx": 248,
+        "ty": 146,
+        "hi": "प्रमस्तिष्क",
+        "en": "Cerebrum",
+        "fnHi": "अग्र-मस्तिष्क का मुख्य सोचने वाला भाग; देखने, सुनने, सूँघने, स्मृति व ऐच्छिक क्रियाओं का केंद्र।",
+        "fnEn": "Main thinking part of fore-brain with sensory, association, memory & voluntary motor areas."
+      },
+      {
+        "id": "B2",
+        "side": "L",
+        "ly": 140,
+        "tx": 292,
+        "ty": 212,
+        "hi": "हाइपोथैलेमस",
+        "en": "Hypothalamus",
+        "fnHi": "भूख-प्यास के केंद्र तथा पीयूष ग्रंथि से मोचक हार्मोन स्राव का नियंत्रण करता है।",
+        "fnEn": "Fore-brain region regulating hunger sensation and releasing hormones for pituitary gland."
+      },
+      {
+        "id": "B3",
+        "side": "L",
+        "ly": 228,
+        "tx": 292,
+        "ty": 244,
+        "hi": "पीयूष ग्रंथि",
+        "en": "Pituitary Gland",
+        "fnHi": "मस्तिष्क के आधार पर स्थित अंतःस्रावी ग्रंथि जो वृद्धि हार्मोन (Growth Hormone) स्रावित करती है।",
+        "fnEn": "Endocrine gland below hypothalamus secreting growth hormone and regulating other glands."
+      },
+      {
+        "id": "B4",
+        "side": "L",
+        "ly": 316,
+        "tx": 314,
+        "ty": 254,
+        "hi": "पॉन्स",
+        "en": "Pons",
+        "fnHi": "पश्च-मस्तिष्क का भाग जो श्वसन क्रिया के नियमन में सहायता करता है।",
+        "fnEn": "Part of hind-brain helping regulate respiration and relay signals."
+      },
+      {
+        "id": "B5",
+        "side": "R",
+        "ly": 54,
+        "tx": 348,
+        "ty": 84,
+        "hi": "कपाल (खोपड़ी)",
+        "en": "Cranium (Skull)",
+        "fnHi": "कोमल मस्तिष्क की बाहरी आघातों से रक्षा करने वाला अस्थियों का मज़बूत बॉक्स।",
+        "fnEn": "Bony box protecting the delicate brain along with fluid-filled shock-absorbing membranes."
+      },
+      {
+        "id": "B6",
+        "side": "R",
+        "ly": 140,
+        "tx": 328,
+        "ty": 195,
+        "hi": "मध्य-मस्तिष्क",
+        "en": "Mid-brain",
+        "fnHi": "अग्र व पश्च मस्तिष्क को जोड़ता है तथा आँख की पुतली के आकार जैसी अनैच्छिक क्रियाएँ नियंत्रित करता है।",
+        "fnEn": "Connects fore-brain and hind-brain; controls involuntary reflexes like pupil size change."
+      },
+      {
+        "id": "B7",
+        "side": "R",
+        "ly": 228,
+        "tx": 374,
+        "ty": 258,
+        "hi": "अनुमस्तिष्क",
+        "en": "Cerebellum",
+        "fnHi": "पश्च-मस्तिष्क का भाग जो ऐच्छिक क्रियाओं की परिशुद्धि तथा शरीर की संस्थिति व संतुलन बनाए रखता है।",
+        "fnEn": "Hind-brain part responsible for precision of voluntary actions, posture and body balance."
+      },
+      {
+        "id": "B8",
+        "side": "R",
+        "ly": 316,
+        "tx": 324,
+        "ty": 286,
+        "hi": "मेडुला",
+        "en": "Medulla",
+        "fnHi": "पश्च-मस्तिष्क का भाग जो रक्तदाब, लार आना, हृदय स्पंदन व वमन जैसी अनैच्छिक क्रियाएँ नियंत्रित करता है।",
+        "fnEn": "Hind-brain centre controlling involuntary actions like blood pressure, salivation & vomiting."
+      }
+    ]
+  },
+  {
+    "id": "ENDOCRINE",
+    "ch": "Ch. 6",
+    "hi": "अंतःस्रावी ग्रंथियाँ",
+    "en": "Human Endocrine Glands",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 6 (चित्र 6.7 व सारणी 6.1 — हार्मोन)",
+    "subEn": "Class 10 Science • Chapter 6 (Fig. 6.7 & Table 6.1 — Hormones)",
+    "hasAnim": false,
+    "labels": [
+      {
+        "id": "E1",
+        "side": "L",
+        "ly": 52,
+        "tx": 315,
+        "ty": 66,
+        "hi": "पीयूष ग्रंथि",
+        "en": "Pituitary Gland",
+        "fnHi": "वृद्धि हार्मोन (Growth Hormone) स्रावित करती है; बचपन में इसकी कमी से बौनापन होता है।",
+        "fnEn": "Secretes growth hormone stimulating growth in all organs; deficiency causes dwarfism."
+      },
+      {
+        "id": "E2",
+        "side": "L",
+        "ly": 134,
+        "tx": 308,
+        "ty": 136,
+        "hi": "थायरॉइड ग्रंथि",
+        "en": "Thyroid Gland",
+        "fnHi": "थायरॉक्सिन स्रावित करती है (आयोडीन आवश्यक) जो कार्बोहाइड्रेट, प्रोटीन व वसा उपापचय नियंत्रित करता है।",
+        "fnEn": "Produces thyroxin (requires iodine) regulating carbohydrate, protein and fat metabolism."
+      },
+      {
+        "id": "E3",
+        "side": "L",
+        "ly": 222,
+        "tx": 294,
+        "ty": 212,
+        "hi": "अधिवृक्क ग्रंथि",
+        "en": "Adrenal Gland",
+        "fnHi": "वृक्कों के ऊपर स्थित; एड्रीनलीन स्रावित कर हृदय स्पंदन व श्वसन दर बढ़ा आपात स्थिति हेतु तैयार करती है।",
+        "fnEn": "Located atop kidneys; secretes adrenaline into blood for fight-or-flight emergency response."
+      },
+      {
+        "id": "E4",
+        "side": "L",
+        "ly": 312,
+        "tx": 312,
+        "ty": 356,
+        "hi": "वृषण (नर में)",
+        "en": "Testis (Male)",
+        "fnHi": "टेस्टोस्टेरॉन हार्मोन स्रावित करता है जो शुक्राणु निर्माण व यौवनारंभ के लक्षण नियंत्रित करता है।",
+        "fnEn": "Secretes testosterone regulating sperm formation and male puberty changes."
+      },
+      {
+        "id": "E5",
+        "side": "R",
+        "ly": 52,
+        "tx": 326,
+        "ty": 58,
+        "hi": "पीनियल ग्रंथि",
+        "en": "Pineal Gland",
+        "fnHi": "मस्तिष्क में स्थित छोटी अंतःस्रावी ग्रंथि जो दैनिक जैविक लय के नियमन में सहायक है।",
+        "fnEn": "Small endocrine gland located in the brain helping regulate biological rhythms."
+      },
+      {
+        "id": "E6",
+        "side": "R",
+        "ly": 134,
+        "tx": 320,
+        "ty": 168,
+        "hi": "थाइमस ग्रंथि",
+        "en": "Thymus Gland",
+        "fnHi": "वक्ष के ऊपरी भाग में स्थित ग्रंथि जो शरीर की प्रतिरक्षा प्रणाली के विकास में सहायक है।",
+        "fnEn": "Located in upper chest; supports development of the body's immune system."
+      },
+      {
+        "id": "E7",
+        "side": "R",
+        "ly": 222,
+        "tx": 328,
+        "ty": 236,
+        "hi": "अग्न्याशय",
+        "en": "Pancreas",
+        "fnHi": "इंसुलिन हार्मोन स्रावित करता है जो रक्त शर्करा स्तर नियंत्रित करता है; कमी से मधुमेह (Diabetes) होता है।",
+        "fnEn": "Produces insulin to regulate blood sugar level; deficiency causes diabetes."
+      },
+      {
+        "id": "E8",
+        "side": "R",
+        "ly": 312,
+        "tx": 344,
+        "ty": 304,
+        "hi": "अंडाशय (मादा में)",
+        "en": "Ovary (Female)",
+        "fnHi": "एस्ट्रोजन हार्मोन स्रावित करता है जो मादा जनन अंगों के विकास व ऋतुस्राव चक्र का नियमन करता है।",
+        "fnEn": "Secretes oestrogen for development of female sex organs and menstrual cycle regulation."
+      }
+    ]
+  },
+  {
+    "id": "FLOWER",
+    "ch": "Ch. 7",
+    "hi": "पुष्प की अनुदैर्ध्य काट",
+    "en": "L.S. of Flower & Fertilisation",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 7 (चित्र 7.7 व 7.8 — परागण व निषेचन)",
+    "subEn": "Class 10 Science • Chapter 7 (Fig. 7.7 & 7.8 — Pollination & Fertilisation)",
+    "hasAnim": true,
+    "animHi": "⚡ पराग नलिका अंकुरण (वर्तिकाग्र → पराग नलिका → अंडाशय में निषेचन)",
+    "animEn": "⚡ Pollen Tube Growth (Stigma → Pollen Tube → Fertilisation in Ovary)",
+    "labels": [
+      {
+        "id": "F1",
+        "side": "L",
+        "ly": 52,
+        "tx": 320,
+        "ty": 66,
+        "hi": "वर्तिकाग्र",
+        "en": "Stigma",
+        "fnHi": "स्त्रीकेसर का चिपचिपा शीर्ष भाग जो परागण के दौरान परागकणों को ग्रहण करता है।",
+        "fnEn": "Sticky terminal part of the pistil that receives pollen grains during pollination."
+      },
+      {
+        "id": "F2",
+        "side": "L",
+        "ly": 134,
+        "tx": 320,
+        "ty": 146,
+        "hi": "वर्तिका",
+        "en": "Style",
+        "fnHi": "स्त्रीकेसर का मध्य लंबा भाग जिससे होकर पराग नलिका अंडाशय तक जाती है।",
+        "fnEn": "Middle elongated part of the pistil through which the pollen tube grows toward the ovary."
+      },
+      {
+        "id": "F3",
+        "side": "L",
+        "ly": 222,
+        "tx": 320,
+        "ty": 182,
+        "hi": "पराग नलिका",
+        "en": "Pollen Tube",
+        "fnHi": "अंकुरित परागकण से निकलकर नर युग्मक को अंडाशय स्थित बीजांड तक पहुँचाने वाली नलिका।",
+        "fnEn": "Tube growing out of pollen grain to carry male germ-cell through style to ovule."
+      },
+      {
+        "id": "F4",
+        "side": "L",
+        "ly": 312,
+        "tx": 304,
+        "ty": 268,
+        "hi": "अंडाशय",
+        "en": "Ovary",
+        "fnHi": "स्त्रीकेसर का फूला हुआ निचला भाग; निषेचन के बाद तेजी से वृद्धि कर फल (Fruit) बनाता है।",
+        "fnEn": "Swollen bottom part of pistil containing ovules; ripens to form a fruit after fertilisation."
+      },
+      {
+        "id": "F5",
+        "side": "R",
+        "ly": 52,
+        "tx": 388,
+        "ty": 106,
+        "hi": "परागकोष",
+        "en": "Anther",
+        "fnHi": "पुंकेसर का शीर्ष भाग जो पीले रंग के परागकण (नर युग्मक) उत्पन्न करता है।",
+        "fnEn": "Top part of stamen producing yellowish pollen grains containing male germ-cells."
+      },
+      {
+        "id": "F6",
+        "side": "R",
+        "ly": 134,
+        "tx": 374,
+        "ty": 168,
+        "hi": "तंतु",
+        "en": "Filament",
+        "fnHi": "पुंकेसर का पतला डंठल जो परागकोष को ऊपर की ओर सहारा देता है।",
+        "fnEn": "Slender stalk of the stamen supporting the anther."
+      },
+      {
+        "id": "F7",
+        "side": "R",
+        "ly": 222,
+        "tx": 414,
+        "ty": 205,
+        "hi": "पंखुड़ी (दल)",
+        "en": "Petal",
+        "fnHi": "पुष्प की रंगीन पत्तियाँ जो परागण हेतु कीटों व पक्षियों को आकर्षित करती हैं।",
+        "fnEn": "Brightly coloured flower parts that attract insects and birds for pollination."
+      },
+      {
+        "id": "F8",
+        "side": "R",
+        "ly": 312,
+        "tx": 362,
+        "ty": 306,
+        "hi": "बाह्यदल व बीजांड",
+        "en": "Sepal & Ovule",
+        "fnHi": "बाह्यदल कली की रक्षा करते हैं; अंडाशय के भीतर बीजांड निषेचन के बाद कठोर आवरण युक्त बीज बनता है।",
+        "fnEn": "Sepals protect the bud; ovule inside ovary contains egg cell and develops into a seed."
+      }
+    ]
+  },
+  {
+    "id": "REPRO_HUMAN",
+    "ch": "Ch. 7",
+    "hi": "मानव जनन तंत्र (नर व मादा)",
+    "en": "Human Reproductive Systems",
+    "subHi": "कक्षा 10 विज्ञान • अध्याय 7 (चित्र 7.10 व 7.11 — नर व मादा अंग)",
+    "subEn": "Class 10 Science • Chapter 7 (Fig. 7.10 & 7.11 — Male & Female Organs)",
+    "hasAnim": false,
+    "labels": [
+      {
+        "id": "RH1",
+        "side": "L",
+        "ly": 52,
+        "tx": 182,
+        "ty": 276,
+        "hi": "वृषण व वृषणकोष",
+        "en": "Testis & Scrotum",
+        "fnHi": "उदर गुहा के बाहर कम ताप पर शुक्राणु निर्माण तथा टेस्टोस्टेरॉन हार्मोन स्रावित करते हैं।",
+        "fnEn": "Located outside abdominal cavity for lower temp; produce sperms and testosterone."
+      },
+      {
+        "id": "RH2",
+        "side": "L",
+        "ly": 134,
+        "tx": 152,
+        "ty": 195,
+        "hi": "शुक्रवाहिनी",
+        "en": "Vas Deferens",
+        "fnHi": "वृषण से शुक्राणुओं को मूत्राशय से आने वाली नली (मूत्रमार्ग) तक ले जाने वाली वाहिनी।",
+        "fnEn": "Delivers sperms from the testis up to join the urethra coming from the urinary bladder."
+      },
+      {
+        "id": "RH3",
+        "side": "L",
+        "ly": 222,
+        "tx": 212,
+        "ty": 158,
+        "hi": "शुक्राशय व प्रोस्टेट",
+        "en": "Seminal Vesicle & Prostate",
+        "fnHi": "अपना तरल स्राव मिलाकर शुक्राणुओं के परिवहन को सुगम बनाती हैं तथा पोषण देती हैं।",
+        "fnEn": "Add fluid secretions making sperm transport easier and providing nutrition."
+      },
+      {
+        "id": "RH4",
+        "side": "L",
+        "ly": 312,
+        "tx": 252,
+        "ty": 236,
+        "hi": "मूत्रमार्ग व शिश्न",
+        "en": "Urethra & Penis",
+        "fnHi": "मूत्रमार्ग शुक्राणु व मूत्र दोनों का उभय मार्ग है; शिश्न शुक्राणुओं को निषेचन स्थल तक पहुँचाता है।",
+        "fnEn": "Urethra is common passage for sperms & urine; penis transfers sperms into female tract."
+      },
+      {
+        "id": "RH5",
+        "side": "R",
+        "ly": 52,
+        "tx": 416,
+        "ty": 124,
+        "hi": "अंडवाहिनी (फैलोपियन)",
+        "en": "Oviduct (Fallopian Tube)",
+        "fnHi": "अंडाणु को अंडाशय से गर्भाशय तक ले जाती है; शुक्राणु व अंडाणु का निषेचन यहीं होता है।",
+        "fnEn": "Carries egg from ovary to uterus; exact site where fertilisation takes place."
+      },
+      {
+        "id": "RH6",
+        "side": "R",
+        "ly": 134,
+        "tx": 398,
+        "ty": 162,
+        "hi": "अंडाशय",
+        "en": "Ovary",
+        "fnHi": "प्रति माह एक परिपक्व अंडाणु उत्पन्न करता है तथा एस्ट्रोजन हार्मोन स्रावित करता है।",
+        "fnEn": "Produces one mature egg every month and secretes female sex hormones."
+      },
+      {
+        "id": "RH7",
+        "side": "R",
+        "ly": 222,
+        "tx": 460,
+        "ty": 192,
+        "hi": "गर्भाशय",
+        "en": "Uterus",
+        "fnHi": "लचीली थैलीनुमा संरचना जहाँ भ्रूण का रोपण होता है और प्लैसेंटा द्वारा 9 माह तक पोषण मिलता है।",
+        "fnEn": "Elastic bag-like organ where embryo implants and gets nourished via placenta for ~9 months."
+      },
+      {
+        "id": "RH8",
+        "side": "R",
+        "ly": 312,
+        "tx": 460,
+        "ty": 295,
+        "hi": "ग्रीवा व योनि",
+        "en": "Cervix & Vagina",
+        "fnHi": "गर्भाशय ग्रीवा द्वारा योनि में खुलता है; योनि शुक्राणु प्रवेश, ऋतुस्राव व शिशु जन्म का मार्ग है।",
+        "fnEn": "Uterus opens into vagina through cervix; passage for sperm entry, menstruation & childbirth."
+      }
+    ]
+  }
+];
+const MATCH_DECKS = {
+  "REPRO": {
+    "hi": "🧬 अलैंगिक जनन विधियाँ (अध्याय 7)",
+    "en": "🧬 Asexual Reproduction Modes (Ch. 7)",
+    "pairs": [
+      {
+        "id": "M_R1",
+        "leftHi": "अमीबा (Amoeba)",
+        "leftEn": "Amoeba",
+        "rightHi": "किसी भी तल में द्विखंडन",
+        "rightEn": "Binary fission in any plane"
+      },
+      {
+        "id": "M_R2",
+        "leftHi": "लीशमैनिया (कालाज़ार)",
+        "leftEn": "Leishmania (Kala-azar)",
+        "rightHi": "निश्चित तल में द्विखंडन",
+        "rightEn": "Binary fission in definite orientation"
+      },
+      {
+        "id": "M_R3",
+        "leftHi": "प्लैज़्मोडियम (मलेरिया परजीवी)",
+        "leftEn": "Plasmodium (Malarial parasite)",
+        "rightHi": "बहुखंडन (एक साथ अनेक संतति)",
+        "rightEn": "Multiple fission (many daughter cells)"
+      },
+      {
+        "id": "M_R4",
+        "leftHi": "स्पाइरोगाइरा (Spirogyra)",
+        "leftEn": "Spirogyra",
+        "rightHi": "खंडन (Fragmentation)",
+        "rightEn": "Fragmentation into pieces"
+      },
+      {
+        "id": "M_R5",
+        "leftHi": "प्लेनेरिया (Planaria)",
+        "leftEn": "Planaria",
+        "rightHi": "पुनरुद्भवन (Regeneration)",
+        "rightEn": "Regeneration from cut body parts"
+      },
+      {
+        "id": "M_R6",
+        "leftHi": "हाइड्रा व यीस्ट",
+        "leftEn": "Hydra & Yeast",
+        "rightHi": "मुकुलन (Budding)",
+        "rightEn": "Budding (outgrowth detaches)"
+      },
+      {
+        "id": "M_R7",
+        "leftHi": "ब्रायोफ़िलम (Bryophyllum)",
+        "leftEn": "Bryophyllum",
+        "rightHi": "पत्ती की कोर पर कलिका (कायिक प्रवर्धन)",
+        "rightEn": "Leaf-margin buds (Vegetative propagation)"
+      },
+      {
+        "id": "M_R8",
+        "leftHi": "राइज़ोपस (ब्रेड मोल्ड)",
+        "leftEn": "Rhizopus (Bread Mould)",
+        "rightHi": "बीजाणु समासंघ (Spore Formation)",
+        "rightEn": "Spore formation in sporangia"
+      }
+    ]
+  },
+  "HORMONES": {
+    "hi": "🧪 अंतःस्रावी व पादप हार्मोन (अध्याय 6)",
+    "en": "🧪 Endocrine & Plant Hormones (Ch. 6)",
+    "pairs": [
+      {
+        "id": "M_H1",
+        "leftHi": "वृद्धि हार्मोन (पीयूष ग्रंथि)",
+        "leftEn": "Growth Hormone (Pituitary)",
+        "rightHi": "सभी अंगों की वृद्धि; कमी से बौनापन",
+        "rightEn": "Stimulates growth; deficiency causes dwarfism"
+      },
+      {
+        "id": "M_H2",
+        "leftHi": "थायरॉक्सिन (थायरॉइड ग्रंथि)",
+        "leftEn": "Thyroxin (Thyroid)",
+        "rightHi": "उपापचय नियमन; आयोडीन कमी से घेंघा",
+        "rightEn": "Regulates metabolism; iodine lack causes goitre"
+      },
+      {
+        "id": "M_H3",
+        "leftHi": "इंसुलिन (अग्न्याशय)",
+        "leftEn": "Insulin (Pancreas)",
+        "rightHi": "रक्त शर्करा नियंत्रण; कमी से मधुमेह",
+        "rightEn": "Regulates blood sugar; lack causes diabetes"
+      },
+      {
+        "id": "M_H4",
+        "leftHi": "एड्रीनलीन (अधिवृक्क ग्रंथि)",
+        "leftEn": "Adrenaline (Adrenal)",
+        "rightHi": "आपात स्थिति में हृदय व श्वसन दर बढ़ाना",
+        "rightEn": "Increases heart & breathing rate in emergency"
+      },
+      {
+        "id": "M_H5",
+        "leftHi": "टेस्टोस्टेरॉन (वृषण)",
+        "leftEn": "Testosterone (Testes)",
+        "rightHi": "शुक्राणु निर्माण व नर यौवनारंभ लक्षण",
+        "rightEn": "Sperm formation & male puberty changes"
+      },
+      {
+        "id": "M_H6",
+        "leftHi": "एस्ट्रोजन (अंडाशय)",
+        "leftEn": "Oestrogen (Ovaries)",
+        "rightHi": "मादा जनन अंग विकास व ऋतुस्राव नियमन",
+        "rightEn": "Female organ development & menstrual cycle"
+      },
+      {
+        "id": "M_H7",
+        "leftHi": "ऑक्सिन व जिबरेलिन (पादप)",
+        "leftEn": "Auxin & Gibberellin (Plant)",
+        "rightHi": "प्ररोह की लंबाई व प्रकाशानुवर्तन वृद्धि",
+        "rightEn": "Shoot elongation & phototropic bending"
+      },
+      {
+        "id": "M_H8",
+        "leftHi": "एब्सिसिक अम्ल (पादप)",
+        "leftEn": "Abscisic Acid (Plant)",
+        "rightHi": "वृद्धि संदमन व पत्तियों का मुरझाना",
+        "rightEn": "Inhibits plant growth; wilting of leaves"
+      }
+    ]
+  },
+  "ENZYMES": {
+    "hi": "⚗️ पाचक एंजाइम व श्वसन पथ (अध्याय 5)",
+    "en": "⚗️ Digestive Enzymes & Respiration (Ch. 5)",
+    "pairs": [
+      {
+        "id": "M_E1",
+        "leftHi": "लार एमाइलेज (लार ग्रंथि)",
+        "leftEn": "Salivary Amylase",
+        "rightHi": "स्टार्च (मंड) को सरल शर्करा में बदलना",
+        "rightEn": "Breaks down complex starch into simple sugar"
+      },
+      {
+        "id": "M_E2",
+        "leftHi": "पेप्सिन + HCl (आमाशय)",
+        "leftEn": "Pepsin + HCl (Stomach)",
+        "rightHi": "अम्लीय माध्यम में प्रोटीन का पाचन",
+        "rightEn": "Digests proteins in an acidic medium"
+      },
+      {
+        "id": "M_E3",
+        "leftHi": "पित्त रस (यकृत)",
+        "leftEn": "Bile Juice (Liver)",
+        "rightHi": "वसा का इमल्सीकरण व माध्यम क्षारीय करना",
+        "rightEn": "Emulsifies large fat globules & makes food alkaline"
+      },
+      {
+        "id": "M_E4",
+        "leftHi": "ट्रिप्सिन व लाइपेज (अग्न्याशय)",
+        "leftEn": "Trypsin & Lipase (Pancreas)",
+        "rightHi": "क्षारीय माध्यम में प्रोटीन व वसा पाचन",
+        "rightEn": "Digests proteins and emulsified fats"
+      },
+      {
+        "id": "M_E5",
+        "leftHi": "कोशिकाद्रव्य (ग्लाइकोलाइसिस)",
+        "leftEn": "Cytoplasm (Step 1)",
+        "rightHi": "ग्लूकोज़ (6C) → पायरुवेट (3C) + ऊर्जा",
+        "rightEn": "Glucose (6-carbon) → Pyruvate (3-carbon)"
+      },
+      {
+        "id": "M_E6",
+        "leftHi": "यीस्ट किण्वन (O₂ की अनुपस्थिति)",
+        "leftEn": "Yeast Fermentation (No O₂)",
+        "rightHi": "इथेनॉल (2C) + CO₂ + ऊर्जा",
+        "rightEn": "Ethanol (2-carbon) + CO₂ + Energy"
+      },
+      {
+        "id": "M_E7",
+        "leftHi": "पेशी कोशिका (O₂ का अभाव)",
+        "leftEn": "Muscle Cells (Lack of O₂)",
+        "rightHi": "लैक्टिक अम्ल (3C) + ऊर्जा (ऐंठन)",
+        "rightEn": "Lactic acid (3-carbon) + Energy (cramps)"
+      },
+      {
+        "id": "M_E8",
+        "leftHi": "माइटोकॉन्ड्रिया (O₂ की उपस्थिति)",
+        "leftEn": "Mitochondria (Aerobic)",
+        "rightHi": "CO₂ + जल + अत्यधिक ऊर्जा (ATP)",
+        "rightEn": "CO₂ + Water + High Energy (ATP)"
+      }
+    ]
+  }
+};
+
+const UI_TEXT = {
+  hi: {
+    brandTitle: '🧬 कक्षा 10 बायो-डायग्राम लैब (NCERT Ch. 5–7)',
+    introBtn: '🎙️ परिचय',
+    feedbackBtn: '💬 फीडबैक',
+    langBtn: '🌐 हिंदी',
+    modeExplore: '📖 एटलस सीखें',
+    modeLabel: '🏷️ लेबल पज़ल',
+    modeQuiz: '🧠 कार्य क्विज़',
+    modeMatch: '🔬 मैच एरिना',
+    peekBtn: '👁️ चित्र देखें',
+    hintBtn: '💡 हिंट',
+    skipBtn: '⏭️ अभी शुरू करें',
+    peekWait: (s) => `👁️ चित्र के अंगों को ध्यान से याद करें... (${s}s)`,
+    labelReady: 'नीचे से नाम खींचकर या टैप करके चित्र के सही खाली बॉक्स (?) पर रखें!',
+    exploreReady: '📖 चित्र के किसी भी अंग पर टैप करें और उसका NCERT कार्य व एंजाइम/हार्मोन जानें!',
+    tapPrompt: (nm) => `🎯 "${nm}" चुना गया! अब चित्र के सही खाली बॉक्स (?) पर टैप करें।`,
+    diagDoneTray: (nm) => `🏆 शाबाश ${nm}! यह चित्र 100% पूरा हो गया!`,
+    repTitle: '🏆 बायो-लैब सर्टिफिकेट व रिपोर्ट कार्ड!',
+    repAccLbl: 'सटीकता',
+    repComboLbl: 'बेस्ट कॉम्बो',
+    repStarsLbl: 'स्टार्स',
+    repTotalLbl: 'सही हल',
+    repReplay: '🔄 दोबारा अभ्यास',
+    repNext: 'अगला चित्र ⏭️',
+    repShare: '📲 रिपोर्ट WhatsApp पर शेयर करें',
+    listenFn: '🔊 सुनें',
+    quizTapHint: 'चित्र में सही भाग पर टैप करें!'
+  },
+  en: {
+    brandTitle: '🧬 Class 10 Bio-Diagram Lab (NCERT Ch. 5–7)',
+    introBtn: '🎙️ Guide',
+    feedbackBtn: '💬 Feedback',
+    langBtn: '🌐 ENG',
+    modeExplore: '📖 Explore Atlas',
+    modeLabel: '🏷️ Label Puzzle',
+    modeQuiz: '🧠 Function Quiz',
+    modeMatch: '🔬 Match Arena',
+    peekBtn: '👁️ Peek',
+    hintBtn: '💡 Hint',
+    skipBtn: '⏭️ Start Now',
+    peekWait: (s) => `👁️ Memorize the diagram labels... (${s}s)`,
+    labelReady: 'Drag a label chip OR tap a chip below then tap its matching box (?) on the diagram!',
+    exploreReady: '📖 Tap any organ/part on the diagram to learn its NCERT function & enzyme/hormone!',
+    tapPrompt: (nm) => `🎯 "${nm}" selected! Now tap its matching slot (?) on the diagram.`,
+    diagDoneTray: (nm) => `🏆 Great job ${nm}! Diagram 100% completed!`,
+    repTitle: '🏆 Bio-Lab Certificate & Report Card!',
+    repAccLbl: 'Accuracy',
+    repComboLbl: 'Best Combo',
+    repStarsLbl: 'Stars',
+    repTotalLbl: 'Solved',
+    repReplay: '🔄 Practice Again',
+    repNext: 'Next Diagram ⏭️',
+    repShare: '📲 Share Report on WhatsApp',
+    listenFn: '🔊 Listen',
+    quizTapHint: 'Tap the matching part directly on the diagram!'
+  }
+};
+
+const INTRO_SCRIPT_HI = "नमस्ते विद्यार्थियों! ज्ञानू एआई बाय ऋषि सर के कक्षा 10 बायो-डायग्राम लैब में आपका स्वागत है। यह पोर्टल एनसीईआरटी विज्ञान के तीन महत्वपूर्ण अध्यायों—जैव प्रक्रम, नियंत्रण एवं समन्वय, तथा जीव जनन कैसे करते हैं—के सभी प्रमुख चित्रों को खेल-खेल में याद कराने के लिए बनाया गया है। एटलस सीखें मोड में किसी भी अंग पर टैप करके उसका कार्य और लाइव एनिमेशन देखें। लेबल पज़ल में ज़ूम करके नामों को सही तीरों पर जोड़ें, और कार्य क्विज़ व मैच एरिना से बोर्ड परीक्षा की पक्की तैयारी करें।";
+const INTRO_SCRIPT_EN = "Welcome students to the Class 10 Bio-Diagram Lab by Gyanu AI by Rishi Sir, covering NCERT Science Chapters 5, 6, and 7. Use Explore Atlas mode to tap any organ and watch live physiological animations like heart double circulation, nerve impulse, and pollen tube growth. Practice in Label Puzzle mode with zoom, and test yourself in Function Quiz and Match Arena.";
+
+/* ================= 4. AUDIO, SPEECH & CONFETTI ================= */
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playSound(type) {
+  if (isMuted || !audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+    if (type === 'right') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523, now);
+      osc.frequency.setValueAtTime(659, now + 0.08);
+      osc.frequency.setValueAtTime(784, now + 0.16);
+      g.gain.setValueAtTime(0.3, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.34);
+      osc.start(now); osc.stop(now + 0.34);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(195, now);
+      osc.frequency.linearRampToValueAtTime(118, now + 0.22);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+      osc.start(now); osc.stop(now + 0.22);
+    } else if (type === 'pop') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(740, now + 0.08);
+      g.gain.setValueAtTime(0.18, now);
+      g.gain.linearRampToValueAtTime(0.01, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    }
+  } catch (e) {}
+}
+
+function stopSpeech() {
+  const mp3 = document.getElementById('customIntroAudio');
+  if (mp3) { mp3.pause(); mp3.currentTime = 0; }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function speakText(hiText, enText, updateBanner = true) {
+  const txt = lang === 'hi' ? hiText : (enText || hiText);
+  if (updateBanner) setBanner(txt);
+  if (isMuted || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+    u.rate = 0.96;
+    const voices = window.speechSynthesis.getVoices();
+    const v = voices.find(vo => vo.lang.toLowerCase().includes(lang === 'hi' ? 'hi' : 'en'));
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function setBanner(htmlText, showSkip = false) {
+  const b = document.getElementById('voiceBanner');
+  b.innerHTML = `<span>${htmlText}</span>` + (showSkip ? `<button class="skip-peek-btn" onclick="skipPeekNow()">${UI_TEXT[lang].skipBtn}</button>` : '');
+}
+
+function addStars(n) {
+  totalStars += n;
+  sessionStars += n;
+  safeSet(KEY_STARS, String(totalStars));
+  document.getElementById('starCounter').textContent = `⭐ ${totalStars}`;
+}
+
+function recordStreakHit() {
+  currentStreak++;
+  if (currentStreak > bestStreak) bestStreak = currentStreak;
+  const badge = document.getElementById('streakBadge');
+  if (currentStreak >= 2) {
+    badge.textContent = `🔥 ${currentStreak}x`;
+    badge.classList.add('show');
+  }
+  if ([3, 5, 8, 12].includes(currentStreak)) {
+    addStars(5);
+    const toast = document.getElementById('comboToast');
+    toast.textContent = `🔥 ${currentStreak}x Combo! +5 ⭐`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+}
+
+function resetStreak() {
+  currentStreak = 0;
+  document.getElementById('streakBadge').classList.remove('show');
+}
+
+/* Confetti Engine */
+const confCanvas = document.getElementById('confettiCanvas');
+const confCtx = confCanvas.getContext('2d');
+let confetti = [];
+function resizeConfetti() {
+  confCanvas.width = confCanvas.parentElement.clientWidth;
+  confCanvas.height = confCanvas.parentElement.clientHeight;
+}
+window.addEventListener('resize', resizeConfetti);
+
+function burstConfetti(x, y, count = 30) {
+  const cols = ['#22c55e', '#fde047', '#38bdf8', '#f43f5e', '#a855f7', '#ffffff'];
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = Math.random() * 5.5 + 2;
+    confetti.push({
+      x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2,
+      col: cols[Math.floor(Math.random() * cols.length)],
+      r: Math.random() * 3.8 + 2, alpha: 1
+    });
+  }
+}
+function animateConfetti() {
+  confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+  for (let i = confetti.length - 1; i >= 0; i--) {
+    const p = confetti[i];
+    p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.alpha -= 0.022;
+    confCtx.globalAlpha = Math.max(0, p.alpha);
+    confCtx.fillStyle = p.col;
+    confCtx.beginPath();
+    confCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    confCtx.fill();
+    if (p.alpha <= 0) confetti.splice(i, 1);
+  }
+  confCtx.globalAlpha = 1;
+  requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+/* ================= 5. CUSTOM VECTOR SVG ARTWORK FOR ALL 9 NCERT DIAGRAMS ================= */
+function getDiagramBaseSVG(diagId, showFlow) {
+  switch (diagId) {
+    case 'HEART':
+      return `
+        <!-- Aorta Arch -->
+        <path d="M300,130 C300,66 365,62 365,120 L365,155 L335,155 L335,112 C335,96 322,96 322,135 Z" fill="#ef4444" stroke="#fca5a5" stroke-width="2"/>
+        <!-- Vena Cava Superior & Inferior -->
+        <rect x="252" y="64" width="24" height="86" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+        <rect x="255" y="295" width="22" height="72" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+        <!-- Pulmonary Artery -->
+        <path d="M292,185 L292,126 L232,110 L236,96 L305,114 L388,96 L392,110 L316,128 L316,185 Z" fill="#3b82f6" stroke="#bfdbfe" stroke-width="1.8"/>
+        <!-- Pulmonary Veins -->
+        <rect x="372" y="142" width="44" height="12" rx="4" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
+        <rect x="372" y="160" width="44" height="12" rx="4" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
+        <!-- Outer Heart Wall -->
+        <path d="M250,145 C220,175 225,295 316,356 C408,305 415,180 382,145 C355,125 280,125 250,145 Z" fill="#991b1b" stroke="#fecaca" stroke-width="3"/>
+        <!-- Right Atrium & Right Ventricle (Deoxygenated Blue-Tint) -->
+        <path d="M254,152 C238,172 240,210 264,222 L308,222 L308,152 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.8"/>
+        <path d="M256,232 C248,272 274,316 310,338 L310,232 Z" fill="#1e40af" stroke="#93c5fd" stroke-width="1.8"/>
+        <!-- Left Atrium & Left Ventricle (Oxygenated Red-Peach) -->
+        <path d="M328,152 L378,152 C394,172 392,210 370,222 L328,222 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.8"/>
+        <path d="M328,232 L378,232 C386,276 364,318 328,338 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="2.5"/>
+        <!-- Septum (Dividing Wall) -->
+        <rect x="311" y="155" width="14" height="186" rx="6" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1.5"/>
+        <!-- Valves -->
+        <path d="M266,225 L284,238 M304,225 L288,238" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M332,225 L350,238 M372,225 L354,238" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+        ${showFlow ? `
+          <!-- Live Double Circulation Particles -->
+          <path id="heartBluePath" d="M264,70 L264,195 L282,285 L304,120 L380,103" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4,4"/>
+          <circle r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5">
+            <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#heartBluePath"/></animateMotion>
+          </circle>
+          <path id="heartRedPath" d="M408,152 L362,195 L354,285 L312,95 L356,82" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4,4"/>
+          <circle r="5" fill="#fde047" stroke="#dc2626" stroke-width="1.5">
+            <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#heartRedPath"/></animateMotion>
+          </circle>
+        ` : ''}
+      `;
+
+    case 'DIGESTIVE':
+      return `
+        <!-- Head & Torso Outline -->
+        <path d="M285,38 C325,38 348,62 344,98 L334,122 L386,154 L394,375 L246,375 L254,154 L298,122 L292,98 C275,96 272,72 285,62 Z" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.45)" stroke-width="2"/>
+        <!-- Buccal Cavity & Tongue -->
+        <path d="M282,68 L316,68 C322,74 322,84 314,88 L286,88 Z" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
+        <!-- Oesophagus -->
+        <path d="M314,88 L314,185 C314,195 326,198 332,195" fill="none" stroke="#fb7185" stroke-width="11" stroke-linecap="round"/>
+        <!-- Liver -->
+        <path d="M258,182 C258,168 318,166 326,180 C322,202 288,218 258,214 Z" fill="#9a3412" stroke="#fdba74" stroke-width="2"/>
+        <!-- Gall Bladder -->
+        <ellipse cx="292" cy="224" rx="9" ry="14" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.6"/>
+        <!-- Stomach -->
+        <path d="M326,188 C362,182 380,214 366,242 C354,262 322,256 318,238 C316,224 324,204 326,188 Z" fill="#f97316" stroke="#ffedd5" stroke-width="2"/>
+        <!-- Pancreas -->
+        <path d="M306,246 L354,244 L350,258 L304,256 Z" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+        <!-- Large Intestine (Colon Frame) -->
+        <path d="M274,352 L274,274 L368,274 L368,352 L322,352 L322,390" fill="none" stroke="#e11d48" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Appendix -->
+        <path d="M274,352 L264,370" stroke="#fb7185" stroke-width="6" stroke-linecap="round"/>
+        <!-- Small Intestine (Coiled Tube) -->
+        <path d="M294,288 C345,288 345,302 294,302 C345,302 345,316 294,316 C345,316 345,330 294,330 C345,330 345,342 308,342" fill="none" stroke="#fb923c" stroke-width="11" stroke-linecap="round"/>
+        ${showFlow ? `
+          <path id="foodBolusPath" d="M292,76 L314,88 L314,185 L348,215 L322,296 L322,328 L368,290 L368,352 L322,352 L322,388" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4,4"/>
+          <circle r="5.5" fill="#fde047" stroke="#0f172a" stroke-width="1.5">
+            <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#foodBolusPath"/></animateMotion>
+          </circle>
+        ` : ''}
+      `;
+
+    case 'RESPIRATORY':
+      return `
+        <!-- Head & Chest Silhouette -->
+        <path d="M286,44 C326,44 348,68 344,104 L334,126 L398,162 L404,365 L236,365 L242,162 L304,126 L296,104 C278,100 274,78 286,66 Z" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.42)" stroke-width="2"/>
+        <!-- Nasal Passage & Pharynx -->
+        <path d="M280,72 L316,72 L320,124" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Trachea -->
+        <rect x="313" y="124" width="14" height="82" rx="4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.6"/>
+        <!-- Rings of Cartilage -->
+        <path d="M312,138 H328 M312,150 H328 M312,162 H328 M312,174 H328 M312,186 H328 M312,198 H328" stroke="#fde047" stroke-width="2.4"/>
+        <!-- Left & Right Lungs -->
+        <path d="M308,184 C268,188 248,246 252,324 C272,332 302,326 312,312 Z" fill="#fb7185" fill-opacity="0.72" stroke="#fecdd3" stroke-width="2"/>
+        <path d="M332,184 C372,188 392,246 388,324 C368,332 338,326 328,312 Z" fill="#fb7185" fill-opacity="0.72" stroke="#fecdd3" stroke-width="2"/>
+        <!-- Bronchi & Bronchioles -->
+        <path d="M316,204 L286,236 M324,204 L354,236" stroke="#e0f2fe" stroke-width="7" stroke-linecap="round"/>
+        <path d="M286,236 L264,268 M286,236 L292,282 M354,236 L378,266 M354,236 L348,284" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Alveolar Sacs -->
+        <circle cx="262" cy="274" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+        <circle cx="292" cy="288" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+        <circle cx="382" cy="264" r="9" fill="#fde047" stroke="#ea580c" stroke-width="1.8"/>
+        <circle cx="348" cy="290" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+        <!-- Diaphragm Dome -->
+        <path d="M250,338 Q320,316 390,338 L390,352 Q320,332 250,352 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.8"/>
+        ${showFlow ? `
+          <path id="airInPath" d="M280,72 L316,72 L320,204 L354,236 L382,264" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,4"/>
+          <circle r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5">
+            <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#airInPath"/></animateMotion>
+          </circle>
+        ` : ''}
+      `;
+
+    case 'NEPHRON':
+      return `
+        <!-- Renal Artery Branch (Red) -->
+        <path d="M210,74 L268,108" stroke="#ef4444" stroke-width="9" stroke-linecap="round"/>
+        <!-- Glomerulus Capillary Knot -->
+        <circle cx="272" cy="114" r="17" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+        <path d="M262,110 Q272,102 282,112 Q272,124 264,116" fill="none" stroke="#fde047" stroke-width="2"/>
+        <!-- Bowman's Capsule Cup -->
+        <path d="M286,90 C246,84 242,144 286,138" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+        <!-- Coiled Renal Tubule + Loop of Henle -->
+        <path d="M286,138 C320,136 334,152 346,154 C362,158 340,178 332,190 L332,318 C332,338 358,338 358,318 L358,162 C372,152 392,156 408,164" fill="none" stroke="#eab308" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Collecting Duct -->
+        <rect x="404" y="132" width="16" height="225" rx="6" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+        <path d="M390,210 L404,210 M390,275 L404,275 M390,325 L404,325" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+        <!-- Peritubular Capillaries & Renal Vein -->
+        <path d="M278,132 L292,205 L292,315 C292,332 315,332 315,315 L315,215 L212,218" fill="none" stroke="#3b82f6" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M288,245 L335,235 M288,285 L335,275" stroke="#ef4444" stroke-width="3" stroke-dasharray="3,2"/>
+        ${showFlow ? `
+          <path id="nephronFlowPath" d="M214,76 L272,114 L286,138 L344,154 L332,318 L358,318 L358,162 L412,164 L412,348" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,4"/>
+          <circle r="4.8" fill="#38bdf8" stroke="#fff" stroke-width="1.4">
+            <animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#nephronFlowPath"/></animateMotion>
+          </circle>
+        ` : ''}
+      `;
+
+    case 'STOMATA':
+      return `
+        <!-- Left: Open Stoma -->
+        <g transform="translate(0,0)">
+          <rect x="195" y="115" width="138" height="200" rx="28" fill="rgba(34,197,94,0.16)" stroke="#4ade80" stroke-width="2"/>
+          <!-- Left & Right Kidney Guard Cells -->
+          <path d="M262,145 C224,148 216,282 262,285 C246,255 246,175 262,145 Z" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
+          <path d="M268,145 C306,148 314,282 268,285 C284,255 284,175 268,145 Z" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
+          <!-- Open Stomatal Pore -->
+          <ellipse cx="265" cy="215" rx="13" ry="56" fill="#06101f" stroke="#38bdf8" stroke-width="2"/>
+          <!-- Chloroplasts & Nucleus -->
+          <circle cx="234" cy="182" r="4.5" fill="#15803d"/>
+          <circle cx="232" cy="215" r="6" fill="#991b1b"/>
+          <circle cx="234" cy="248" r="4.5" fill="#15803d"/>
+          <circle cx="296" cy="182" r="4.5" fill="#15803d"/>
+          <circle cx="298" cy="215" r="6" fill="#991b1b"/>
+          <circle cx="296" cy="248" r="4.5" fill="#15803d"/>
+          <text x="264" y="334" font-size="11" font-weight="800" fill="#86efac" text-anchor="middle">(a) खुला रंध्र / Open</text>
+        </g>
+        <!-- Right: Closed Stoma -->
+        <g transform="translate(132,0)">
+          <rect x="195" y="115" width="138" height="200" rx="28" fill="rgba(34,197,94,0.14)" stroke="#4ade80" stroke-width="2"/>
+          <path d="M263,148 C234,152 230,278 263,282 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="2.2"/>
+          <path d="M266,148 C295,152 299,278 266,282 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="2.2"/>
+          <line x1="264.5" y1="158" x2="264.5" y2="272" stroke="#06101f" stroke-width="3"/>
+          <circle cx="244" cy="215" r="5" fill="#991b1b"/>
+          <circle cx="285" cy="215" r="5" fill="#991b1b"/>
+          <text x="264" y="334" font-size="11" font-weight="800" fill="#fde047" text-anchor="middle">(b) बंद रंध्र / Closed</text>
+        </g>
+        ${showFlow ? `
+          <circle cx="265" cy="215" r="6" fill="#38bdf8" opacity="0.8">
+            <animate attributeName="rx" values="4;15;4" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="3;11;3" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+        ` : ''}
+      `;
+
+    case 'NEURON_REFLEX':
+      return `
+        <!-- Top Half: Neuron Structure -->
+        <rect x="196" y="42" width="248" height="122" rx="14" fill="rgba(30,58,138,0.28)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+        <!-- Dendrites -->
+        <path d="M255,106 L225,76 M225,76 L212,68 M225,76 L232,62 M252,112 L216,112 M255,118 L226,144 M226,144 L214,150" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+        <!-- Cell Body & Nucleus -->
+        <circle cx="268" cy="108" r="18" fill="#f97316" stroke="#fed7aa" stroke-width="2"/>
+        <circle cx="268" cy="108" r="7" fill="#7c2d12"/>
+        <!-- Axon + Myelin Sheaths -->
+        <line x1="286" y1="108" x2="404" y2="108" stroke="#fde047" stroke-width="4"/>
+        <rect x="298" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+        <rect x="328" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+        <rect x="358" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+        <!-- Nerve Endings -->
+        <path d="M404,108 L434,88 M404,108 L438,106 M404,108 L434,126" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+
+        <!-- Bottom Half: Reflex Arc -->
+        <rect x="196" y="182" width="248" height="174" rx="14" fill="rgba(15,118,110,0.22)" stroke="rgba(45,212,191,0.45)" stroke-width="1.5"/>
+        <!-- Hot Pan & Arm/Receptor -->
+        <rect x="206" y="324" width="44" height="20" rx="5" fill="#dc2626" stroke="#fca5a5" stroke-width="1.5"/>
+        <path d="M214,316 Q218,306 222,316 M230,316 Q234,306 238,316" stroke="#fde047" stroke-width="2" fill="none"/>
+        <path d="M222,334 C244,295 272,282 325,295" fill="none" stroke="#fdba74" stroke-width="14" stroke-linecap="round"/>
+        <!-- Spinal Cord Cross-Section -->
+        <ellipse cx="394" cy="252" rx="34" ry="44" fill="#cbd5e1" stroke="#ffffff" stroke-width="2"/>
+        <path d="M380,232 Q394,248 408,232 Q402,252 408,272 Q394,256 380,272 Q386,252 380,232 Z" fill="#9a3412"/>
+        <!-- Sensory & Motor Pathways -->
+        <path d="M226,328 C252,272 308,244 382,244" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <path d="M384,262 C336,268 318,288 312,308" fill="none" stroke="#4ade80" stroke-width="3"/>
+        ${showFlow ? `
+          <path id="neuronImpulsePath" d="M225,76 L268,108 L434,106" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <circle r="4.5" fill="#fde047" stroke="#dc2626" stroke-width="1.4">
+            <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#neuronImpulsePath"/></animateMotion>
+          </circle>
+          <path id="reflexLoopPath" d="M226,328 C252,272 308,244 382,244 L394,252 L384,262 C336,268 318,288 312,308" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <circle r="4.5" fill="#fde047" stroke="#0f172a" stroke-width="1.4">
+            <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#reflexLoopPath"/></animateMotion>
+          </circle>
+        ` : ''}
+      `;
+
+    case 'BRAIN':
+      return `
+        <!-- Cranium (Skull) -->
+        <path d="M214,225 C202,135 256,74 344,76 C416,78 442,148 424,222 C414,258 394,274 366,278 L342,326 L308,326 L304,268 C264,266 226,254 214,225 Z" fill="rgba(226,232,240,0.16)" stroke="#e2e8f0" stroke-width="3"/>
+        <!-- Cerebrum (Fore-brain Folds) -->
+        <path d="M224,212 C216,142 264,88 340,90 C402,92 424,148 408,206 C384,202 344,186 308,196 C278,204 252,226 224,212 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2.2"/>
+        <path d="M252,135 Q282,122 302,144 M318,116 Q352,112 372,138 M244,174 Q278,162 296,182 M334,158 Q368,154 388,176" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Corpus Callosum & Mid-Brain -->
+        <path d="M278,184 Q324,164 364,186 Q326,182 278,184 Z" fill="#fef08a"/>
+        <ellipse cx="326" cy="204" rx="18" ry="14" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+        <!-- Hypothalamus & Pituitary Gland -->
+        <circle cx="294" cy="214" r="11" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5"/>
+        <circle cx="292" cy="244" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="1.6"/>
+        <line x1="294" y1="225" x2="292" y2="236" stroke="#fbcfe8" stroke-width="2"/>
+        <!-- Pons, Medulla & Spinal Cord -->
+        <ellipse cx="316" cy="252" rx="14" ry="16" fill="#a855f7" stroke="#e9d5ff" stroke-width="1.5"/>
+        <path d="M312,266 L332,266 L336,336 L314,336 Z" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.8"/>
+        <!-- Cerebellum (Hind-brain Tree-like) -->
+        <path d="M336,222 C376,214 406,236 396,268 C384,288 352,284 336,268 Z" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+        <path d="M342,248 L382,238 M342,248 L386,254 M342,248 L374,270" stroke="#064e3b" stroke-width="2" stroke-linecap="round"/>
+      `;
+
+    case 'ENDOCRINE':
+      return `
+        <!-- Human Body Silhouette -->
+        <path d="M320,38 C342,38 356,54 354,78 L346,102 L396,128 L406,245 L384,248 L374,162 L370,275 L376,374 L334,374 L326,286 L314,286 L306,374 L264,374 L270,275 L266,162 L256,248 L234,245 L244,128 L294,102 L286,78 C284,54 298,38 320,38 Z" fill="rgba(148,163,184,0.16)" stroke="rgba(148,163,184,0.5)" stroke-width="2"/>
+        <!-- Pineal & Pituitary -->
+        <circle cx="326" cy="58" r="5" fill="#a855f7" stroke="#fff" stroke-width="1.2"/>
+        <circle cx="315" cy="67" r="6" fill="#facc15" stroke="#fff" stroke-width="1.4"/>
+        <!-- Thyroid (Butterfly in Neck) -->
+        <path d="M306,126 C302,138 312,148 320,140 C328,148 338,138 334,126 C328,132 312,132 306,126 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.6"/>
+        <!-- Thymus -->
+        <ellipse cx="320" cy="168" rx="12" ry="14" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
+        <!-- Kidneys & Adrenal Glands -->
+        <ellipse cx="296" cy="230" rx="11" ry="18" fill="#991b1b" stroke="#fca5a5" stroke-width="1.4"/>
+        <ellipse cx="344" cy="230" rx="11" ry="18" fill="#991b1b" stroke="#fca5a5" stroke-width="1.4"/>
+        <path d="M286,214 Q296,204 306,214 Z" fill="#fde047" stroke="#fff" stroke-width="1.2"/>
+        <path d="M334,214 Q344,204 354,214 Z" fill="#fde047" stroke="#fff" stroke-width="1.2"/>
+        <!-- Pancreas -->
+        <path d="M302,234 L344,230 L342,242 L300,244 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.4"/>
+        <!-- Ovaries (Pelvic) & Testes (Lower) -->
+        <circle cx="298" cy="304" r="6.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.4"/>
+        <circle cx="342" cy="304" r="6.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.4"/>
+        <ellipse cx="312" cy="356" rx="6" ry="9" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.4"/>
+        <ellipse cx="328" cy="356" rx="6" ry="9" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.4"/>
+      `;
+
+    case 'FLOWER':
+      return `
+        <!-- Stem & Receptacle -->
+        <rect x="313" y="305" width="14" height="65" rx="4" fill="#15803d"/>
+        <!-- Sepals -->
+        <path d="M312,306 L264,318 L286,294 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
+        <path d="M328,306 L376,318 L354,294 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
+        <!-- Vibrant Petals -->
+        <path d="M300,295 C224,265 212,145 278,118 C296,155 304,225 306,295 Z" fill="#f43f5e" fill-opacity="0.82" stroke="#fecdd3" stroke-width="2"/>
+        <path d="M340,295 C416,265 428,145 362,118 C344,155 336,225 334,295 Z" fill="#f43f5e" fill-opacity="0.82" stroke="#fecdd3" stroke-width="2"/>
+        <!-- Stamens (Filaments + Anthers) -->
+        <path d="M304,230 Q268,165 256,116" fill="none" stroke="#fef08a" stroke-width="3"/>
+        <ellipse cx="255" cy="112" rx="9" ry="6" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+        <path d="M336,230 Q372,165 384,116" fill="none" stroke="#fef08a" stroke-width="3"/>
+        <ellipse cx="385" cy="112" rx="9" ry="6" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+        <!-- Central Pistil (Stigma, Style, Ovary, Ovule) -->
+        <path d="M302,64 C302,54 338,54 338,64 C338,74 328,76 327,86 L327,218 C352,232 356,282 320,298 C284,282 288,232 313,218 L313,86 C312,76 302,74 302,64 Z" fill="#fb923c" stroke="#ffedd5" stroke-width="2.2"/>
+        <!-- Ovule & Female Egg Cell inside Ovary -->
+        <ellipse cx="320" cy="260" rx="16" ry="24" fill="#fde047" stroke="#9a3412" stroke-width="1.8"/>
+        <circle cx="320" cy="266" r="5" fill="#dc2626"/>
+        <!-- Pollen Grain & Growing Pollen Tube -->
+        <circle cx="320" cy="56" r="6" fill="#facc15" stroke="#7c2d12" stroke-width="1.5"/>
+        <path id="pollenTubePath" d="M320,62 L320,256" fill="none" stroke="#7c2d12" stroke-width="3" stroke-dasharray="4,2"/>
+        ${showFlow ? `
+          <circle r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1.4">
+            <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#pollenTubePath"/></animateMotion>
+          </circle>
+        ` : ''}
+      `;
+
+    case 'REPRO_HUMAN':
+      return `
+        <!-- Left Panel: Male Reproductive System -->
+        <rect x="136" y="42" width="174" height="314" rx="14" fill="rgba(30,58,138,0.26)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+        <text x="223" y="60" font-size="10.5" font-weight="800" fill="#7dd3fc" text-anchor="middle">(a) नर जनन तंत्र / Male</text>
+        <!-- Urinary Bladder -->
+        <ellipse cx="222" cy="128" rx="24" ry="20" fill="#eab308" stroke="#fef08a" stroke-width="1.6"/>
+        <!-- Seminal Vesicle & Prostate -->
+        <ellipse cx="206" cy="154" rx="9" ry="6" fill="#f97316"/>
+        <ellipse cx="218" cy="166" rx="11" ry="8" fill="#fb7185" stroke="#fff" stroke-width="1.2"/>
+        <!-- Scrotum & Testis -->
+        <path d="M166,244 C160,285 174,306 188,302 C202,298 204,268 196,244" fill="rgba(253,186,116,0.3)" stroke="#fdba74" stroke-width="2"/>
+        <ellipse cx="182" cy="276" rx="11" ry="15" fill="#f59e0b" stroke="#fef08a" stroke-width="1.8"/>
+        <!-- Vas Deferens Loop -->
+        <path d="M182,260 C150,235 152,145 206,148" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+        <!-- Urethra & Penis -->
+        <path d="M222,148 L222,195 L276,262 L262,274 L212,210" fill="#fb7185" stroke="#fecdd3" stroke-width="1.8"/>
+        <line x1="220" y1="148" x2="268" y2="266" stroke="#fde047" stroke-width="2.5"/>
+
+        <!-- Right Panel: Female Reproductive System -->
+        <rect x="330" y="42" width="174" height="314" rx="14" fill="rgba(157,23,77,0.22)" stroke="rgba(244,114,182,0.45)" stroke-width="1.5"/>
+        <text x="417" y="60" font-size="10.5" font-weight="800" fill="#f9a8d4" text-anchor="middle">(b) मादा जनन तंत्र / Female</text>
+        <!-- Left & Right Ovaries -->
+        <ellipse cx="364" cy="162" rx="13" ry="9" fill="#facc15" stroke="#fff" stroke-width="1.6"/>
+        <ellipse cx="470" cy="162" rx="13" ry="9" fill="#facc15" stroke="#fff" stroke-width="1.6"/>
+        <!-- Oviducts / Fallopian Tubes -->
+        <path d="M358,146 C356,116 386,118 398,136" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+        <path d="M476,146 C478,116 448,118 436,136" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+        <!-- Uterus -->
+        <path d="M394,132 L440,132 L430,232 L404,232 Z" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/>
+        <!-- Cervix & Vagina -->
+        <rect x="408" y="232" width="18" height="22" rx="4" fill="#be123c" stroke="#fecdd3" stroke-width="1.5"/>
+        <rect x="406" y="254" width="22" height="68" rx="6" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.8"/>
+      `;
+
+    default:
+      return '';
+  }
+}
+
+/* ================= 6. STATE, CAMERA ZOOM/PAN & UI RENDERING ================= */
+let activeMode = 'LABEL'; // 'EXPLORE' | 'LABEL' | 'QUIZ' | 'MATCH'
+let activeDiagIdx = 0;
+let activeDeckKey = 'REPRO';
+
+let liveAnimEnabled = true;
+let expLabelMode = 0; // 0: Name + Tag, 1: Name Only, 2: Clean Diagram
+
+let isPeekMode = false;
+let peekTimer = null;
+let peekCount = 6;
+
+let placedIds = new Set();
+let selectedChipId = null;
+let hintLabelId = null;
+let selectedExploreId = null;
+let traySearchQuery = '';
+
+// Quiz state
+let quizQueue = [];
+let quizIdx = 0;
+let quizMisses = 0;
+
+// Match Arena state
+let matchLeftList = [];
+let matchRightList = [];
+let selectedLeftId = null;
+let selectedRightId = null;
+let matchedPairIds = new Set();
+
+// Session metrics
+let sessionAttempts = 0;
+let sessionCorrect = 0;
+let sessionStars = 0;
+let currentStreak = 0;
+let bestStreak = 0;
+let missByLabel = {};
+let hintedNames = new Set();
+
+// Camera zoom & pan
+let zoomLevel = 1.0;
+let panOffset = { dx: 0, dy: 0 };
+let mapPanState = null;
+let pinchState = null;
+
+// Drag state
+let draggingLabel = null;
+let pendingTouch = null;
+let isTouchDrag = false;
+
+const svgEl = document.getElementById('bioSvg');
+const stageEl = document.getElementById('stageContainer');
+const matchBoxEl = document.getElementById('matchArenaBox');
+const bottomEl = document.getElementById('bottomPanel');
+const ghostEl = document.getElementById('dragGhost');
+
+function applyCameraViewBox() {
+  const baseW = 640, baseH = 400;
+  const w = baseW / zoomLevel;
+  const h = baseH / zoomLevel;
+  const maxDx = (baseW - w) / 2 + 25;
+  const maxDy = (baseH - h) / 2 + 25;
+  panOffset.dx = Math.max(-maxDx, Math.min(maxDx, panOffset.dx));
+  panOffset.dy = Math.max(-maxDy, Math.min(maxDy, panOffset.dy));
+  const x = (baseW - w) / 2 + panOffset.dx;
+  const y = (baseH - h) / 2 + panOffset.dy;
+  svgEl.setAttribute('viewBox', `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  document.getElementById('zoomLevelText').textContent = `${zoomLevel.toFixed(1)}x`;
+}
+
+function zoomIn() {
+  zoomLevel = Math.min(3.5, +(zoomLevel + 0.5).toFixed(2));
+  applyCameraViewBox();
+}
+function zoomOut() {
+  zoomLevel = Math.max(1.0, +(zoomLevel - 0.5).toFixed(2));
+  if (zoomLevel <= 1.02) { zoomLevel = 1.0; panOffset = { dx: 0, dy: 0 }; }
+  applyCameraViewBox();
+}
+function resetZoom() {
+  zoomLevel = 1.0;
+  panOffset = { dx: 0, dy: 0 };
+  applyCameraViewBox();
+}
+function focusOnPoint(px, py, targetZoom = 2.0) {
+  zoomLevel = Math.max(zoomLevel, targetZoom);
+  panOffset.dx = px - 320;
+  panOffset.dy = py - 200;
+  applyCameraViewBox();
+}
+
+function renderDiagramTabs() {
+  const bar = document.getElementById('diagramsBar');
+  bar.innerHTML = '';
+  DIAGRAMS.forEach((d, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'diag-btn' +
+      (idx === activeDiagIdx ? ' active' : '') +
+      (completedDiagrams.includes(d.id) ? ' done-diag' : '');
+    btn.textContent = `${idx + 1}. ${lang === 'hi' ? d.hi : d.en} (${d.ch})`;
+    btn.onclick = () => loadDiagram(idx);
+    bar.appendChild(btn);
+  });
+}
+
+function updateAllUIText() {
+  const t = UI_TEXT[lang];
+  document.getElementById('hdrBrandTitle').textContent = t.brandTitle;
+  document.getElementById('introBtn').textContent = t.introBtn;
+  document.getElementById('feedbackBtn').textContent = t.feedbackBtn;
+  document.getElementById('langBtn').textContent = t.langBtn;
+  document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
+  document.getElementById('muteBtn').classList.toggle('muted-on', isMuted);
+
+  const nm = studentName || (lang === 'hi' ? 'विद्यार्थी' : 'Student');
+  document.getElementById('studentTag').textContent = lang === 'hi'
+    ? `👋 स्वागत है, ${nm}! (नाम बदलें)`
+    : `👋 Welcome, ${nm}! (Edit Name)`;
+
+  document.getElementById('modeExploreBtn').textContent = t.modeExplore;
+  document.getElementById('modeLabelBtn').textContent = t.modeLabel;
+  document.getElementById('modeQuizBtn').textContent = t.modeQuiz;
+  document.getElementById('modeMatchBtn').textContent = t.modeMatch;
+
+  document.getElementById('animFlowBtn').textContent = liveAnimEnabled
+    ? (lang === 'hi' ? '⚡ लाइव प्रवाह: ON' : '⚡ Live Flow: ON')
+    : (lang === 'hi' ? '⚡ लाइव प्रवाह: OFF' : '⚡ Live Flow: OFF');
+  document.getElementById('animFlowBtn').classList.toggle('active', liveAnimEnabled);
+
+  const expModesHi = ['🏷️ सभी लेबल', '🏷️ तीर + बिंदु', '🏷️ साफ़ चित्र'];
+  const expModesEn = ['🏷️ All Labels', '🏷️ Pointers Only', '🏷️ Clean Artwork'];
+  document.getElementById('expLabelModeBtn').textContent = (lang === 'hi' ? expModesHi : expModesEn)[expLabelMode];
+
+  document.getElementById('peekBtn').textContent = t.peekBtn;
+  document.getElementById('hintBtn').textContent = t.hintBtn;
+
+  document.getElementById('deckReproBtn').textContent = lang === 'hi' ? '🧬 अलैंगिक जनन (Ch.7)' : '🧬 Asexual Repro (Ch.7)';
+  document.getElementById('deckHormoneBtn').textContent = lang === 'hi' ? '🧪 हार्मोन (Ch.6)' : '🧪 Hormones (Ch.6)';
+  document.getElementById('deckEnzymeBtn').textContent = lang === 'hi' ? '⚗️ एंजाइम व श्वसन (Ch.5)' : '⚗️ Enzymes & Resp. (Ch.5)';
+  document.getElementById('deckReproBtn').classList.toggle('active', activeDeckKey === 'REPRO');
+  document.getElementById('deckHormoneBtn').classList.toggle('active', activeDeckKey === 'HORMONES');
+  document.getElementById('deckEnzymeBtn').classList.toggle('active', activeDeckKey === 'ENZYMES');
+
+  const isExp = activeMode === 'EXPLORE';
+  const isLbl = activeMode === 'LABEL';
+  const isQiz = activeMode === 'QUIZ';
+  const isMch = activeMode === 'MATCH';
+
+  document.getElementById('animFlowBtn').style.display = isExp ? 'inline-flex' : 'none';
+  document.getElementById('expLabelModeBtn').style.display = isExp ? 'inline-flex' : 'none';
+  document.getElementById('peekBtn').style.display = isLbl ? 'inline-flex' : 'none';
+  document.getElementById('hintBtn').style.display = (isLbl || isQiz) ? 'inline-flex' : 'none';
+
+  document.getElementById('deckReproBtn').style.display = isMch ? 'inline-flex' : 'none';
+  document.getElementById('deckHormoneBtn').style.display = isMch ? 'inline-flex' : 'none';
+  document.getElementById('deckEnzymeBtn').style.display = isMch ? 'inline-flex' : 'none';
+
+  document.getElementById('diagramsBar').style.display = isMch ? 'none' : 'flex';
+  document.getElementById('zoomControls').style.display = isMch ? 'none' : 'flex';
+  svgEl.style.display = isMch ? 'none' : 'block';
+  matchBoxEl.classList.toggle('active', isMch);
+
+  document.getElementById('modeExploreBtn').classList.toggle('active', isExp);
+  document.getElementById('modeLabelBtn').classList.toggle('active', isLbl);
+  document.getElementById('modeQuizBtn').classList.toggle('active', isQiz);
+  document.getElementById('modeMatchBtn').classList.toggle('active', isMch);
+
+  document.getElementById('repAccLbl').textContent = t.repAccLbl;
+  document.getElementById('repComboLbl').textContent = t.repComboLbl;
+  document.getElementById('repStarsLbl').textContent = t.repStarsLbl;
+  document.getElementById('repTotalLbl').textContent = t.repTotalLbl;
+  document.getElementById('repReplayBtn').textContent = t.repReplay;
+  document.getElementById('repNextBtn').textContent = t.repNext;
+  document.getElementById('repShareLink').textContent = t.repShare;
+
+  renderDiagramTabs();
+}
+
+function toggleLang() {
+  lang = lang === 'hi' ? 'en' : 'hi';
+  safeSet(KEY_LANG, lang);
+  stopSpeech();
+  updateAllUIText();
+  if (activeMode === 'MATCH') {
+    renderMatchArena();
+    renderBottomPanel();
+  } else {
+    renderDiagramSVG();
+    renderBottomPanel();
+    if (activeMode === 'EXPLORE') setBanner(UI_TEXT[lang].exploreReady);
+    else if (activeMode === 'LABEL' && !isPeekMode) setBanner(UI_TEXT[lang].labelReady);
+    else if (activeMode === 'QUIZ') updateQuizBanner();
+  }
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  safeSet(KEY_MUTE, isMuted ? 'true' : 'false');
+  if (isMuted) stopSpeech();
+  updateAllUIText();
+}
+
+function toggleLiveAnim() {
+  liveAnimEnabled = !liveAnimEnabled;
+  updateAllUIText();
+  renderDiagramSVG();
+  const d = DIAGRAMS[activeDiagIdx];
+  if (liveAnimEnabled && d.hasAnim) {
+    setBanner(lang === 'hi' ? d.animHi : d.animEn);
+  }
+}
+
+function cycleExpLabelMode() {
+  expLabelMode = (expLabelMode + 1) % 3;
+  updateAllUIText();
+  renderDiagramSVG();
+}
+
+function setMode(mode) {
+  initAudio();
+  stopSpeech();
+  activeMode = mode;
+  updateAllUIText();
+  if (mode === 'MATCH') {
+    loadMatchArena(activeDeckKey);
+  } else {
+    loadDiagram(activeDiagIdx);
+  }
+}
+
+function loadDiagram(idx) {
+  initAudio();
+  stopSpeech();
+  if (peekTimer) { clearInterval(peekTimer); peekTimer = null; }
+
+  activeDiagIdx = idx;
+  const diag = DIAGRAMS[idx];
+  placedIds = new Set();
+  selectedChipId = null;
+  hintLabelId = null;
+  selectedExploreId = diag.labels[0].id;
+  traySearchQuery = '';
+  sessionAttempts = 0;
+  sessionCorrect = 0;
+  sessionStars = 0;
+  resetStreak();
+  bestStreak = 0;
+  missByLabel = {};
+  hintedNames.clear();
+
+  document.getElementById('reportModal').classList.remove('open');
+  document.getElementById('chapterTag').textContent = `NCERT Class 10 • ${diag.ch}`;
+  resetZoom();
+  updateAllUIText();
+
+  if (activeMode === 'EXPLORE') {
+    isPeekMode = false;
+    updateProgressUI();
+    renderDiagramSVG();
+    renderBottomPanel();
+    setBanner(UI_TEXT[lang].exploreReady);
+    return;
+  }
+
+  if (activeMode === 'QUIZ') {
+    isPeekMode = false;
+    quizQueue = [...diag.labels].sort(() => Math.random() - 0.5);
+    quizIdx = 0;
+    quizMisses = 0;
+    updateProgressUI();
+    renderDiagramSVG();
+    renderBottomPanel();
+    updateQuizBanner();
+    return;
+  }
+
+  // LABEL PUZZLE MODE
+  isPeekMode = true;
+  peekCount = 6;
+  updateProgressUI();
+  renderDiagramSVG();
+  renderBottomPanel();
+  const nm = studentName || (lang === 'hi' ? 'दोस्त' : 'Friend');
+  setBanner(UI_TEXT[lang].peekWait(peekCount), true);
+  speakText(`${nm}, ${diag.hi} के सभी नाम ध्यान से देखें!`, `${nm}, observe the labels of ${diag.en}!`, false);
+
+  peekTimer = setInterval(() => {
+    peekCount--;
+    if (peekCount > 0) {
+      setBanner(UI_TEXT[lang].peekWait(peekCount), true);
+      renderBottomPanel();
+    } else {
+      skipPeekNow();
+    }
+  }, 1000);
+}
+
+function skipPeekNow() {
+  if (peekTimer) { clearInterval(peekTimer); peekTimer = null; }
+  if (!isPeekMode) return;
+  isPeekMode = false;
+  playSound('pop');
+  renderDiagramSVG();
+  renderBottomPanel();
+  setBanner(UI_TEXT[lang].labelReady);
+  speakText('अब नीचे से नाम उठाकर या टैप करके सही बॉक्स में रखें!', 'Now drag or tap labels into the empty slots!', false);
+}
+
+function triggerPeek() {
+  if (activeMode !== 'LABEL' || isPeekMode) return;
+  isPeekMode = true;
+  renderDiagramSVG();
+  setBanner(lang === 'hi' ? '👁️ ध्यान से चित्र देखें (3 सेकंड)...' : '👁️ Look carefully at the diagram (3s)...');
+  setTimeout(() => {
+    isPeekMode = false;
+    renderDiagramSVG();
+    setBanner(UI_TEXT[lang].labelReady);
+  }, 3000);
+}
+
+function triggerHint() {
+  initAudio();
+  const diag = DIAGRAMS[activeDiagIdx];
+  if (activeMode === 'LABEL') {
+    if (isPeekMode) return;
+    const rem = diag.labels.filter(l => !placedIds.has(l.id));
+    if (rem.length === 0) return;
+    const target = rem.find(l => l.id === selectedChipId) || rem[0];
+    selectedChipId = target.id;
+    hintLabelId = target.id;
+    hintedNames.add(lang === 'hi' ? target.hi : target.en);
+    playSound('pop');
+    const slotX = target.side === 'L' ? 76 : 564;
+    focusOnPoint((slotX + target.tx) / 2, (target.ly + target.ty) / 2, 1.85);
+    renderDiagramSVG();
+    renderBottomPanel();
+    speakText(`हिंट: चमकते हुए बॉक्स पर "${target.hi}" रखें!`, `Hint: Place ${target.en} on the glowing slot!`);
+  } else if (activeMode === 'QUIZ') {
+    const q = quizQueue[quizIdx];
+    if (!q) return;
+    hintLabelId = q.id;
+    hintedNames.add(lang === 'hi' ? q.hi : q.en);
+    playSound('pop');
+    focusOnPoint(q.tx, q.ty, 2.0);
+    renderDiagramSVG();
+    speakText('हिंट: चित्र में चमकते हुए बिंदु पर टैप करें!', 'Hint: Tap the glowing target on the diagram!');
+  }
+}
+
+function updateProgressUI() {
+  const pill = document.getElementById('stageProgressPill');
+  const bar = document.getElementById('stageProgressBar');
+  const diag = DIAGRAMS[activeDiagIdx];
+  let pct = 0;
+
+  if (activeMode === 'EXPLORE') {
+    pill.textContent = `📖 ${diag.ch} (${diag.labels.length})`;
+    pct = 100;
+  } else if (activeMode === 'LABEL') {
+    pill.textContent = `🏷️ ${placedIds.size} / ${diag.labels.length}`;
+    pct = (placedIds.size / diag.labels.length) * 100;
+  } else if (activeMode === 'QUIZ') {
+    pill.textContent = `🧠 ${Math.min(quizIdx, quizQueue.length)} / ${quizQueue.length}`;
+    pct = (quizIdx / quizQueue.length) * 100;
+  } else {
+    const total = MATCH_DECKS[activeDeckKey].pairs.length;
+    pill.textContent = `🔬 ${matchedPairIds.size} / ${total}`;
+    pct = (matchedPairIds.size / total) * 100;
+  }
+  bar.style.width = `${Math.min(100, Math.round(pct))}%`;
+}
+
+/* ================= 7. SVG DIAGRAM & POINTER RENDERER ================= */
+function renderDiagramSVG() {
+  const diag = DIAGRAMS[activeDiagIdx];
+  const showAnim = activeMode === 'EXPLORE' && liveAnimEnabled && diag.hasAnim;
+
+  let svgHTML = `
+    <defs>
+      <filter id="glowShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.75"/>
+      </filter>
+    </defs>
+    <!-- Subtle Grid Backdrop -->
+    <rect x="148" y="34" width="344" height="346" rx="18" fill="rgba(15, 23, 42, 0.55)" stroke="rgba(56, 189, 248, 0.28)" stroke-width="1.5"/>
+    ${getDiagramBaseSVG(diag.id, showAnim)}
+  `;
+
+  // Render Pointer Lines, Target Dots & Label Slot Boxes
+  if (!(activeMode === 'EXPLORE' && expLabelMode === 2)) {
+    diag.labels.forEach(lbl => {
+      const isLeft = lbl.side === 'L';
+      const boxW = 128;
+      const boxH = 30;
+      const boxX = isLeft ? 10 : 502;
+      const boxY = lbl.ly - 15;
+      const anchorX = isLeft ? (boxX + boxW) : boxX;
+      const midX = isLeft ? (anchorX + 12) : (anchorX - 12);
+
+      const isPlaced = placedIds.has(lbl.id);
+      const isRevealed =
+        (activeMode === 'EXPLORE' && expLabelMode === 0) ||
+        (activeMode === 'LABEL' && (isPeekMode || isPlaced)) ||
+        (activeMode === 'QUIZ' && isPlaced);
+
+      const isHinted = hintLabelId === lbl.id;
+      const isExpSelected = activeMode === 'EXPLORE' && selectedExploreId === lbl.id;
+
+      let boxFill = 'rgba(15, 23, 42, 0.92)';
+      let boxStroke = '#38bdf8';
+      if (isPlaced && (activeMode === 'LABEL' || activeMode === 'QUIZ')) {
+        boxFill = '#15803d';
+        boxStroke = '#86efac';
+      } else if (isExpSelected) {
+        boxFill = '#b45309';
+        boxStroke = '#fde047';
+      } else if (activeMode === 'EXPLORE' && expLabelMode === 0) {
+        boxFill = 'rgba(30, 58, 138, 0.88)';
+        boxStroke = '#60a5fa';
+      }
+
+      const displayText = isRevealed ? (lang === 'hi' ? lbl.hi : lbl.en) : '?';
+      const textCol = isRevealed ? '#ffffff' : '#fde047';
+      const fontSize = displayText.length > 18 ? 9.4 : (displayText.length > 14 ? 10.2 : 11);
+
+      svgHTML += `
+        <g class="pointer-group" data-label-id="${lbl.id}">
+          <!-- Leader Line -->
+          <polyline points="${anchorX},${lbl.ly} ${midX},${lbl.ly} ${lbl.tx},${lbl.ty}" fill="none" stroke="${isHinted ? '#fde047' : '#94a3b8'}" stroke-width="${isHinted ? '2.4' : '1.6'}" stroke-dasharray="${isRevealed ? 'none' : '3,2'}"/>
+          <!-- Organ Target Hit Circle -->
+          <circle cx="${lbl.tx}" cy="${lbl.ty}" r="${activeMode === 'QUIZ' ? '9' : '5.5'}" fill="${isHinted ? '#f97316' : (isPlaced ? '#22c55e' : '#fde047')}" stroke="#0f172a" stroke-width="1.8" style="cursor:pointer;" class="slot-target" data-label-id="${lbl.id}"/>
+          ${!(activeMode === 'EXPLORE' && expLabelMode === 1) ? `
+            <!-- Label Slot Box -->
+            <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="8" fill="${boxFill}" stroke="${boxStroke}" stroke-width="${isHinted ? '2.5' : '1.6'}" class="slot-box ${isHinted ? 'hint-glow' : ''}" data-label-id="${lbl.id}"/>
+            <text x="${boxX + boxW / 2}" y="${lbl.ly + 4}" font-size="${fontSize}" font-weight="800" fill="${textCol}" text-anchor="middle" pointer-events="none">${displayText}</text>
+          ` : ''}
+        </g>
+      `;
+    });
+  }
+
+  svgEl.innerHTML = svgHTML;
+
+  // Bind click events to slots & organ target dots
+  svgEl.querySelectorAll('.slot-box, .slot-target').forEach(el => {
+    el.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const id = el.dataset.labelId;
+      const lbl = diag.labels.find(x => x.id === id);
+      if (lbl) handleSlotTap(lbl, ev);
+    });
+  });
+}
+
+function handleSlotTap(lbl, ev) {
+  if (mapPanState && mapPanState.moved) return;
+  initAudio();
+
+  // 1. EXPLORE MODE
+  if (activeMode === 'EXPLORE') {
+    selectedExploreId = lbl.id;
+    playSound('pop');
+    renderDiagramSVG();
+    renderBottomPanel();
+    speakText(`${lbl.hi}। ${lbl.fnHi}`, `${lbl.en}. ${lbl.fnEn}`, false);
+    setBanner(`📌 ${lang === 'hi' ? lbl.hi : lbl.en}`);
+    return;
+  }
+
+  // 2. LABEL PUZZLE MODE: TAP-TO-PLACE
+  if (activeMode === 'LABEL') {
+    if (isPeekMode) return;
+    if (!selectedChipId) {
+      if (!placedIds.has(lbl.id)) {
+        setBanner(lang === 'hi' ? '👇 पहले नीचे ट्रे से कोई नाम चुनें (टैप या ड्रैग करें)!' : '👇 First tap or drag a label chip from the bottom tray!');
+      }
+      return;
+    }
+    const diag = DIAGRAMS[activeDiagIdx];
+    const target = diag.labels.find(x => x.id === selectedChipId && !placedIds.has(x.id));
+    if (!target) { selectedChipId = null; return; }
+
+    sessionAttempts++;
+    if (lbl.id === target.id) {
+      const rect = confCanvas.getBoundingClientRect();
+      completeLabelPlacement(target, ev.clientX - rect.left, ev.clientY - rect.top);
+    } else {
+      handleLabelMiss(target);
+    }
+    return;
+  }
+
+  // 3. FUNCTION QUIZ MODE
+  if (activeMode === 'QUIZ') {
+    const q = quizQueue[quizIdx];
+    if (!q) return;
+    sessionAttempts++;
+    if (lbl.id === q.id) {
+      sessionCorrect++;
+      placedIds.add(q.id);
+      hintLabelId = null;
+      quizMisses = 0;
+      playSound('right');
+      recordStreakHit();
+      addStars(10);
+      const rect = confCanvas.getBoundingClientRect();
+      burstConfetti(ev.clientX - rect.left, ev.clientY - rect.top, 34);
+      speakText(`शाबाश! बिल्कुल सही — ${q.hi}!`, `Correct! ${q.en}!`);
+      if (zoomLevel > 1.2) resetZoom();
+      quizIdx++;
+      updateProgressUI();
+      renderDiagramSVG();
+      if (quizIdx >= quizQueue.length) {
+        setTimeout(() => showStageReportCard(), 750);
+      } else {
+        setTimeout(() => {
+          renderBottomPanel();
+          updateQuizBanner();
+        }, 650);
+      }
+    } else {
+      resetStreak();
+      quizMisses++;
+      playSound('wrong');
+      if (quizMisses >= 2) {
+        hintLabelId = q.id;
+        hintedNames.add(lang === 'hi' ? q.hi : q.en);
+        focusOnPoint(q.tx, q.ty, 2.0);
+        renderDiagramSVG();
+        speakText('यह सही भाग नहीं है — हिंट के लिए चमकते बिंदु को देखें!', 'Not quite — check the zoomed glowing dot!');
+      } else {
+        speakText(`नहीं, वह "${lbl.hi}" है! दोबारा कोशिश करें।`, `No, that is "${lbl.en}"! Try again.`);
+      }
+    }
+  }
+}
+
+function updateQuizBanner() {
+  const q = quizQueue[quizIdx];
+  if (!q) return;
+  setBanner(lang === 'hi'
+    ? `🧠 कार्य पहचानें व चित्र पर टैप करें: "${q.fnHi}"`
+    : `🧠 Identify & tap on diagram: "${q.fnEn}"`);
+}
+
+/* ================= 8. BOTTOM PANEL RENDERER ================= */
+function renderBottomPanel() {
+  bottomEl.innerHTML = '';
+  const diag = DIAGRAMS[activeDiagIdx];
+
+  // MATCH ARENA MODE
+  if (activeMode === 'MATCH') {
+    const total = MATCH_DECKS[activeDeckKey].pairs.length;
+    if (matchedPairIds.size === total) {
+      bottomEl.innerHTML = `
+        <div class="peek-msg">
+          <div>${UI_TEXT[lang].diagDoneTray(studentName || (lang === 'hi' ? 'चैंपियन' : 'Champion'))}</div>
+          <button class="skip-peek-btn" style="background:#2563eb;padding:5px 14px;" onclick="showStageReportCard()">📊 ${lang === 'hi' ? 'सर्टिफिकेट देखें' : 'View Certificate'}</button>
+        </div>
+      `;
+    } else {
+      bottomEl.innerHTML = `
+        <div class="fact-card-strip">
+          <div class="fact-main">
+            <div class="fact-title-row">
+              <span class="fact-state-name">${lang === 'hi' ? MATCH_DECKS[activeDeckKey].hi : MATCH_DECKS[activeDeckKey].en}</span>
+              <span class="fact-cap-pill">${matchedPairIds.size} / ${total}</span>
+            </div>
+            <div class="fact-body">${lang === 'hi' ? 'बाईं ओर से जीव/हार्मोन/एंजाइम चुनें और दाईं ओर उसके सही कार्य से मिलाएँ!' : 'Select an item on the left and tap its matching function on the right!'}</div>
+          </div>
+          <button class="fact-speak-btn" onclick="loadMatchArena(activeDeckKey)">🔄</button>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  // EXPLORE MODE
+  if (activeMode === 'EXPLORE') {
+    const lbl = diag.labels.find(l => l.id === selectedExploreId) || diag.labels[0];
+    bottomEl.innerHTML = `
+      <div class="fact-card-strip">
+        <div class="fact-main">
+          <div class="fact-title-row">
+            <span class="fact-state-name">📌 ${lang === 'hi' ? lbl.hi : lbl.en}</span>
+            <span class="fact-cap-pill">${diag.ch} • ${lang === 'hi' ? diag.hi : diag.en}</span>
+          </div>
+          <div class="fact-body">${lang === 'hi' ? lbl.fnHi : lbl.fnEn}</div>
+        </div>
+        <button class="fact-speak-btn" onclick="speakExploreLabel()">${UI_TEXT[lang].listenFn}</button>
+      </div>
+    `;
+    return;
+  }
+
+  // QUIZ MODE
+  if (activeMode === 'QUIZ') {
+    const q = quizQueue[quizIdx];
+    if (!q) {
+      bottomEl.innerHTML = `<div class="peek-msg">${UI_TEXT[lang].diagDoneTray(studentName || (lang === 'hi' ? 'चैंपियन' : 'Champion'))}</div>`;
+      return;
+    }
+    bottomEl.innerHTML = `
+      <div class="quiz-strip">
+        <div class="quiz-q-col">
+          <div class="quiz-meta">🧠 ${lang === 'hi' ? `प्रश्न ${quizIdx + 1} / ${quizQueue.length}` : `Question ${quizIdx + 1} / ${quizQueue.length}`} • ${UI_TEXT[lang].quizTapHint}</div>
+          <div class="quiz-prompt">${lang === 'hi' ? q.fnHi : q.fnEn}</div>
+        </div>
+        <button class="fact-speak-btn" onclick="speakQuizPrompt()">🔊</button>
+      </div>
+    `;
+    return;
+  }
+
+  // LABEL PUZZLE MODE
+  if (isPeekMode) {
+    bottomEl.innerHTML = `
+      <div class="peek-msg">
+        <div>${UI_TEXT[lang].peekWait(peekCount)}</div>
+        <button class="skip-peek-btn" style="padding:5px 14px;font-size:0.78rem;" onclick="skipPeekNow()">${UI_TEXT[lang].skipBtn}</button>
+      </div>
+    `;
+    return;
+  }
+
+  const remaining = diag.labels.filter(l => !placedIds.has(l.id));
+  if (remaining.length === 0) {
+    bottomEl.innerHTML = `
+      <div class="peek-msg">
+        <div>${UI_TEXT[lang].diagDoneTray(studentName || (lang === 'hi' ? 'चैंपियन' : 'Champion'))}</div>
+        <button class="skip-peek-btn" style="background:#2563eb;padding:5px 14px;" onclick="showStageReportCard()">📊 ${lang === 'hi' ? 'सर्टिफिकेट व रिपोर्ट देखें' : 'View Report Card'}</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (remaining.length > 6) {
+    const sBox = document.createElement('div');
+    sBox.className = 'tray-search-box';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'tray-search-input';
+    inp.placeholder = lang === 'hi' ? '🔍 खोजें...' : '🔍 Search...';
+    inp.value = traySearchQuery;
+    inp.oninput = (e) => {
+      traySearchQuery = e.target.value;
+      renderBottomPanel();
+    };
+    sBox.appendChild(inp);
+    bottomEl.appendChild(sBox);
+  }
+
+  let list = [...remaining];
+  if (traySearchQuery.trim()) {
+    const q = traySearchQuery.trim().toLowerCase();
+    list = list.filter(l => l.hi.toLowerCase().includes(q) || l.en.toLowerCase().includes(q));
+  }
+
+  list.forEach(lbl => {
+    const chip = document.createElement('div');
+    chip.className = 'label-chip' + (selectedChipId === lbl.id ? ' selected-piece' : '');
+    chip.innerHTML = `
+      <span class="chip-tag">${diag.ch}</span>
+      <span class="chip-name">${lang === 'hi' ? lbl.hi : lbl.en}</span>
+    `;
+
+    chip.addEventListener('mousedown', (e) => {
+      if (isPeekMode) return;
+      e.preventDefault();
+      initAudio();
+      pendingTouch = { lbl, startX: e.clientX, startY: e.clientY, isTouch: false, startedDrag: false };
+    });
+
+    chip.addEventListener('touchstart', (e) => {
+      if (isPeekMode) return;
+      initAudio();
+      const pt = e.touches[0];
+      pendingTouch = { lbl, startX: pt.clientX, startY: pt.clientY, isTouch: true, startedDrag: false, scrolling: false };
+    }, { passive: true });
+
+    bottomEl.appendChild(chip);
+  });
+}
+
+function speakExploreLabel() {
+  const diag = DIAGRAMS[activeDiagIdx];
+  const lbl = diag.labels.find(l => l.id === selectedExploreId) || diag.labels[0];
+  initAudio();
+  speakText(`${lbl.hi}। ${lbl.fnHi}`, `${lbl.en}. ${lbl.fnEn}`, false);
+}
+
+function speakQuizPrompt() {
+  const q = quizQueue[quizIdx];
+  if (!q) return;
+  initAudio();
+  speakText(q.fnHi, q.fnEn, false);
+}
+
+/* ================= 9. NCERT MATCH ARENA (MODE 4) ================= */
+function setMatchDeck(key) {
+  activeDeckKey = key;
+  updateAllUIText();
+  loadMatchArena(key);
+}
+
+function loadMatchArena(key) {
+  initAudio();
+  stopSpeech();
+  activeDeckKey = key;
+  const deck = MATCH_DECKS[key];
+  matchedPairIds = new Set();
+  selectedLeftId = null;
+  selectedRightId = null;
+  sessionAttempts = 0;
+  sessionCorrect = 0;
+  sessionStars = 0;
+  resetStreak();
+  bestStreak = 0;
+  hintedNames.clear();
+
+  matchLeftList = [...deck.pairs].sort(() => Math.random() - 0.5);
+  matchRightList = [...deck.pairs].sort(() => Math.random() - 0.5);
+
+  updateAllUIText();
+  updateProgressUI();
+  renderMatchArena();
+  renderBottomPanel();
+  setBanner(lang === 'hi' ? `🔬 ${deck.hi} — सही जोड़ी मिलाएँ!` : `🔬 ${deck.en} — Match the correct pairs!`);
+}
+
+function renderMatchArena() {
+  const col1Title = lang === 'hi' ? 'जीव / हार्मोन / एंजाइम' : 'Organism / Hormone / Enzyme';
+  const col2Title = lang === 'hi' ? 'विधि / कार्य' : 'Mode / Function';
+
+  let leftHTML = `<div class="match-col"><div class="match-col-title">${col1Title}</div>`;
+  matchLeftList.forEach(item => {
+    const isMatched = matchedPairIds.has(item.id);
+    const isSel = selectedLeftId === item.id;
+    leftHTML += `<div class="match-card ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}" onclick="selectMatchSide('L', '${item.id}')">${isMatched ? '✅ ' : ''}${lang === 'hi' ? item.leftHi : item.leftEn}</div>`;
+  });
+  leftHTML += `</div>`;
+
+  let rightHTML = `<div class="match-col"><div class="match-col-title">${col2Title}</div>`;
+  matchRightList.forEach(item => {
+    const isMatched = matchedPairIds.has(item.id);
+    const isSel = selectedRightId === item.id;
+    rightHTML += `<div class="match-card ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}" onclick="selectMatchSide('R', '${item.id}')">${lang === 'hi' ? item.rightHi : item.rightEn}</div>`;
+  });
+  rightHTML += `</div>`;
+
+  matchBoxEl.innerHTML = `<div class="match-grid">${leftHTML}${rightHTML}</div>`;
+}
+
+function selectMatchSide(side, id) {
+  if (matchedPairIds.has(id)) return;
+  initAudio();
+  playSound('pop');
+  if (side === 'L') selectedLeftId = (selectedLeftId === id) ? null : id;
+  else selectedRightId = (selectedRightId === id) ? null : id;
+
+  renderMatchArena();
+
+  if (selectedLeftId && selectedRightId) {
+    sessionAttempts++;
+    if (selectedLeftId === selectedRightId) {
+      sessionCorrect++;
+      matchedPairIds.add(selectedLeftId);
+      const pair = MATCH_DECKS[activeDeckKey].pairs.find(p => p.id === selectedLeftId);
+      selectedLeftId = null;
+      selectedRightId = null;
+      playSound('right');
+      recordStreakHit();
+      addStars(10);
+      burstConfetti(confCanvas.width / 2, confCanvas.height / 2, 28);
+      speakText(`सही जोड़ी! ${pair.leftHi} — ${pair.rightHi}`, `Matched! ${pair.leftEn} — ${pair.rightEn}`);
+      updateProgressUI();
+      renderMatchArena();
+      renderBottomPanel();
+      if (matchedPairIds.size === MATCH_DECKS[activeDeckKey].pairs.length) {
+        setTimeout(() => showStageReportCard(), 650);
+      }
+    } else {
+      resetStreak();
+      playSound('wrong');
+      speakText('यह जोड़ी सही नहीं है, दोबारा प्रयास करें!', 'Not a match, try again!');
+      setTimeout(() => {
+        selectedLeftId = null;
+        selectedRightId = null;
+        renderMatchArena();
+      }, 450);
+    }
+  }
+}
+
+/* ================= 10. ZOOM/PAN + SCROLL-SAFE LABEL DRAG ENGINE ================= */
+stageEl.addEventListener('mousedown', (e) => {
+  if (activeMode === 'MATCH' || e.target.closest('.zoom-controls')) return;
+  mapPanState = { startX: e.clientX, startY: e.clientY, origDx: panOffset.dx, origDy: panOffset.dy, moved: false };
+  stageEl.classList.add('panning');
+});
+
+stageEl.addEventListener('touchstart', (e) => {
+  if (activeMode === 'MATCH' || e.target.closest('.zoom-controls')) return;
+  if (e.touches.length === 2) {
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    pinchState = { startDist: d, startZoom: zoomLevel };
+    mapPanState = null;
+  } else if (e.touches.length === 1 && !draggingLabel) {
+    mapPanState = { startX: e.touches[0].clientX, startY: e.touches[0].clientY, origDx: panOffset.dx, origDy: panOffset.dy, moved: false };
+  }
+}, { passive: true });
+
+function moveGhost(clientX, clientY) {
+  const yOffset = isTouchDrag ? 46 : 0;
+  ghostEl.style.left = clientX + 'px';
+  ghostEl.style.top = (clientY - yOffset) + 'px';
+}
+
+function onPointerMove(e) {
+  const isT = e.type === 'touchmove';
+
+  if (isT && e.touches.length === 2 && pinchState) {
+    if (e.cancelable) e.preventDefault();
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    const ratio = d / Math.max(10, pinchState.startDist);
+    zoomLevel = Math.max(1.0, Math.min(3.5, +(pinchState.startZoom * ratio).toFixed(2)));
+    applyCameraViewBox();
+    return;
+  }
+
+  const pt = isT ? e.touches[0] : e;
+
+  if (draggingLabel) {
+    if (e.cancelable) e.preventDefault();
+    moveGhost(pt.clientX, pt.clientY);
+    return;
+  }
+
+  if (mapPanState && zoomLevel > 1.02) {
+    const dxPx = pt.clientX - mapPanState.startX;
+    const dyPx = pt.clientY - mapPanState.startY;
+    if (Math.hypot(dxPx, dyPx) > 7) {
+      mapPanState.moved = true;
+      if (e.cancelable) e.preventDefault();
+      const ctm = svgEl.getScreenCTM();
+      const scale = ctm ? ctm.a : 1;
+      panOffset.dx = mapPanState.origDx - dxPx / scale;
+      panOffset.dy = mapPanState.origDy - dyPx / scale;
+      applyCameraViewBox();
+    }
+    return;
+  }
+
+  if (!pendingTouch || pendingTouch.scrolling) return;
+  const dx = pt.clientX - pendingTouch.startX;
+  const dy = pt.clientY - pendingTouch.startY;
+  if (Math.hypot(dx, dy) < 10) return;
+
+  if (isT && Math.abs(dx) > Math.abs(dy) * 1.15) {
+    pendingTouch.scrolling = true;
+    return;
+  }
+  if (isT && dy > 10) {
+    pendingTouch.scrolling = true;
+    return;
+  }
+
+  if (e.cancelable) e.preventDefault();
+  draggingLabel = pendingTouch.lbl;
+  selectedChipId = draggingLabel.id;
+  isTouchDrag = pendingTouch.isTouch;
+  pendingTouch.startedDrag = true;
+  playSound('pop');
+  ghostEl.textContent = lang === 'hi' ? draggingLabel.hi : draggingLabel.en;
+  ghostEl.style.display = 'block';
+  moveGhost(pt.clientX, pt.clientY);
+  setBanner(lang === 'hi'
+    ? `👉 "${draggingLabel.hi}" को चित्र के सही बॉक्स (?) पर छोड़ें!`
+    : `👉 Drop "${draggingLabel.en}" onto its matching box (?)!`);
+}
+
+function onPointerEnd(e) {
+  const isT = e.type === 'touchend' || e.type === 'touchcancel';
+  stageEl.classList.remove('panning');
+  pinchState = null;
+
+  if (e.type === 'touchcancel') {
+    ghostEl.style.display = 'none';
+    draggingLabel = null;
+    pendingTouch = null;
+    mapPanState = null;
+    return;
+  }
+
+  if (mapPanState) {
+    const wasMoved = mapPanState.moved;
+    setTimeout(() => { mapPanState = null; }, 30);
+    if (wasMoved && !draggingLabel) return;
+  }
+
+  // Tap on label chip -> Select for Tap-to-Place
+  if (!draggingLabel && pendingTouch) {
+    if (!pendingTouch.scrolling && !pendingTouch.startedDrag) {
+      const lbl = pendingTouch.lbl;
+      selectedChipId = (selectedChipId === lbl.id) ? null : lbl.id;
+      playSound('pop');
+      renderBottomPanel();
+      if (selectedChipId) {
+        setBanner(UI_TEXT[lang].tapPrompt(lang === 'hi' ? lbl.hi : lbl.en));
+      } else {
+        setBanner(UI_TEXT[lang].labelReady);
+      }
+    }
+    pendingTouch = null;
+    return;
+  }
+
+  if (!draggingLabel) return;
+  const pt = isT ? e.changedTouches[0] : e;
+  const yOffset = isTouchDrag ? 46 : 0;
+  const dropX = pt.clientX;
+  const dropY = pt.clientY - yOffset;
+
+  ghostEl.style.display = 'none';
+  const lbl = draggingLabel;
+  draggingLabel = null;
+  pendingTouch = null;
+
+  const trayRect = bottomEl.getBoundingClientRect();
+  if (dropY >= trayRect.top) {
+    selectedChipId = lbl.id;
+    renderBottomPanel();
+    setBanner(UI_TEXT[lang].tapPrompt(lang === 'hi' ? lbl.hi : lbl.en));
+    return;
+  }
+
+  // Hit-test exact slot box/dot under drop point OR SVG proximity
+  let directHit = false;
+  if (document.elementsFromPoint) {
+    const hits = document.elementsFromPoint(dropX, dropY);
+    directHit = hits.some(el => el && el.dataset && el.dataset.labelId === lbl.id);
+  }
+
+  const svgPt = svgEl.createSVGPoint();
+  svgPt.x = dropX;
+  svgPt.y = dropY;
+  const t = svgPt.matrixTransform(svgEl.getScreenCTM().inverse());
+  const boxCenterX = lbl.side === 'L' ? 74 : 566;
+  const distBox = Math.hypot(t.x - boxCenterX, t.y - lbl.ly);
+  const distTarget = Math.hypot(t.x - lbl.tx, t.y - lbl.ty);
+
+  sessionAttempts++;
+  if (directHit || distBox < 42 || distTarget < 28) {
+    const rect = confCanvas.getBoundingClientRect();
+    completeLabelPlacement(lbl, dropX - rect.left, dropY - rect.top);
+  } else {
+    handleLabelMiss(lbl);
+  }
+}
+
+function completeLabelPlacement(lbl, cx, cy) {
+  sessionCorrect++;
+  placedIds.add(lbl.id);
+  selectedChipId = null;
+  if (hintLabelId === lbl.id) hintLabelId = null;
+  playSound('right');
+  recordStreakHit();
+  if (navigator.vibrate) navigator.vibrate(45);
+  addStars(10);
+  burstConfetti(cx, cy, 34);
+
+  if (zoomLevel > 1.2) resetZoom();
+
+  updateProgressUI();
+  renderDiagramSVG();
+  renderBottomPanel();
+  speakText(`बिल्कुल सही! ${lbl.hi} — ${lbl.fnHi}`, `Correct! ${lbl.en} — ${lbl.fnEn}`);
+
+  const diag = DIAGRAMS[activeDiagIdx];
+  if (placedIds.size === diag.labels.length) {
+    setTimeout(() => showStageReportCard(), 800);
+  }
+}
+
+function handleLabelMiss(lbl) {
+  resetStreak();
+  playSound('wrong');
+  if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
+  missByLabel[lbl.id] = (missByLabel[lbl.id] || 0) + 1;
+  if (missByLabel[lbl.id] >= 2) {
+    hintLabelId = lbl.id;
+    selectedChipId = lbl.id;
+    hintedNames.add(lang === 'hi' ? lbl.hi : lbl.en);
+    const slotX = lbl.side === 'L' ? 76 : 564;
+    focusOnPoint((slotX + lbl.tx) / 2, (lbl.ly + lbl.ty) / 2, 1.85);
+    renderDiagramSVG();
+    renderBottomPanel();
+    speakText(`कोई बात नहीं! ज़ूम किए गए चमकते बॉक्स पर "${lbl.hi}" रखें!`, `No worries! Place ${lbl.en} on the zoomed glowing slot!`);
+  } else {
+    speakText(`अरे! यह "${lbl.hi}" का सही स्थान नहीं है, फिर से प्रयास करें!`, `Oops! Try placing "${lbl.en}" again!`);
+  }
+}
+
+window.addEventListener('mousemove', onPointerMove);
+window.addEventListener('mouseup', onPointerEnd);
+window.addEventListener('touchmove', onPointerMove, { passive: false });
+window.addEventListener('touchend', onPointerEnd);
+window.addEventListener('touchcancel', onPointerEnd);
+
+/* ================= 11. CERTIFICATE REPORT CARD ================= */
+function showStageReportCard() {
+  const diag = DIAGRAMS[activeDiagIdx];
+  if (activeMode !== 'MATCH' && !completedDiagrams.includes(diag.id)) {
+    completedDiagrams.push(diag.id);
+    safeSet(KEY_DONE, JSON.stringify(completedDiagrams));
+    renderDiagramTabs();
+  }
+
+  const totalCount = activeMode === 'MATCH'
+    ? MATCH_DECKS[activeDeckKey].pairs.length
+    : diag.labels.length;
+  const acc = sessionAttempts > 0 ? Math.min(100, Math.round((sessionCorrect / sessionAttempts) * 100)) : 100;
+  const moduleName = activeMode === 'MATCH'
+    ? (lang === 'hi' ? MATCH_DECKS[activeDeckKey].hi : MATCH_DECKS[activeDeckKey].en)
+    : `${lang === 'hi' ? diag.hi : diag.en} (${diag.ch})`;
+  const nm = studentName || (lang === 'hi' ? 'चैंपियन' : 'Champion');
+
+  document.getElementById('repTitle').textContent = UI_TEXT[lang].repTitle;
+  document.getElementById('repSub').textContent = lang === 'hi'
+    ? `यह प्रमाणित किया जाता है कि "${nm}" ने "${moduleName}" सफलतापूर्वक पूरा किया।`
+    : `This certifies that "${nm}" successfully completed "${moduleName}".`;
+  document.getElementById('repAcc').textContent = `${acc}%`;
+  document.getElementById('repCombo').textContent = `${bestStreak}x`;
+  document.getElementById('repStars').textContent = `+${sessionStars}`;
+  document.getElementById('repTotal').textContent = `${totalCount}/${totalCount}`;
+
+  const hintBox = document.getElementById('repHintBox');
+  if (hintedNames.size > 0) {
+    const arr = Array.from(hintedNames).join(', ');
+    hintBox.style.display = 'block';
+    hintBox.innerHTML = lang === 'hi'
+      ? `💡 <strong>रिवीजन के लिए बिंदु (जिनमें हिंट लिया):</strong> ${arr}`
+      : `💡 <strong>Items to revise (hint used):</strong> ${arr}`;
+  } else {
+    hintBox.style.display = 'none';
+  }
+
+  const shareMsg = `🧬 *GYANU AI by Rishi Sir* — कक्षा 10 बायो-डायग्राम लैब\n\n🏆 विद्यार्थी: *${nm}*\n📘 मॉड्यूल: *${moduleName}*\n🎯 सटीकता: *${acc}%* | 🔥 बेस्ट कॉम्बो: *${bestStreak}x* | ⭐ कुल स्टार्स: *${totalStars}*\n\nआप भी NCERT कक्षा 10 जीवविज्ञान के चित्र व कार्य खेल-खेल में सीखें:\nhttps://10thsciencebiolab.vercel.app`;
+  document.getElementById('repShareLink').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+
+  document.getElementById('reportModal').classList.add('open');
+  burstConfetti(confCanvas.width / 2, confCanvas.height / 2, 55);
+  speakText(`शानदार ${nm}! आपने ${moduleName} ${acc} प्रतिशत सटीकता के साथ पूरा किया!`, `Fantastic ${nm}! You completed ${moduleName} with ${acc} percent accuracy!`, false);
+}
+
+function closeReportModal() {
+  document.getElementById('reportModal').classList.remove('open');
+}
+
+function replayCurrentStage() {
+  closeReportModal();
+  if (activeMode === 'MATCH') loadMatchArena(activeDeckKey);
+  else loadDiagram(activeDiagIdx);
+}
+
+function goNextDiagram() {
+  closeReportModal();
+  if (activeMode === 'MATCH') {
+    const keys = Object.keys(MATCH_DECKS);
+    const nextKey = keys[(keys.indexOf(activeDeckKey) + 1) % keys.length];
+    loadMatchArena(nextKey);
+  } else {
+    const nextIdx = (activeDiagIdx + 1) % DIAGRAMS.length;
+    loadDiagram(nextIdx);
+  }
+}
+
+/* ================= 12. MODALS & INITIALIZATION ================= */
+function startApp() {
+  initAudio();
+  const val = (document.getElementById('studentNameInput').value || '').trim();
+  if (val) {
+    studentName = val;
+    safeSet(KEY_NAME, val);
+  }
+  document.getElementById('startOverlay').style.display = 'none';
+  resizeConfetti();
+  updateAllUIText();
+  loadDiagram(0);
+}
+
+function openNameModal() {
+  stopSpeech();
+  document.getElementById('editNameInput').value = studentName;
+  document.getElementById('nameModal').classList.add('open');
+}
+function closeNameModal() {
+  document.getElementById('nameModal').classList.remove('open');
+}
+function saveEditedName() {
+  const val = (document.getElementById('editNameInput').value || '').trim();
+  if (val) {
+    studentName = val;
+    safeSet(KEY_NAME, val);
+    updateAllUIText();
+  }
+  closeNameModal();
+}
+
+function openIntroModal() {
+  stopSpeech();
+  document.getElementById('introModal').classList.add('open');
+}
+function closeIntroModal() {
+  stopIntroAudio();
+  document.getElementById('introModal').classList.remove('open');
+}
+function playIntroAudio() {
+  stopSpeech();
+  const mp3 = document.getElementById('customIntroAudio');
+  const p = mp3.play();
+  if (p !== undefined) {
+    p.catch(() => speakIntroFallback());
+  } else {
+    speakIntroFallback();
+  }
+}
+function speakIntroFallback() {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(lang === 'hi' ? INTRO_SCRIPT_HI : INTRO_SCRIPT_EN);
+  u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+}
+function stopIntroAudio() {
+  stopSpeech();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeIntroModal();
+    closeNameModal();
+    closeReportModal();
+  }
+});
+
+document.getElementById('startBtn').addEventListener('click', startApp);
+document.getElementById('studentNameInput').value = studentName;
+document.getElementById('starCounter').textContent = `⭐ ${totalStars}`;
+updateAllUIText();
+resizeConfetti();
+</script>
+</body>
+</html>
