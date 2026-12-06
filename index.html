@@ -57,6 +57,15 @@
     flex-direction: column;
   }
 
+  /* Custom Crisp Inline SVG Icons (100% Windows 10 & Mobile Compatible) */
+  .ui-ico {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
   /* ================= TOP HEADER ================= */
   #topHeader {
     background: var(--header-grad);
@@ -111,6 +120,9 @@
     font-size: 0.9rem;
     font-weight: 800;
     color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -166,7 +178,7 @@
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
     white-space: nowrap;
   }
 
@@ -197,7 +209,10 @@
     font-size: 0.69rem;
     font-weight: 800;
     cursor: pointer;
-    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -228,6 +243,9 @@
     font-size: 0.68rem;
     font-weight: 800;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -238,13 +256,62 @@
     border-color: #86efac;
   }
 
+  .mini-tool.sketch-active {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #fde047;
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+  }
+
   .mini-tool.hint-tool {
     background: rgba(249, 115, 22, 0.28);
     border-color: #fb923c;
     color: #fed7aa;
   }
 
+  .ch-pill {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #bae6fd;
+    padding: 4px 7px;
+    border-radius: 8px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ch-pill.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  /* Diagram Selector Row with Quick Arrow Buttons */
+  .diag-nav-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .scroll-arrow-btn {
+    width: 24px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    background: rgba(15, 23, 42, 0.85);
+    color: #fde047;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .diagrams-scroll {
+    flex: 1;
     display: flex;
     gap: 4px;
     overflow-x: auto;
@@ -323,7 +390,7 @@
     cursor: pointer;
   }
 
-  /* ================= MAIN STAGE (DIAGRAM SVG OR MATCH ARENA) ================= */
+  /* ================= MAIN STAGE (COLOR ATLAS OR EXAM PENCIL COPY SHEET) ================= */
   #stageContainer {
     flex: 1;
     min-height: 0;
@@ -335,14 +402,83 @@
     overflow: hidden;
     touch-action: none;
     cursor: grab;
+    transition: background 0.3s ease;
   }
   #stageContainer.panning { cursor: grabbing; }
+
+  /* Ruled Exam Answer-Sheet Paper Theme when Pencil Sketch Mode is Active */
+  #stageContainer.pencil-mode {
+    background-color: #fbf8f1;
+    background-image:
+      linear-gradient(90deg, transparent 54px, rgba(239, 68, 68, 0.35) 54px, rgba(239, 68, 68, 0.35) 56px, transparent 56px),
+      repeating-linear-gradient(180deg, transparent 0px, transparent 25px, rgba(59, 130, 246, 0.16) 26px);
+  }
 
   #bioSvg {
     width: 100%;
     height: 100%;
     max-width: 100%;
     max-height: 100%;
+  }
+
+  /* Pencil Sketch SVG Filter & Line-Art Styling */
+  #bioSvg.sketch-svg .art-layer path,
+  #bioSvg.sketch-svg .art-layer ellipse,
+  #bioSvg.sketch-svg .art-layer circle,
+  #bioSvg.sketch-svg .art-layer rect {
+    fill: rgba(148, 163, 184, 0.14) !important;
+    stroke: #1e293b !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #bioSvg.sketch-svg .art-layer line,
+  #bioSvg.sketch-svg .art-layer polyline {
+    stroke: #1e293b !important;
+  }
+  #bioSvg.sketch-svg .art-layer text {
+    fill: #0f172a !important;
+  }
+  #bioSvg.sketch-svg .backdrop-card {
+    fill: rgba(255, 255, 255, 0.55) !important;
+    stroke: #94a3b8 !important;
+    stroke-dasharray: 4,3;
+  }
+
+  .step-hidden {
+    display: none !important;
+  }
+
+  /* Step-by-Step Exam Drawing Pill Bar inside Stage */
+  #sketchStepBar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid #475569;
+    padding: 4px 6px;
+    border-radius: 12px;
+    z-index: 18;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+  }
+  #sketchStepBar.show { display: flex; flex-wrap: wrap; }
+
+  .step-pill {
+    background: rgba(255,255,255,0.12);
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.67rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .step-pill.active {
+    background: #f97316;
+    color: #ffffff;
+    border-color: #fde047;
   }
 
   #confettiCanvas {
@@ -384,7 +520,6 @@
     align-items: center;
     justify-content: center;
   }
-
   .z-ctrl-btn:active { transform: scale(0.93); }
   .z-ctrl-btn:hover { background: #2563eb; }
   .z-ctrl-btn.reset-btn { background: rgba(249, 115, 22, 0.85); font-size: 0.78rem; }
@@ -450,7 +585,6 @@
     pointer-events: none;
   }
 
-  /* SVG Pointer Slots */
   .slot-box {
     cursor: pointer;
     transition: fill 0.2s, stroke 0.2s;
@@ -463,7 +597,7 @@
     to { fill: rgba(249, 115, 22, 0.65); stroke: #ffffff; stroke-width: 3; }
   }
 
-  /* Match Arena Container (Mode 4) */
+  /* Match Arena Container */
   #matchArenaBox {
     width: 100%;
     height: 100%;
@@ -517,11 +651,9 @@
     line-height: 1.3;
     transition: all 0.16s;
   }
-
   .match-card:hover:not(.matched) { border-color: #fde047; background: rgba(30, 58, 138, 0.65); }
   .match-card.selected { border-color: #fde047; background: rgba(249, 115, 22, 0.35); box-shadow: 0 0 12px rgba(253, 224, 71, 0.6); }
   .match-card.matched { border-color: #4ade80; background: rgba(22, 163, 74, 0.32); color: #bbf7d0; cursor: default; }
-  .match-card.wrong-shake { border-color: #ef4444; background: rgba(220, 38, 38, 0.45); }
 
   /* ================= BOTTOM INTERACTIVE PANEL ================= */
   #bottomPanel {
@@ -585,14 +717,12 @@
     box-shadow: 0 3px 10px rgba(0,0,0,0.45);
     transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
   }
-
   .label-chip.selected-piece {
     border-color: #fde047;
     background: linear-gradient(155deg, rgba(250, 204, 21, 0.3), rgba(249, 115, 22, 0.25));
     box-shadow: 0 0 14px rgba(253, 224, 71, 0.75);
     transform: translateY(-3px);
   }
-
   .label-chip .chip-tag {
     font-size: 0.6rem;
     font-weight: 800;
@@ -601,7 +731,6 @@
     padding: 1px 7px;
     border-radius: 999px;
   }
-
   .label-chip .chip-name {
     font-size: 0.76rem;
     font-weight: 800;
@@ -622,7 +751,6 @@
     gap: 6px;
   }
 
-  /* Explore Board Card */
   .fact-card-strip {
     width: 100%;
     height: 100%;
@@ -635,6 +763,10 @@
     border-radius: 14px;
     padding: 7px 12px;
     overflow: hidden;
+  }
+  .fact-card-strip.sketch-tip-card {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(15, 23, 42, 0.95));
+    border-color: #fb923c;
   }
 
   .fact-main { flex: 1; min-width: 0; }
@@ -676,7 +808,6 @@
     flex-shrink: 0;
   }
 
-  /* Quiz Strip */
   .quiz-strip {
     width: 100%;
     height: 100%;
@@ -693,7 +824,6 @@
   .quiz-meta { font-size: 0.68rem; font-weight: 800; color: #c4b5fd; margin-bottom: 2px; }
   .quiz-prompt { font-size: 0.84rem; font-weight: 800; color: #ffffff; line-height: 1.34; }
 
-  /* Drag Ghost Pill */
   #dragGhost {
     position: fixed;
     pointer-events: none;
@@ -950,9 +1080,9 @@
   .lock-card p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 12px; }
 
   @media (max-width: 520px) {
-    .brand-title { font-size: 0.8rem; }
-    .hdr-btn { padding: 4px 6px; font-size: 0.66rem; }
-    .mode-btn { font-size: 0.64rem; padding: 5px 2px; }
+    .brand-title { font-size: 0.78rem; }
+    .hdr-btn { padding: 4px 6px; font-size: 0.65rem; }
+    .mode-btn { font-size: 0.63rem; padding: 5px 2px; }
     #bottomPanel { height: 106px; }
     .match-grid { grid-template-columns: 1fr; }
   }
@@ -967,7 +1097,10 @@
         <img src="channels4_profile (1).jpg" alt="Gyanu AI" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%231e3a8a%22/><text x=%2260%22 y=%2260%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2217%22 fill=%22%23fde047%22 text-anchor=%22middle%22>Gyanu AI</text><text x=%2260%22 y=%2280%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2211%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>By Rishi Sir</text></svg>';" />
       </div>
       <div class="brand-text">
-        <div class="brand-title" id="hdrBrandTitle">🧬 कक्षा 10 बायो-डायग्राम लैब (NCERT Ch. 5–7)</div>
+        <div class="brand-title">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12c2-4 6-4 8 0s-6 4-8 0z"/></svg>
+          <span id="hdrBrandTitle">कक्षा 10 बायो-डायग्राम लैब (NCERT Ch. 5–7)</span>
+        </div>
         <div class="brand-sub" id="studentTag" onclick="openNameModal()">👋 स्वागत है, विद्यार्थी! (नाम बदलें)</div>
       </div>
     </div>
@@ -984,28 +1117,54 @@
 
   <div class="nav-strips">
     <div class="mode-tabs">
-      <button class="mode-btn" id="modeExploreBtn" onclick="setMode('EXPLORE')">📖 एटलस सीखें</button>
-      <button class="mode-btn active" id="modeLabelBtn" onclick="setMode('LABEL')">🏷️ लेबल पज़ल</button>
-      <button class="mode-btn" id="modeQuizBtn" onclick="setMode('QUIZ')">🧠 कार्य क्विज़</button>
-      <button class="mode-btn" id="modeMatchBtn" onclick="setMode('MATCH')">🔬 मैच एरिना</button>
+      <button class="mode-btn active" id="modeStudyBtn" onclick="setMode('STUDY')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span id="modeStudyLbl">चित्र अध्ययन</span>
+      </button>
+      <button class="mode-btn" id="modeLabelBtn" onclick="setMode('LABEL')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+        <span id="modeLabelLbl">लेबल पज़ल</span>
+      </button>
+      <button class="mode-btn" id="modeQuizBtn" onclick="setMode('QUIZ')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span id="modeQuizLbl">कार्य क्विज़</span>
+      </button>
+      <button class="mode-btn" id="modeMatchBtn" onclick="setMode('MATCH')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M10 7.5h4l-2 9h2"/></svg>
+        <span id="modeMatchLbl">मैच एरिना</span>
+      </button>
     </div>
 
     <div class="mode-tools" id="modeTools">
-      <!-- Explore tools -->
+      <!-- Study Mode Tools -->
+      <button class="mini-tool" id="pencilSketchBtn" onclick="togglePencilSketch()" style="display:none;">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        <span id="pencilSketchLbl">पेंसिल स्केच (Exam Copy)</span>
+      </button>
       <button class="mini-tool active" id="animFlowBtn" onclick="toggleLiveAnim()" style="display:none;">⚡ लाइव प्रवाह: ON</button>
-      <button class="mini-tool" id="expLabelModeBtn" onclick="cycleExpLabelMode()" style="display:none;">🏷️ नाम + संकेत</button>
+      <button class="mini-tool" id="expLabelModeBtn" onclick="cycleExpLabelMode()" style="display:none;">🏷️ सभी लेबल</button>
 
-      <!-- Label & Quiz tools -->
+      <!-- Label & Quiz Tools -->
       <button class="mini-tool" id="peekBtn" onclick="triggerPeek()">👁️ चित्र देखें</button>
       <button class="mini-tool hint-tool" id="hintBtn" onclick="triggerHint()">💡 हिंट (Auto-Zoom)</button>
 
-      <!-- Match Arena decks -->
-      <button class="mini-tool active" id="deckReproBtn" onclick="setMatchDeck('REPRO')" style="display:none;">🧬 अलैंगिक जनन (Ch.7)</button>
-      <button class="mini-tool" id="deckHormoneBtn" onclick="setMatchDeck('HORMONES')" style="display:none;">🧪 हार्मोन (Ch.6)</button>
-      <button class="mini-tool" id="deckEnzymeBtn" onclick="setMatchDeck('ENZYMES')" style="display:none;">⚗️ एंजाइम व श्वसन (Ch.5)</button>
+      <!-- Chapter Quick Filter Pills -->
+      <button class="ch-pill active" id="chAllBtn" onclick="setChapterFilter(0)">सभी (10)</button>
+      <button class="ch-pill" id="ch5Btn" onclick="setChapterFilter(5)">Ch.5 (5)</button>
+      <button class="ch-pill" id="ch6Btn" onclick="setChapterFilter(6)">Ch.6 (3)</button>
+      <button class="ch-pill" id="ch7Btn" onclick="setChapterFilter(7)">Ch.7 (2)</button>
+
+      <!-- Match Arena Decks -->
+      <button class="mini-tool active" id="deckReproBtn" onclick="setMatchDeck('REPRO')" style="display:none;">अलैंगिक जनन (Ch.7)</button>
+      <button class="mini-tool" id="deckHormoneBtn" onclick="setMatchDeck('HORMONES')" style="display:none;">हार्मोन (Ch.6)</button>
+      <button class="mini-tool" id="deckEnzymeBtn" onclick="setMatchDeck('ENZYMES')" style="display:none;">एंजाइम व श्वसन (Ch.5)</button>
     </div>
 
-    <div class="diagrams-scroll" id="diagramsBar"></div>
+    <div class="diag-nav-wrap" id="diagramsNavWrap">
+      <button class="scroll-arrow-btn" onclick="scrollDiagBar(-180)" aria-label="Scroll Left">◀</button>
+      <div class="diagrams-scroll" id="diagramsBar"></div>
+      <button class="scroll-arrow-btn" onclick="scrollDiagBar(180)" aria-label="Scroll Right">▶</button>
+    </div>
   </div>
 </div>
 
@@ -1015,6 +1174,13 @@
 <div id="stageContainer">
   <canvas id="confettiCanvas"></canvas>
   <svg id="bioSvg" viewBox="0 0 640 410" preserveAspectRatio="xMidYMid meet"></svg>
+
+  <!-- Step-by-Step Exam Copy Drawing Bar (Shown in Pencil Sketch Mode) -->
+  <div id="sketchStepBar">
+    <button class="step-pill" id="stStep1" onclick="setSketchStep(1)">चरण 1: रूपरेखा</button>
+    <button class="step-pill" id="stStep2" onclick="setSketchStep(2)">चरण 2: आंतरिक भाग</button>
+    <button class="step-pill active" id="stStep3" onclick="setSketchStep(3)">चरण 3: पूर्ण नामांकन</button>
+  </div>
 
   <!-- Match Arena View -->
   <div id="matchArenaBox"></div>
@@ -1043,13 +1209,13 @@
     <div class="start-logo">
       <img src="channels4_profile (1).jpg" alt="Gyanu AI" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%231e3a8a%22/><text x=%2260%22 y=%2260%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2217%22 fill=%22%23fde047%22 text-anchor=%22middle%22>Gyanu AI</text><text x=%2260%22 y=%2280%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2211%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>By Rishi Sir</text></svg>';" />
     </div>
-    <h1>कक्षा 10 बायो-डायग्राम लैब 🧬</h1>
+    <h1>कक्षा 10 बायो-डायग्राम लैब</h1>
     <h2>NCERT अध्याय 5 (जैव प्रक्रम), अध्याय 6 (नियंत्रण एवं समन्वय) व अध्याय 7 (जनन)</h2>
     <input type="text" id="studentNameInput" class="name-input" placeholder="अपना नाम लिखें (Enter Your Name)" maxlength="20" />
     <div class="start-guide">
-      1️⃣ <strong>📖 एटलस व लाइव प्रवाह:</strong> हृदय का दोहरा परिसंचरण, पाचन, श्वसन, नेफ्रॉन, मस्तिष्क, ग्रंथियाँ, पुष्प व जनन तंत्र के चित्र एनिमेशन सहित सीखें।<br>
-      2️⃣ <strong>🏷️ लेबल पज़ल + 🔍 स्मार्ट ज़ूम:</strong> चित्र को <b>➕/➖ या 2-फिंगर पिंच</b> से ज़ूम करें और अंगों के नाम ड्रैग या टैप से जोड़ें।<br>
-      3️⃣ <strong>🧠 कार्य क्विज़ & 🔬 मैच एरिना:</strong> एंजाइम, हार्मोन व अलैंगिक जनन विधियों का अभ्यास कर सर्टिफिकेट पाएँ!
+      1️⃣ <strong>चित्र अध्ययन व ✏️ पेंसिल स्केच:</strong> पहले NCERT चित्रों के अंग, कार्य और <b>परीक्षा कॉपी पेंसिल स्केच (3-स्टेप ड्रॉइंग गाइड)</b> सीखें।<br>
+      2️⃣ <strong>लेबल पज़ल + 🔍 स्मार्ट ज़ूम:</strong> चित्र को <b>➕/➖ या 2-फिंगर पिंच</b> से ज़ूम करें और नामों को सही तीरों पर जोड़ें।<br>
+      3️⃣ <strong>कार्य क्विज़ & मैच एरिना:</strong> एंजाइम, हार्मोन व अलैंगिक जनन विधियों का अभ्यास कर सर्टिफिकेट पाएँ!
     </div>
     <button class="cta-primary" id="startBtn">🚀 बायो-लैब शुरू करें</button>
   </div>
@@ -1059,7 +1225,7 @@
 <div class="modal-backdrop" id="reportModal" onclick="if(event.target===this) closeReportModal()">
   <div class="modal-card">
     <div class="cert-banner">
-      <div style="font-size:0.7rem;color:#93c5fd;font-weight:800;">🦉 GYANU AI BY RISHI SIR • CLASS 10 BIOLOGY LAB</div>
+      <div style="font-size:0.7rem;color:#93c5fd;font-weight:800;">GYANU AI BY RISHI SIR • CLASS 10 BIOLOGY LAB</div>
       <h2 id="repTitle" style="color:#fde047;font-size:1.18rem;margin-top:3px;">🏆 डायग्राम सर्टिफिकेट व रिपोर्ट कार्ड!</h2>
       <p id="repSub" style="font-size:0.82rem;color:#e2e8f0;margin-top:4px;"></p>
     </div>
@@ -1103,9 +1269,9 @@
     <div class="intro-box">
       <p><strong>नमस्ते विद्यार्थियों!</strong> <strong>GYANU AI by Rishi Sir</strong> के <strong>कक्षा 10 बायो-डायग्राम लैब</strong> में आपका स्वागत है। यह पोर्टल NCERT विज्ञान के तीन महत्वपूर्ण जीवविज्ञान अध्यायों—<strong>जैव प्रक्रम, नियंत्रण एवं समन्वय, तथा जीव जनन कैसे करते हैं</strong>—के सभी प्रमुख चित्रों को खेल-खेल में याद कराने के लिए बनाया गया है।</p>
       <ol>
-        <li><strong>📖 एटलस सीखें:</strong> किसी भी अंग पर टैप करके उसका नाम, कार्य, एंजाइम/हार्मोन तथा हृदय के दोहरे परिसंचरण, तंत्रिका आवेग और पराग नलिका का लाइव एनिमेशन देखें।</li>
-        <li><strong>🏷️ लेबल पज़ल + ज़ूम:</strong> चित्र को <strong>➕ / ➖ या पिंच-ज़ूम</strong> से बड़ा करें और नीचे ट्रे से नाम उठाकर या टैप करके सही तीर पर लगाएँ।</li>
-        <li><strong>🧠 कार्य क्विज़ व 🔬 मैच एरिना:</strong> अंगों के कार्य, पाचक एंजाइम, अंतःस्रावी हार्मोन और अलैंगिक जनन विधियों का अभ्यास कर सर्टिफिकेट पाएँ।</li>
+        <li><strong>चित्र अध्ययन व ✏️ पेंसिल स्केच:</strong> पहले टैब में किसी भी अंग पर टैप करके उसका कार्य व लाइव एनिमेशन देखें, और <strong>पेंसिल स्केच</strong> बटन दबाकर देखें कि परीक्षा कॉपी में वह चित्र 3 आसान चरणों में कैसे बनाना है।</li>
+        <li><strong>लेबल पज़ल + ज़ूम:</strong> चित्र को <strong>➕ / ➖ या पिंच-ज़ूम</strong> से बड़ा करें और नीचे ट्रे से नाम उठाकर या टैप करके सही तीर पर लगाएँ।</li>
+        <li><strong>कार्य क्विज़ व मैच एरिना:</strong> अंगों के कार्य, पाचक एंजाइम, अंतःस्रावी हार्मोन और अलैंगिक जनन विधियों का अभ्यास कर सर्टिफिकेट पाएँ।</li>
       </ol>
       <p style="margin-top:6px;color:#86efac;">💬 किसी भी सुझाव के लिए ऊपर हरे <strong>फीडबैक</strong> बटन से सीधे <strong>ऋषि सर</strong> को WhatsApp पर जुड़ें।</p>
     </div>
@@ -1154,7 +1320,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ================= 3. SAFE STORAGE & DATA ================= */
+/* ================= 3. SAFE STORAGE & NCERT DATA ================= */
 const KEY_NAME = 'gyanu_biolab10_name_v1';
 const KEY_STARS = 'gyanu_biolab10_stars_v1';
 const KEY_DONE = 'gyanu_biolab10_done_v1';
@@ -1182,19 +1348,20 @@ const DIAGRAMS = [
   {
     "id": "HEART",
     "ch": "Ch. 5",
+    "chNum": 5,
     "hi": "मानव हृदय",
     "en": "Human Heart",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.10 व 5.11 — दोहरा परिसंचरण)",
-    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.10 & 5.11 — Double Circulation)",
     "hasAnim": true,
-    "animHi": "⚡ दोहरा परिसंचरण एनिमेशन (नीला: अशुद्ध रक्त | लाल: शुद्ध रक्त)",
-    "animEn": "⚡ Double Circulation Flow (Blue: Deoxygenated | Red: Oxygenated)",
+    "animHi": "दोहरा परिसंचरण प्रवाह (नीला: अशुद्ध रक्त | लाल: शुद्ध रक्त)",
+    "animEn": "Double Circulation Flow (Blue: Deoxygenated | Red: Oxygenated)",
+    "tipHi": "परीक्षा कॉपी टिप: पहले पान के पत्ते जैसा तिरछा बाहरी आकार बनाएँ, फिर बीच की विभाजिका (Septum) खींचकर चारों कक्ष व ऊपर महाधमनी चाप बनाएँ।",
+    "tipEn": "Exam Copy Tip: First draw a tilted cone/leaf outline, add the central septum to divide 4 chambers, then sketch the aortic arch on top.",
     "labels": [
       {
         "id": "H1",
         "side": "L",
-        "ly": 52,
-        "tx": 265,
+        "ly": 54,
+        "tx": 262,
         "ty": 92,
         "hi": "महाशिरा",
         "en": "Vena Cava",
@@ -1205,8 +1372,8 @@ const DIAGRAMS = [
         "id": "H2",
         "side": "L",
         "ly": 136,
-        "tx": 265,
-        "ty": 195,
+        "tx": 264,
+        "ty": 190,
         "hi": "दायाँ अलिंद",
         "en": "Right Atrium",
         "fnHi": "महाशिरा से विऑक्सीजनित रक्त ग्रहण करता है और संकुचित होकर दाएँ निलय में भेजता है।",
@@ -1215,9 +1382,9 @@ const DIAGRAMS = [
       {
         "id": "H3",
         "side": "L",
-        "ly": 226,
-        "tx": 276,
-        "ty": 292,
+        "ly": 224,
+        "tx": 274,
+        "ty": 284,
         "hi": "दायाँ निलय",
         "en": "Right Ventricle",
         "fnHi": "विऑक्सीजनित रक्त को फुफ्फुस धमनी द्वारा ऑक्सीजनीकरण के लिए फेफड़ों में पंप करता है।",
@@ -1226,9 +1393,9 @@ const DIAGRAMS = [
       {
         "id": "H4",
         "side": "L",
-        "ly": 324,
+        "ly": 322,
         "tx": 318,
-        "ty": 335,
+        "ty": 328,
         "hi": "विभाजिका",
         "en": "Septum",
         "fnHi": "हृदय के दाएँ और बाएँ भाग को अलग रखने वाली पेशीय दीवार ताकि शुद्ध व अशुद्ध रक्त न मिलें।",
@@ -1237,9 +1404,9 @@ const DIAGRAMS = [
       {
         "id": "H5",
         "side": "R",
-        "ly": 48,
-        "tx": 315,
-        "ty": 82,
+        "ly": 50,
+        "tx": 324,
+        "ty": 78,
         "hi": "महाधमनी",
         "en": "Aorta",
         "fnHi": "शरीर की सबसे बड़ी धमनी जो बाएँ निलय से ऑक्सीजनित रक्त पूरे शरीर में पहुँचाती है।",
@@ -1249,8 +1416,8 @@ const DIAGRAMS = [
         "id": "H6",
         "side": "R",
         "ly": 124,
-        "tx": 358,
-        "ty": 116,
+        "tx": 360,
+        "ty": 115,
         "hi": "फुफ्फुस धमनी",
         "en": "Pulmonary Artery",
         "fnHi": "अपवादस्वरूप विऑक्सीजनित रक्त को दाएँ निलय से फेफड़ों तक ले जाती है।",
@@ -1259,8 +1426,8 @@ const DIAGRAMS = [
       {
         "id": "H7",
         "side": "R",
-        "ly": 200,
-        "tx": 388,
+        "ly": 198,
+        "tx": 392,
         "ty": 152,
         "hi": "फुफ्फुस शिरा",
         "en": "Pulmonary Vein",
@@ -1270,9 +1437,9 @@ const DIAGRAMS = [
       {
         "id": "H8",
         "side": "R",
-        "ly": 276,
+        "ly": 272,
         "tx": 374,
-        "ty": 200,
+        "ty": 196,
         "hi": "बायाँ अलिंद",
         "en": "Left Atrium",
         "fnHi": "फेफड़ों से आने वाले ऑक्सीजनित रक्त को ग्रहण करता है और बाएँ निलय में भेजता है।",
@@ -1281,9 +1448,9 @@ const DIAGRAMS = [
       {
         "id": "H9",
         "side": "R",
-        "ly": 354,
+        "ly": 348,
         "tx": 362,
-        "ty": 288,
+        "ty": 282,
         "hi": "बायाँ निलय",
         "en": "Left Ventricle",
         "fnHi": "सबसे मोटी पेशीय भित्ति वाला कक्ष जो उच्च दाब पर ऑक्सीजनित रक्त को महाधमनी में पंप करता है।",
@@ -1294,19 +1461,20 @@ const DIAGRAMS = [
   {
     "id": "DIGESTIVE",
     "ch": "Ch. 5",
+    "chNum": 5,
     "hi": "मानव पाचन तंत्र",
     "en": "Human Alimentary Canal",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.6 — पाचन व एंजाइम)",
-    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.6 — Digestion & Enzymes)",
     "hasAnim": true,
-    "animHi": "⚡ भोजन मार्ग एनिमेशन (मुख → ग्रसिका → आमाशय → क्षुद्रांत्र → बृहदांत्र)",
-    "animEn": "⚡ Food Bolus Pathway (Mouth → Oesophagus → Stomach → Small Intestine)",
+    "animHi": "भोजन मार्ग प्रवाह (मुख → ग्रसिका → आमाशय → क्षुद्रांत्र → बृहदांत्र)",
+    "animEn": "Food Bolus Pathway (Mouth → Oesophagus → Stomach → Small Intestine)",
+    "tipHi": "परीक्षा कॉपी टिप: पहले बाईं ओर त्रिकोणीय यकृत और दाईं ओर J-आकार का आमाशय बनाएँ, फिर नीचे चौकोर बृहदांत्र के भीतर कुंडलित क्षुद्रांत्र भरें।",
+    "tipEn": "Exam Copy Tip: Draw the triangular liver on the left and J-shaped stomach on the right first, then frame the coiled small intestine inside the colon.",
     "labels": [
       {
         "id": "D1",
         "side": "L",
         "ly": 52,
-        "tx": 304,
+        "tx": 302,
         "ty": 72,
         "hi": "मुखगुहा",
         "en": "Mouth (Buccal Cavity)",
@@ -1318,7 +1486,7 @@ const DIAGRAMS = [
         "side": "L",
         "ly": 132,
         "tx": 278,
-        "ty": 202,
+        "ty": 198,
         "hi": "यकृत",
         "en": "Liver",
         "fnHi": "शरीर की सबसे बड़ी ग्रंथि; पित्त रस (Bile) बनाती है जो वसा का इमल्सीकरण व माध्यम क्षारीय करता है।",
@@ -1329,7 +1497,7 @@ const DIAGRAMS = [
         "side": "L",
         "ly": 212,
         "tx": 292,
-        "ty": 226,
+        "ty": 224,
         "hi": "पित्ताशय",
         "en": "Gall Bladder",
         "fnHi": "यकृत द्वारा स्रावित पित्त रस का संग्रहण करता है और पित्त नली से क्षुद्रांत्र में भेजता है।",
@@ -1383,7 +1551,7 @@ const DIAGRAMS = [
         "id": "D8",
         "side": "R",
         "ly": 280,
-        "tx": 366,
+        "tx": 368,
         "ty": 320,
         "hi": "बृहदांत्र",
         "en": "Large Intestine",
@@ -1406,13 +1574,14 @@ const DIAGRAMS = [
   {
     "id": "RESPIRATORY",
     "ch": "Ch. 5",
+    "chNum": 5,
     "hi": "मानव श्वसन तंत्र",
     "en": "Human Respiratory System",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.9 — गैसीय विनिमय व कूपिका)",
-    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.9 — Gas Exchange & Alveoli)",
     "hasAnim": true,
-    "animHi": "⚡ श्वसन वायु मार्ग एनिमेशन (नासाद्वार → श्वास नली → श्वसनी → कूपिका)",
-    "animEn": "⚡ Inhaled Air Pathway (Nasal Passage → Trachea → Bronchi → Alveoli)",
+    "animHi": "श्वसन वायु प्रवाह (नासाद्वार → श्वास नली → श्वसनी → कूपिका कोष)",
+    "animEn": "Inhaled Air Pathway (Nasal Passage → Trachea → Bronchi → Alveoli)",
+    "tipHi": "परीक्षा कॉपी टिप: सीधी श्वास नली पर C-आकार के उपास्थि वलय बनाएँ, दोनों फेफड़े सममित रखें और नीचे गुंबद जैसा डायाफ्राम अवश्य दर्शाएँ।",
+    "tipEn": "Exam Copy Tip: Draw C-shaped cartilage rings on a straight trachea, keep both lungs symmetrical, and draw the dome-shaped diaphragm below.",
     "labels": [
       {
         "id": "R1",
@@ -1507,13 +1676,14 @@ const DIAGRAMS = [
   {
     "id": "NEPHRON",
     "ch": "Ch. 5",
+    "chNum": 5,
     "hi": "नेफ्रॉन की संरचना",
     "en": "Structure of Nephron",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.14 — वृक्काणु व मूत्र निर्माण)",
-    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.14 — Filtration & Reabsorption)",
     "hasAnim": true,
-    "animHi": "⚡ निस्पंदन एनिमेशन (केशिकागुच्छ → बोमन संपुट → नलिका → संग्राहक वाहिनी)",
-    "animEn": "⚡ Filtration Pathway (Glomerulus → Bowman's Capsule → Tubule → Collecting Duct)",
+    "animHi": "निस्पंदन प्रवाह (केशिकागुच्छ → बोमन संपुट → नलिका → संग्राहक वाहिनी)",
+    "animEn": "Filtration Pathway (Glomerulus → Bowman's Capsule → Tubule → Collecting Duct)",
+    "tipHi": "परीक्षा कॉपी टिप: बाईं ओर C-आकार का बोमन संपुट बनाएँ, दाईं ओर सीधी संग्राहक वाहिनी खींचें और बीच में U-आकार का हेनले पाश जोड़ें।",
+    "tipEn": "Exam Copy Tip: Draw the C-shaped Bowman's capsule on the left, straight collecting duct on the right, and connect them with a U-shaped loop.",
     "labels": [
       {
         "id": "N1",
@@ -1597,13 +1767,14 @@ const DIAGRAMS = [
   {
     "id": "STOMATA",
     "ch": "Ch. 5",
+    "chNum": 5,
     "hi": "रंध्र (खुला व बंद)",
     "en": "Stomata (Open & Closed)",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 5 (चित्र 5.3 — द्वार कोशिकाएँ व गैसीय विनिमय)",
-    "subEn": "Class 10 Science • Chapter 5 (Fig. 5.3 — Guard Cells & Gas Exchange)",
     "hasAnim": true,
-    "animHi": "⚡ रंध्र खुलने व बंद होने का एनिमेशन (जल प्रवेश → द्वार कोशिकाएँ फूलना)",
-    "animEn": "⚡ Stomatal Opening & Closing Animation (Water Influx → Guard Cell Swelling)",
+    "animHi": "रंध्र खुलने व बंद होने की क्रिया (जल प्रवेश → द्वार कोशिकाएँ फूलना)",
+    "animEn": "Stomatal Opening & Closing (Water Influx → Guard Cell Swelling)",
+    "tipHi": "परीक्षा कॉपी टिप: राजमा (Kidney-bean) के आकार की दो द्वार कोशिकाएँ आमने-सामने बनाएँ; भीतरी भित्ति को थोड़ा मोटा व हरितलवक बिंदुओं को स्पष्ट दिखाएँ।",
+    "tipEn": "Exam Copy Tip: Draw two kidney-bean shaped guard cells facing each other with thicker inner walls and clear chloroplast dots.",
     "labels": [
       {
         "id": "S1",
@@ -1676,13 +1847,14 @@ const DIAGRAMS = [
   {
     "id": "NEURON_REFLEX",
     "ch": "Ch. 6",
+    "chNum": 6,
     "hi": "न्यूरॉन व प्रतिवर्ती चाप",
     "en": "Neuron & Reflex Arc",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 6 (चित्र 6.1a व 6.2 — तंत्रिका आवेग)",
-    "subEn": "Class 10 Science • Chapter 6 (Fig. 6.1a & 6.2 — Nervous Impulse)",
     "hasAnim": true,
-    "animHi": "⚡ विद्युत आवेग प्रवाह (द्रुमिका → कोशिकाकाय → तंत्रिकाक्ष → प्रतिवर्ती चाप)",
-    "animEn": "⚡ Impulse Flow (Dendrite → Cell Body → Axon → Spinal Reflex Arc)",
+    "animHi": "विद्युत आवेग प्रवाह (द्रुमिका → कोशिकाकाय → तंत्रिकाक्ष → प्रतिवर्ती चाप)",
+    "animEn": "Impulse Flow (Dendrite → Cell Body → Axon → Spinal Reflex Arc)",
+    "tipHi": "परीक्षा कॉपी टिप: न्यूरॉन में तारे जैसा कोशिकाकाय, शाखित द्रुमिकाएँ और लंबा तंत्रिकाक्ष बनाएँ; तीर के चिह्न से आवेग की दिशा अवश्य दिखाएँ।",
+    "tipEn": "Exam Copy Tip: Draw a star-shaped cell body with branched dendrites and a long axon; always show impulse direction arrows.",
     "labels": [
       {
         "id": "NR1",
@@ -1777,11 +1949,12 @@ const DIAGRAMS = [
   {
     "id": "BRAIN",
     "ch": "Ch. 6",
+    "chNum": 6,
     "hi": "मानव मस्तिष्क",
     "en": "Human Brain",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 6 (चित्र 6.3 — अग्र, मध्य व पश्च मस्तिष्क)",
-    "subEn": "Class 10 Science • Chapter 6 (Fig. 6.3 — Fore, Mid & Hind Brain)",
     "hasAnim": false,
+    "tipHi": "परीक्षा कॉपी टिप: गुंबददार प्रमस्तिष्क में हल्की सिलवटें (Folds) बनाएँ, नीचे मटर के दाने जैसी पीयूष ग्रंथि और पीछे पत्ती जैसा अनुमस्तिष्क दर्शाएँ।",
+    "tipEn": "Exam Copy Tip: Sketch folded ridges in the domed cerebrum, a pea-sized pituitary gland below, and a leaf-like cerebellum at the back.",
     "labels": [
       {
         "id": "B1",
@@ -1876,11 +2049,12 @@ const DIAGRAMS = [
   {
     "id": "ENDOCRINE",
     "ch": "Ch. 6",
+    "chNum": 6,
     "hi": "अंतःस्रावी ग्रंथियाँ",
     "en": "Human Endocrine Glands",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 6 (चित्र 6.7 व सारणी 6.1 — हार्मोन)",
-    "subEn": "Class 10 Science • Chapter 6 (Fig. 6.7 & Table 6.1 — Hormones)",
     "hasAnim": false,
+    "tipHi": "परीक्षा कॉपी टिप: हल्की मानव रूपरेखा बनाकर सिर से नीचे क्रमशः पीयूष, गले में तितली जैसी थायरॉइड, वृक्क के ऊपर अधिवृक्क व अग्न्याशय दर्शाएँ।",
+    "tipEn": "Exam Copy Tip: Sketch a light human outline and place pituitary in head, butterfly thyroid in neck, adrenals atop kidneys, and pancreas.",
     "labels": [
       {
         "id": "E1",
@@ -1975,13 +2149,14 @@ const DIAGRAMS = [
   {
     "id": "FLOWER",
     "ch": "Ch. 7",
+    "chNum": 7,
     "hi": "पुष्प की अनुदैर्ध्य काट",
     "en": "L.S. of Flower & Fertilisation",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 7 (चित्र 7.7 व 7.8 — परागण व निषेचन)",
-    "subEn": "Class 10 Science • Chapter 7 (Fig. 7.7 & 7.8 — Pollination & Fertilisation)",
     "hasAnim": true,
-    "animHi": "⚡ पराग नलिका अंकुरण (वर्तिकाग्र → पराग नलिका → अंडाशय में निषेचन)",
-    "animEn": "⚡ Pollen Tube Growth (Stigma → Pollen Tube → Fertilisation in Ovary)",
+    "animHi": "पराग नलिका अंकुरण (वर्तिकाग्र → पराग नलिका → अंडाशय में निषेचन)",
+    "animEn": "Pollen Tube Growth (Stigma → Pollen Tube → Fertilisation in Ovary)",
+    "tipHi": "परीक्षा कॉपी टिप: बीच में सुराही जैसा स्त्रीकेसर (वर्तिकाग्र-वर्तिका-अंडाशय) बनाएँ, दोनों ओर परागकोष युक्त पुंकेसर और बाहर पंखुड़ियाँ जोड़ें।",
+    "tipEn": "Exam Copy Tip: Draw the central flask-shaped pistil first, add stamens with anthers on both sides, then enclose with petals and sepals.",
     "labels": [
       {
         "id": "F1",
@@ -2076,11 +2251,12 @@ const DIAGRAMS = [
   {
     "id": "REPRO_HUMAN",
     "ch": "Ch. 7",
+    "chNum": 7,
     "hi": "मानव जनन तंत्र (नर व मादा)",
     "en": "Human Reproductive Systems",
-    "subHi": "कक्षा 10 विज्ञान • अध्याय 7 (चित्र 7.10 व 7.11 — नर व मादा अंग)",
-    "subEn": "Class 10 Science • Chapter 7 (Fig. 7.10 & 7.11 — Male & Female Organs)",
     "hasAnim": false,
+    "tipHi": "परीक्षा कॉपी टिप: मादा जनन तंत्र में उल्टी नाशपाती जैसा गर्भाशय, दोनों ओर झालरदार अंडवाहिनी व अंडाशय बनाएँ; नर में शुक्रवाहिनी का पाश स्पष्ट रखें।",
+    "tipEn": "Exam Copy Tip: In female system draw an inverted pear-shaped uterus with two oviducts & ovaries; in male system show the vas deferens loop clearly.",
     "labels": [
       {
         "id": "RH1",
@@ -2175,8 +2351,8 @@ const DIAGRAMS = [
 ];
 const MATCH_DECKS = {
   "REPRO": {
-    "hi": "🧬 अलैंगिक जनन विधियाँ (अध्याय 7)",
-    "en": "🧬 Asexual Reproduction Modes (Ch. 7)",
+    "hi": "अलैंगिक जनन विधियाँ (अध्याय 7)",
+    "en": "Asexual Reproduction Modes (Ch. 7)",
     "pairs": [
       {
         "id": "M_R1",
@@ -2237,8 +2413,8 @@ const MATCH_DECKS = {
     ]
   },
   "HORMONES": {
-    "hi": "🧪 अंतःस्रावी व पादप हार्मोन (अध्याय 6)",
-    "en": "🧪 Endocrine & Plant Hormones (Ch. 6)",
+    "hi": "अंतःस्रावी व पादप हार्मोन (अध्याय 6)",
+    "en": "Endocrine & Plant Hormones (Ch. 6)",
     "pairs": [
       {
         "id": "M_H1",
@@ -2299,8 +2475,8 @@ const MATCH_DECKS = {
     ]
   },
   "ENZYMES": {
-    "hi": "⚗️ पाचक एंजाइम व श्वसन पथ (अध्याय 5)",
-    "en": "⚗️ Digestive Enzymes & Respiration (Ch. 5)",
+    "hi": "पाचक एंजाइम व श्वसन पथ (अध्याय 5)",
+    "en": "Digestive Enzymes & Respiration (Ch. 5)",
     "pairs": [
       {
         "id": "M_E1",
@@ -2364,20 +2540,23 @@ const MATCH_DECKS = {
 
 const UI_TEXT = {
   hi: {
-    brandTitle: '🧬 कक्षा 10 बायो-डायग्राम लैब (NCERT Ch. 5–7)',
+    brandTitle: 'कक्षा 10 बायो-डायग्राम लैब (NCERT Ch. 5–7)',
     introBtn: '🎙️ परिचय',
     feedbackBtn: '💬 फीडबैक',
     langBtn: '🌐 हिंदी',
-    modeExplore: '📖 एटलस सीखें',
-    modeLabel: '🏷️ लेबल पज़ल',
-    modeQuiz: '🧠 कार्य क्विज़',
-    modeMatch: '🔬 मैच एरिना',
+    modeStudy: 'चित्र अध्ययन',
+    modeLabel: 'लेबल पज़ल',
+    modeQuiz: 'कार्य क्विज़',
+    modeMatch: 'मैच एरिना',
+    pencilOn: '✏️ पेंसिल स्केच: ON',
+    pencilOff: '✏️ पेंसिल स्केच (Exam Copy)',
     peekBtn: '👁️ चित्र देखें',
     hintBtn: '💡 हिंट',
     skipBtn: '⏭️ अभी शुरू करें',
     peekWait: (s) => `👁️ चित्र के अंगों को ध्यान से याद करें... (${s}s)`,
     labelReady: 'नीचे से नाम खींचकर या टैप करके चित्र के सही खाली बॉक्स (?) पर रखें!',
-    exploreReady: '📖 चित्र के किसी भी अंग पर टैप करें और उसका NCERT कार्य व एंजाइम/हार्मोन जानें!',
+    studyReady: 'चित्र के किसी भी अंग पर टैप करें — या ऊपर "✏️ पेंसिल स्केच" दबाकर परीक्षा कॉपी रूप देखें!',
+    sketchReady: '✏️ परीक्षा कॉपी पेंसिल स्केच मोड: ऊपर चरण 1 → 2 → 3 से कॉपी में चित्र बनाना सीखें!',
     tapPrompt: (nm) => `🎯 "${nm}" चुना गया! अब चित्र के सही खाली बॉक्स (?) पर टैप करें।`,
     diagDoneTray: (nm) => `🏆 शाबाश ${nm}! यह चित्र 100% पूरा हो गया!`,
     repTitle: '🏆 बायो-लैब सर्टिफिकेट व रिपोर्ट कार्ड!',
@@ -2392,20 +2571,23 @@ const UI_TEXT = {
     quizTapHint: 'चित्र में सही भाग पर टैप करें!'
   },
   en: {
-    brandTitle: '🧬 Class 10 Bio-Diagram Lab (NCERT Ch. 5–7)',
+    brandTitle: 'Class 10 Bio-Diagram Lab (NCERT Ch. 5–7)',
     introBtn: '🎙️ Guide',
     feedbackBtn: '💬 Feedback',
     langBtn: '🌐 ENG',
-    modeExplore: '📖 Explore Atlas',
-    modeLabel: '🏷️ Label Puzzle',
-    modeQuiz: '🧠 Function Quiz',
-    modeMatch: '🔬 Match Arena',
+    modeStudy: 'Diagram Study',
+    modeLabel: 'Label Puzzle',
+    modeQuiz: 'Function Quiz',
+    modeMatch: 'Match Arena',
+    pencilOn: '✏️ Pencil Sketch: ON',
+    pencilOff: '✏️ Pencil Sketch (Exam Copy)',
     peekBtn: '👁️ Peek',
     hintBtn: '💡 Hint',
     skipBtn: '⏭️ Start Now',
     peekWait: (s) => `👁️ Memorize the diagram labels... (${s}s)`,
     labelReady: 'Drag a label chip OR tap a chip below then tap its matching box (?) on the diagram!',
-    exploreReady: '📖 Tap any organ/part on the diagram to learn its NCERT function & enzyme/hormone!',
+    studyReady: 'Tap any organ/part on the diagram — or tap "✏️ Pencil Sketch" above for Exam Copy view!',
+    sketchReady: '✏️ Exam Copy Pencil Sketch Mode: Use Step 1 → 2 → 3 above to practice drawing!',
     tapPrompt: (nm) => `🎯 "${nm}" selected! Now tap its matching slot (?) on the diagram.`,
     diagDoneTray: (nm) => `🏆 Great job ${nm}! Diagram 100% completed!`,
     repTitle: '🏆 Bio-Lab Certificate & Report Card!',
@@ -2421,8 +2603,8 @@ const UI_TEXT = {
   }
 };
 
-const INTRO_SCRIPT_HI = "नमस्ते विद्यार्थियों! ज्ञानू एआई बाय ऋषि सर के कक्षा 10 बायो-डायग्राम लैब में आपका स्वागत है। यह पोर्टल एनसीईआरटी विज्ञान के तीन महत्वपूर्ण अध्यायों—जैव प्रक्रम, नियंत्रण एवं समन्वय, तथा जीव जनन कैसे करते हैं—के सभी प्रमुख चित्रों को खेल-खेल में याद कराने के लिए बनाया गया है। एटलस सीखें मोड में किसी भी अंग पर टैप करके उसका कार्य और लाइव एनिमेशन देखें। लेबल पज़ल में ज़ूम करके नामों को सही तीरों पर जोड़ें, और कार्य क्विज़ व मैच एरिना से बोर्ड परीक्षा की पक्की तैयारी करें।";
-const INTRO_SCRIPT_EN = "Welcome students to the Class 10 Bio-Diagram Lab by Gyanu AI by Rishi Sir, covering NCERT Science Chapters 5, 6, and 7. Use Explore Atlas mode to tap any organ and watch live physiological animations like heart double circulation, nerve impulse, and pollen tube growth. Practice in Label Puzzle mode with zoom, and test yourself in Function Quiz and Match Arena.";
+const INTRO_SCRIPT_HI = "नमस्ते विद्यार्थियों! ज्ञानू एआई बाय ऋषि सर के कक्षा 10 बायो-डायग्राम लैब में आपका स्वागत है। यह पोर्टल एनसीईआरटी विज्ञान के तीन महत्वपूर्ण अध्यायों—जैव प्रक्रम, नियंत्रण एवं समन्वय, तथा जीव जनन कैसे करते हैं—के सभी प्रमुख चित्रों को खेल-खेल में याद कराने के लिए बनाया गया है। पहले टैब चित्र अध्ययन में किसी भी अंग पर टैप करके उसका कार्य देखें और पेंसिल स्केच बटन दबाकर परीक्षा कॉपी में चित्र बनाना सीखें। इसके बाद लेबल पज़ल, कार्य क्विज़ और मैच एरिना से बोर्ड परीक्षा की पक्की तैयारी करें।";
+const INTRO_SCRIPT_EN = "Welcome students to the Class 10 Bio-Diagram Lab by Gyanu AI by Rishi Sir, covering NCERT Science Chapters 5, 6, and 7. Start in Diagram Study mode to tap any organ, watch live physiological animations, and switch to Pencil Sketch mode to learn how to draw the diagram step-by-step in your exam copy. Then practice with Label Puzzle, Function Quiz, and Match Arena.";
 
 /* ================= 4. AUDIO, SPEECH & CONFETTI ================= */
 let audioCtx = null;
@@ -2563,41 +2745,65 @@ function animateConfetti() {
 }
 animateConfetti();
 
-/* ================= 5. CUSTOM VECTOR SVG ARTWORK FOR ALL 9 NCERT DIAGRAMS ================= */
-function getDiagramBaseSVG(diagId, showFlow) {
+/* ================= 5. REALISTIC NCERT VECTOR ARTWORK (WITH STEP-1 / STEP-2 LAYERS) ================= */
+function getDiagramBaseSVG(diagId, showFlow, stepLimit) {
+  const s2Cls = (stepLimit && stepLimit < 2) ? 'step-hidden' : '';
+
   switch (diagId) {
     case 'HEART':
       return `
-        <!-- Aorta Arch -->
-        <path d="M300,130 C300,66 365,62 365,120 L365,155 L335,155 L335,112 C335,96 322,96 322,135 Z" fill="#ef4444" stroke="#fca5a5" stroke-width="2"/>
-        <!-- Vena Cava Superior & Inferior -->
-        <rect x="252" y="64" width="24" height="86" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
-        <rect x="255" y="295" width="22" height="72" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
-        <!-- Pulmonary Artery -->
-        <path d="M292,185 L292,126 L232,110 L236,96 L305,114 L388,96 L392,110 L316,128 L316,185 Z" fill="#3b82f6" stroke="#bfdbfe" stroke-width="1.8"/>
-        <!-- Pulmonary Veins -->
-        <rect x="372" y="142" width="44" height="12" rx="4" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
-        <rect x="372" y="160" width="44" height="12" rx="4" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
-        <!-- Outer Heart Wall -->
-        <path d="M250,145 C220,175 225,295 316,356 C408,305 415,180 382,145 C355,125 280,125 250,145 Z" fill="#991b1b" stroke="#fecaca" stroke-width="3"/>
-        <!-- Right Atrium & Right Ventricle (Deoxygenated Blue-Tint) -->
-        <path d="M254,152 C238,172 240,210 264,222 L308,222 L308,152 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.8"/>
-        <path d="M256,232 C248,272 274,316 310,338 L310,232 Z" fill="#1e40af" stroke="#93c5fd" stroke-width="1.8"/>
-        <!-- Left Atrium & Left Ventricle (Oxygenated Red-Peach) -->
-        <path d="M328,152 L378,152 C394,172 392,210 370,222 L328,222 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.8"/>
-        <path d="M328,232 L378,232 C386,276 364,318 328,338 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="2.5"/>
-        <!-- Septum (Dividing Wall) -->
-        <rect x="311" y="155" width="14" height="186" rx="6" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1.5"/>
-        <!-- Valves -->
-        <path d="M266,225 L284,238 M304,225 L288,238" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M332,225 L350,238 M372,225 L354,238" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="gBlueChamber" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/>
+          </linearGradient>
+          <linearGradient id="gRedChamber" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#be123c"/>
+          </linearGradient>
+          <linearGradient id="gMyocardium" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#7f1d1d"/>
+          </linearGradient>
+        </defs>
+        <!-- STEP 1: Outer Heart Contour, Aortic Arch & Great Vessels -->
+        <g class="art-layer draw-step-1">
+          <!-- Superior & Inferior Vena Cava -->
+          <path d="M250,62 L274,62 L274,154 L250,154 Z" fill="url(#gBlueChamber)" stroke="#93c5fd" stroke-width="2"/>
+          <path d="M254,292 L276,292 L276,364 L254,364 Z" fill="url(#gBlueChamber)" stroke="#93c5fd" stroke-width="2"/>
+          <!-- Aortic Arch with 3 Top Branches -->
+          <path d="M300,136 C300,66 368,62 368,124 L368,158 L342,158 L342,116 C342,96 322,96 322,138 Z" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+          <rect x="314" y="62" width="7" height="22" rx="2" fill="#ef4444" stroke="#fecaca" stroke-width="1.3"/>
+          <rect x="330" y="58" width="7" height="22" rx="2" fill="#ef4444" stroke="#fecaca" stroke-width="1.3"/>
+          <rect x="346" y="62" width="7" height="22" rx="2" fill="#ef4444" stroke="#fecaca" stroke-width="1.3"/>
+          <!-- Pulmonary Trunk Bifurcation -->
+          <path d="M294,185 L294,126 L230,110 L234,96 L306,114 L392,96 L396,110 L318,128 L318,185 Z" fill="#2563eb" stroke="#bfdbfe" stroke-width="1.8"/>
+          <!-- Pulmonary Veins (Left & Right) -->
+          <rect x="374" y="142" width="44" height="11" rx="4" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
+          <rect x="374" y="159" width="44" height="11" rx="4" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
+          <!-- Outer Myocardial Wall -->
+          <path d="M248,144 C214,178 222,298 318,358 C412,306 418,180 384,144 C354,122 280,122 248,144 Z" fill="url(#gMyocardium)" stroke="#fecaca" stroke-width="2.8"/>
+        </g>
+
+        <!-- STEP 2: 4 Internal Chambers, Thick Left Ventricle Wall, Septum & Valves -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <!-- Right Atrium & Right Ventricle -->
+          <path d="M254,152 C238,172 240,210 264,222 L308,222 L308,152 Z" fill="url(#gBlueChamber)" stroke="#93c5fd" stroke-width="1.8"/>
+          <path d="M256,232 C248,274 274,316 310,338 L310,232 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.8"/>
+          <!-- Left Atrium & Thick-Walled Left Ventricle -->
+          <path d="M328,152 L378,152 C394,172 392,210 370,222 L328,222 Z" fill="url(#gRedChamber)" stroke="#fed7aa" stroke-width="1.8"/>
+          <path d="M328,232 L374,232 C382,276 362,316 328,336 Z" fill="#e11d48" stroke="#fed7aa" stroke-width="2.4"/>
+          <!-- Interventricular Septum -->
+          <path d="M311,154 L325,154 L326,342 L311,342 Z" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1.5"/>
+          <!-- Tricuspid & Bicuspid Valves + Chordae Tendineae -->
+          <path d="M265,224 L283,240 M305,224 L289,240 M283,240 L276,268 M289,240 L296,268" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M331,224 L349,240 M371,224 L355,240 M349,240 L342,268 M355,240 L362,268" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Blood Flow Direction Arrows -->
+          <path d="M262,175 L262,206 M275,260 L296,204 M358,175 L358,206 M345,260 L336,192" stroke="rgba(255,255,255,0.65)" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
         ${showFlow ? `
-          <!-- Live Double Circulation Particles -->
-          <path id="heartBluePath" d="M264,70 L264,195 L282,285 L304,120 L380,103" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4,4"/>
+          <path id="heartBluePath" d="M262,68 L262,195 L282,285 L304,120 L382,103" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4,4"/>
           <circle r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5">
             <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#heartBluePath"/></animateMotion>
           </circle>
-          <path id="heartRedPath" d="M408,152 L362,195 L354,285 L312,95 L356,82" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4,4"/>
+          <path id="heartRedPath" d="M412,150 L362,195 L354,285 L312,95 L356,82" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4,4"/>
           <circle r="5" fill="#fde047" stroke="#dc2626" stroke-width="1.5">
             <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#heartRedPath"/></animateMotion>
           </circle>
@@ -2606,26 +2812,39 @@ function getDiagramBaseSVG(diagId, showFlow) {
 
     case 'DIGESTIVE':
       return `
-        <!-- Head & Torso Outline -->
-        <path d="M285,38 C325,38 348,62 344,98 L334,122 L386,154 L394,375 L246,375 L254,154 L298,122 L292,98 C275,96 272,72 285,62 Z" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.45)" stroke-width="2"/>
-        <!-- Buccal Cavity & Tongue -->
-        <path d="M282,68 L316,68 C322,74 322,84 314,88 L286,88 Z" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
-        <!-- Oesophagus -->
-        <path d="M314,88 L314,185 C314,195 326,198 332,195" fill="none" stroke="#fb7185" stroke-width="11" stroke-linecap="round"/>
-        <!-- Liver -->
-        <path d="M258,182 C258,168 318,166 326,180 C322,202 288,218 258,214 Z" fill="#9a3412" stroke="#fdba74" stroke-width="2"/>
-        <!-- Gall Bladder -->
-        <ellipse cx="292" cy="224" rx="9" ry="14" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.6"/>
-        <!-- Stomach -->
-        <path d="M326,188 C362,182 380,214 366,242 C354,262 322,256 318,238 C316,224 324,204 326,188 Z" fill="#f97316" stroke="#ffedd5" stroke-width="2"/>
-        <!-- Pancreas -->
-        <path d="M306,246 L354,244 L350,258 L304,256 Z" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
-        <!-- Large Intestine (Colon Frame) -->
-        <path d="M274,352 L274,274 L368,274 L368,352 L322,352 L322,390" fill="none" stroke="#e11d48" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Appendix -->
-        <path d="M274,352 L264,370" stroke="#fb7185" stroke-width="6" stroke-linecap="round"/>
-        <!-- Small Intestine (Coiled Tube) -->
-        <path d="M294,288 C345,288 345,302 294,302 C345,302 345,316 294,316 C345,316 345,330 294,330 C345,330 345,342 308,342" fill="none" stroke="#fb923c" stroke-width="11" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="gLiver" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#7c2d12"/></linearGradient>
+          <linearGradient id="gStomach" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+        </defs>
+        <!-- STEP 1: Human Torso Outline, Buccal Cavity & Oesophagus -->
+        <g class="art-layer draw-step-1">
+          <path d="M284,38 C326,38 348,62 344,98 L334,122 L388,154 L396,378 L244,378 L252,154 L298,122 L292,98 C275,96 272,72 284,62 Z" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.48)" stroke-width="2"/>
+          <!-- Buccal Cavity & Muscular Tongue -->
+          <path d="M280,66 L316,66 C324,74 324,86 314,90 L284,90 Z" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.6"/>
+          <path d="M284,84 Q300,76 314,86" fill="none" stroke="#ffe4e6" stroke-width="1.5"/>
+          <!-- Oesophagus -->
+          <path d="M314,88 L314,186 C314,195 326,198 332,195" fill="none" stroke="#fb7185" stroke-width="11" stroke-linecap="round"/>
+          <!-- Diaphragm Line -->
+          <path d="M254,166 Q320,148 386,166" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4,3"/>
+        </g>
+        <!-- STEP 2: Liver, Gall Bladder, J-Stomach, Pancreas, Coiled Small Intestine & Colon -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <!-- Bilobed Liver -->
+          <path d="M256,182 C256,166 320,164 328,178 C324,204 288,220 256,214 Z" fill="url(#gLiver)" stroke="#fdba74" stroke-width="2"/>
+          <line x1="296" y1="168" x2="292" y2="206" stroke="#fed7aa" stroke-width="1.3"/>
+          <!-- Pear-shaped Gall Bladder -->
+          <ellipse cx="292" cy="224" rx="8.5" ry="13.5" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.6"/>
+          <!-- J-Shaped Stomach -->
+          <path d="M326,186 C364,180 382,214 366,244 C354,264 322,256 318,238 C316,222 324,202 326,186 Z" fill="url(#gStomach)" stroke="#ffedd5" stroke-width="2"/>
+          <!-- Leaf-shaped Pancreas -->
+          <path d="M306,246 L354,244 L350,258 L304,256 Z" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+          <!-- Haustrated Large Intestine (Colon) -->
+          <path d="M274,352 L274,274 L368,274 L368,352 L322,352 L322,390" fill="none" stroke="#e11d48" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Vermiform Appendix -->
+          <path d="M274,352 L263,372" stroke="#fb7185" stroke-width="6" stroke-linecap="round"/>
+          <!-- Extensively Coiled Small Intestine -->
+          <path d="M294,288 C345,288 345,302 294,302 C345,302 345,316 294,316 C345,316 345,330 294,330 C345,330 345,342 308,342" fill="none" stroke="#fb923c" stroke-width="11" stroke-linecap="round"/>
+        </g>
         ${showFlow ? `
           <path id="foodBolusPath" d="M292,76 L314,88 L314,185 L348,215 L322,296 L322,328 L368,290 L368,352 L322,352 L322,388" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4,4"/>
           <circle r="5.5" fill="#fde047" stroke="#0f172a" stroke-width="1.5">
@@ -2636,27 +2855,30 @@ function getDiagramBaseSVG(diagId, showFlow) {
 
     case 'RESPIRATORY':
       return `
-        <!-- Head & Chest Silhouette -->
-        <path d="M286,44 C326,44 348,68 344,104 L334,126 L398,162 L404,365 L236,365 L242,162 L304,126 L296,104 C278,100 274,78 286,66 Z" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.42)" stroke-width="2"/>
-        <!-- Nasal Passage & Pharynx -->
-        <path d="M280,72 L316,72 L320,124" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Trachea -->
-        <rect x="313" y="124" width="14" height="82" rx="4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.6"/>
-        <!-- Rings of Cartilage -->
-        <path d="M312,138 H328 M312,150 H328 M312,162 H328 M312,174 H328 M312,186 H328 M312,198 H328" stroke="#fde047" stroke-width="2.4"/>
-        <!-- Left & Right Lungs -->
-        <path d="M308,184 C268,188 248,246 252,324 C272,332 302,326 312,312 Z" fill="#fb7185" fill-opacity="0.72" stroke="#fecdd3" stroke-width="2"/>
-        <path d="M332,184 C372,188 392,246 388,324 C368,332 338,326 328,312 Z" fill="#fb7185" fill-opacity="0.72" stroke="#fecdd3" stroke-width="2"/>
-        <!-- Bronchi & Bronchioles -->
-        <path d="M316,204 L286,236 M324,204 L354,236" stroke="#e0f2fe" stroke-width="7" stroke-linecap="round"/>
-        <path d="M286,236 L264,268 M286,236 L292,282 M354,236 L378,266 M354,236 L348,284" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- Alveolar Sacs -->
-        <circle cx="262" cy="274" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
-        <circle cx="292" cy="288" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
-        <circle cx="382" cy="264" r="9" fill="#fde047" stroke="#ea580c" stroke-width="1.8"/>
-        <circle cx="348" cy="290" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
-        <!-- Diaphragm Dome -->
-        <path d="M250,338 Q320,316 390,338 L390,352 Q320,332 250,352 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.8"/>
+        <!-- STEP 1: Head/Thorax Silhouette, Nasal Passage, Trachea & Outer Lungs -->
+        <g class="art-layer draw-step-1">
+          <path d="M286,44 C326,44 348,68 344,104 L334,126 L398,162 L404,365 L236,365 L242,162 L304,126 L296,104 C278,100 274,78 286,66 Z" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.44)" stroke-width="2"/>
+          <path d="M280,72 L316,72 L320,124" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="313" y="124" width="14" height="82" rx="4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.6"/>
+          <!-- Right & Left Lungs -->
+          <path d="M308,184 C266,188 246,246 250,324 C272,332 302,326 312,312 Z" fill="#fb7185" fill-opacity="0.72" stroke="#fecdd3" stroke-width="2"/>
+          <path d="M332,184 C374,188 394,246 390,324 C368,332 338,326 328,312 Z" fill="#fb7185" fill-opacity="0.72" stroke="#fecdd3" stroke-width="2"/>
+          <!-- Muscular Diaphragm -->
+          <path d="M248,338 Q320,315 392,338 L392,352 Q320,331 248,352 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.8"/>
+        </g>
+        <!-- STEP 2: Rings of Cartilage, Bronchi, Bronchioles & Grape-like Alveoli -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <path d="M312,138 H328 M312,150 H328 M312,162 H328 M312,174 H328 M312,186 H328 M312,198 H328" stroke="#fde047" stroke-width="2.4"/>
+          <path d="M316,204 L286,236 M324,204 L354,236" stroke="#e0f2fe" stroke-width="7" stroke-linecap="round"/>
+          <path d="M286,236 L264,268 M286,236 L292,282 M354,236 L378,266 M354,236 L348,284" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Grape-like Alveolar Sacs -->
+          <circle cx="262" cy="274" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+          <circle cx="292" cy="288" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+          <circle cx="382" cy="262" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.6"/>
+          <circle cx="390" cy="271" r="6" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+          <circle cx="376" cy="273" r="6" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+          <circle cx="348" cy="290" r="7" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+        </g>
         ${showFlow ? `
           <path id="airInPath" d="M280,72 L316,72 L320,204 L354,236 L382,264" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,4"/>
           <circle r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5">
@@ -2667,21 +2889,21 @@ function getDiagramBaseSVG(diagId, showFlow) {
 
     case 'NEPHRON':
       return `
-        <!-- Renal Artery Branch (Red) -->
-        <path d="M210,74 L268,108" stroke="#ef4444" stroke-width="9" stroke-linecap="round"/>
-        <!-- Glomerulus Capillary Knot -->
-        <circle cx="272" cy="114" r="17" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
-        <path d="M262,110 Q272,102 282,112 Q272,124 264,116" fill="none" stroke="#fde047" stroke-width="2"/>
-        <!-- Bowman's Capsule Cup -->
-        <path d="M286,90 C246,84 242,144 286,138" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
-        <!-- Coiled Renal Tubule + Loop of Henle -->
-        <path d="M286,138 C320,136 334,152 346,154 C362,158 340,178 332,190 L332,318 C332,338 358,338 358,318 L358,162 C372,152 392,156 408,164" fill="none" stroke="#eab308" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Collecting Duct -->
-        <rect x="404" y="132" width="16" height="225" rx="6" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
-        <path d="M390,210 L404,210 M390,275 L404,275 M390,325 L404,325" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
-        <!-- Peritubular Capillaries & Renal Vein -->
-        <path d="M278,132 L292,205 L292,315 C292,332 315,332 315,315 L315,215 L212,218" fill="none" stroke="#3b82f6" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M288,245 L335,235 M288,285 L335,275" stroke="#ef4444" stroke-width="3" stroke-dasharray="3,2"/>
+        <!-- STEP 1: Bowman's Capsule, Coiled Renal Tubule & Collecting Duct -->
+        <g class="art-layer draw-step-1">
+          <path d="M286,90 C246,84 242,144 286,138" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+          <path d="M286,138 C320,136 334,152 346,154 C362,158 340,178 332,190 L332,318 C332,338 358,338 358,318 L358,162 C372,152 392,156 408,164" fill="none" stroke="#eab308" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="404" y="132" width="16" height="225" rx="6" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+          <path d="M390,210 L404,210 M390,275 L404,275 M390,325 L404,325" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <!-- STEP 2: Renal Artery, Glomerulus Knot & Peritubular Capillaries -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <path d="M210,74 L268,108" stroke="#ef4444" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="272" cy="114" r="17" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+          <path d="M262,110 Q272,102 282,112 Q272,124 264,116" fill="none" stroke="#fde047" stroke-width="2"/>
+          <path d="M278,132 L292,205 L292,315 C292,332 315,332 315,315 L315,215 L212,218" fill="none" stroke="#3b82f6" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M288,245 L335,235 M288,285 L335,275" stroke="#ef4444" stroke-width="3" stroke-dasharray="3,2"/>
+        </g>
         ${showFlow ? `
           <path id="nephronFlowPath" d="M214,76 L272,114 L286,138 L344,154 L332,318 L358,318 L358,162 L412,164 L412,348" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,4"/>
           <circle r="4.8" fill="#38bdf8" stroke="#fff" stroke-width="1.4">
@@ -2692,15 +2914,20 @@ function getDiagramBaseSVG(diagId, showFlow) {
 
     case 'STOMATA':
       return `
-        <!-- Left: Open Stoma -->
-        <g transform="translate(0,0)">
+        <!-- STEP 1: Epidermal Cells & Kidney-Shaped Guard Cells -->
+        <g class="art-layer draw-step-1">
           <rect x="195" y="115" width="138" height="200" rx="28" fill="rgba(34,197,94,0.16)" stroke="#4ade80" stroke-width="2"/>
-          <!-- Left & Right Kidney Guard Cells -->
           <path d="M262,145 C224,148 216,282 262,285 C246,255 246,175 262,145 Z" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
           <path d="M268,145 C306,148 314,282 268,285 C284,255 284,175 268,145 Z" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
-          <!-- Open Stomatal Pore -->
+          <g transform="translate(132,0)">
+            <rect x="195" y="115" width="138" height="200" rx="28" fill="rgba(34,197,94,0.14)" stroke="#4ade80" stroke-width="2"/>
+            <path d="M263,148 C234,152 230,278 263,282 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="2.2"/>
+            <path d="M266,148 C295,152 299,278 266,282 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="2.2"/>
+          </g>
+        </g>
+        <!-- STEP 2: Stomatal Pore, Chloroplasts & Nuclei -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
           <ellipse cx="265" cy="215" rx="13" ry="56" fill="#06101f" stroke="#38bdf8" stroke-width="2"/>
-          <!-- Chloroplasts & Nucleus -->
           <circle cx="234" cy="182" r="4.5" fill="#15803d"/>
           <circle cx="232" cy="215" r="6" fill="#991b1b"/>
           <circle cx="234" cy="248" r="4.5" fill="#15803d"/>
@@ -2708,20 +2935,15 @@ function getDiagramBaseSVG(diagId, showFlow) {
           <circle cx="298" cy="215" r="6" fill="#991b1b"/>
           <circle cx="296" cy="248" r="4.5" fill="#15803d"/>
           <text x="264" y="334" font-size="11" font-weight="800" fill="#86efac" text-anchor="middle">(a) खुला रंध्र / Open</text>
-        </g>
-        <!-- Right: Closed Stoma -->
-        <g transform="translate(132,0)">
-          <rect x="195" y="115" width="138" height="200" rx="28" fill="rgba(34,197,94,0.14)" stroke="#4ade80" stroke-width="2"/>
-          <path d="M263,148 C234,152 230,278 263,282 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="2.2"/>
-          <path d="M266,148 C295,152 299,278 266,282 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="2.2"/>
-          <line x1="264.5" y1="158" x2="264.5" y2="272" stroke="#06101f" stroke-width="3"/>
-          <circle cx="244" cy="215" r="5" fill="#991b1b"/>
-          <circle cx="285" cy="215" r="5" fill="#991b1b"/>
-          <text x="264" y="334" font-size="11" font-weight="800" fill="#fde047" text-anchor="middle">(b) बंद रंध्र / Closed</text>
+          <g transform="translate(132,0)">
+            <line x1="264.5" y1="158" x2="264.5" y2="272" stroke="#06101f" stroke-width="3"/>
+            <circle cx="244" cy="215" r="5" fill="#991b1b"/>
+            <circle cx="285" cy="215" r="5" fill="#991b1b"/>
+            <text x="264" y="334" font-size="11" font-weight="800" fill="#fde047" text-anchor="middle">(b) बंद रंध्र / Closed</text>
+          </g>
         </g>
         ${showFlow ? `
           <circle cx="265" cy="215" r="6" fill="#38bdf8" opacity="0.8">
-            <animate attributeName="rx" values="4;15;4" dur="2.5s" repeatCount="indefinite"/>
             <animate attributeName="r" values="3;11;3" dur="2.5s" repeatCount="indefinite"/>
           </circle>
         ` : ''}
@@ -2729,33 +2951,29 @@ function getDiagramBaseSVG(diagId, showFlow) {
 
     case 'NEURON_REFLEX':
       return `
-        <!-- Top Half: Neuron Structure -->
-        <rect x="196" y="42" width="248" height="122" rx="14" fill="rgba(30,58,138,0.28)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
-        <!-- Dendrites -->
-        <path d="M255,106 L225,76 M225,76 L212,68 M225,76 L232,62 M252,112 L216,112 M255,118 L226,144 M226,144 L214,150" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
-        <!-- Cell Body & Nucleus -->
-        <circle cx="268" cy="108" r="18" fill="#f97316" stroke="#fed7aa" stroke-width="2"/>
-        <circle cx="268" cy="108" r="7" fill="#7c2d12"/>
-        <!-- Axon + Myelin Sheaths -->
-        <line x1="286" y1="108" x2="404" y2="108" stroke="#fde047" stroke-width="4"/>
-        <rect x="298" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
-        <rect x="328" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
-        <rect x="358" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
-        <!-- Nerve Endings -->
-        <path d="M404,108 L434,88 M404,108 L438,106 M404,108 L434,126" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
-
-        <!-- Bottom Half: Reflex Arc -->
-        <rect x="196" y="182" width="248" height="174" rx="14" fill="rgba(15,118,110,0.22)" stroke="rgba(45,212,191,0.45)" stroke-width="1.5"/>
-        <!-- Hot Pan & Arm/Receptor -->
-        <rect x="206" y="324" width="44" height="20" rx="5" fill="#dc2626" stroke="#fca5a5" stroke-width="1.5"/>
-        <path d="M214,316 Q218,306 222,316 M230,316 Q234,306 238,316" stroke="#fde047" stroke-width="2" fill="none"/>
-        <path d="M222,334 C244,295 272,282 325,295" fill="none" stroke="#fdba74" stroke-width="14" stroke-linecap="round"/>
-        <!-- Spinal Cord Cross-Section -->
-        <ellipse cx="394" cy="252" rx="34" ry="44" fill="#cbd5e1" stroke="#ffffff" stroke-width="2"/>
-        <path d="M380,232 Q394,248 408,232 Q402,252 408,272 Q394,256 380,272 Q386,252 380,232 Z" fill="#9a3412"/>
-        <!-- Sensory & Motor Pathways -->
-        <path d="M226,328 C252,272 308,244 382,244" fill="none" stroke="#38bdf8" stroke-width="3"/>
-        <path d="M384,262 C336,268 318,288 312,308" fill="none" stroke="#4ade80" stroke-width="3"/>
+        <!-- STEP 1: Neuron Cell Body, Axon, Spinal Cord Outline & Arm -->
+        <g class="art-layer draw-step-1">
+          <rect x="196" y="42" width="248" height="122" rx="14" fill="rgba(30,58,138,0.28)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+          <circle cx="268" cy="108" r="18" fill="#f97316" stroke="#fed7aa" stroke-width="2"/>
+          <line x1="286" y1="108" x2="404" y2="108" stroke="#fde047" stroke-width="4"/>
+          <rect x="196" y="182" width="248" height="174" rx="14" fill="rgba(15,118,110,0.22)" stroke="rgba(45,212,191,0.45)" stroke-width="1.5"/>
+          <rect x="206" y="324" width="44" height="20" rx="5" fill="#dc2626" stroke="#fca5a5" stroke-width="1.5"/>
+          <path d="M222,334 C244,295 272,282 325,295" fill="none" stroke="#fdba74" stroke-width="14" stroke-linecap="round"/>
+          <ellipse cx="394" cy="252" rx="34" ry="44" fill="#cbd5e1" stroke="#ffffff" stroke-width="2"/>
+        </g>
+        <!-- STEP 2: Dendrites, Myelin Sheath, Nerve Endings & Sensory/Motor Reflex Arc -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <path d="M255,106 L225,76 M225,76 L212,68 M225,76 L232,62 M252,112 L216,112 M255,118 L226,144 M226,144 L214,150" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="268" cy="108" r="7" fill="#7c2d12"/>
+          <rect x="298" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+          <rect x="328" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+          <rect x="358" y="101" width="22" height="14" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+          <path d="M404,108 L434,88 M404,108 L438,106 M404,108 L434,126" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M214,316 Q218,306 222,316 M230,316 Q234,306 238,316" stroke="#fde047" stroke-width="2" fill="none"/>
+          <path d="M380,232 Q394,248 408,232 Q402,252 408,272 Q394,256 380,272 Q386,252 380,232 Z" fill="#9a3412"/>
+          <path d="M226,328 C252,272 308,244 382,244" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          <path d="M384,262 C336,268 318,288 312,308" fill="none" stroke="#4ade80" stroke-width="3"/>
+        </g>
         ${showFlow ? `
           <path id="neuronImpulsePath" d="M225,76 L268,108 L434,106" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="3,3"/>
           <circle r="4.5" fill="#fde047" stroke="#dc2626" stroke-width="1.4">
@@ -2770,74 +2988,72 @@ function getDiagramBaseSVG(diagId, showFlow) {
 
     case 'BRAIN':
       return `
-        <!-- Cranium (Skull) -->
-        <path d="M214,225 C202,135 256,74 344,76 C416,78 442,148 424,222 C414,258 394,274 366,278 L342,326 L308,326 L304,268 C264,266 226,254 214,225 Z" fill="rgba(226,232,240,0.16)" stroke="#e2e8f0" stroke-width="3"/>
-        <!-- Cerebrum (Fore-brain Folds) -->
-        <path d="M224,212 C216,142 264,88 340,90 C402,92 424,148 408,206 C384,202 344,186 308,196 C278,204 252,226 224,212 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2.2"/>
-        <path d="M252,135 Q282,122 302,144 M318,116 Q352,112 372,138 M244,174 Q278,162 296,182 M334,158 Q368,154 388,176" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>
-        <!-- Corpus Callosum & Mid-Brain -->
-        <path d="M278,184 Q324,164 364,186 Q326,182 278,184 Z" fill="#fef08a"/>
-        <ellipse cx="326" cy="204" rx="18" ry="14" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
-        <!-- Hypothalamus & Pituitary Gland -->
-        <circle cx="294" cy="214" r="11" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5"/>
-        <circle cx="292" cy="244" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="1.6"/>
-        <line x1="294" y1="225" x2="292" y2="236" stroke="#fbcfe8" stroke-width="2"/>
-        <!-- Pons, Medulla & Spinal Cord -->
-        <ellipse cx="316" cy="252" rx="14" ry="16" fill="#a855f7" stroke="#e9d5ff" stroke-width="1.5"/>
-        <path d="M312,266 L332,266 L336,336 L314,336 Z" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.8"/>
-        <!-- Cerebellum (Hind-brain Tree-like) -->
-        <path d="M336,222 C376,214 406,236 396,268 C384,288 352,284 336,268 Z" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
-        <path d="M342,248 L382,238 M342,248 L386,254 M342,248 L374,270" stroke="#064e3b" stroke-width="2" stroke-linecap="round"/>
+        <!-- STEP 1: Cranium (Skull), Domed Cerebrum & Spinal Cord Base -->
+        <g class="art-layer draw-step-1">
+          <path d="M214,225 C202,135 256,74 344,76 C416,78 442,148 424,222 C414,258 394,274 366,278 L342,326 L308,326 L304,268 C264,266 226,254 214,225 Z" fill="rgba(226,232,240,0.16)" stroke="#e2e8f0" stroke-width="3"/>
+          <path d="M224,212 C216,142 264,88 340,90 C402,92 424,148 408,206 C384,202 344,186 308,196 C278,204 252,226 224,212 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2.2"/>
+          <path d="M312,266 L332,266 L336,336 L314,336 Z" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.8"/>
+        </g>
+        <!-- STEP 2: Cerebral Folds, Mid-brain, Hypothalamus, Pituitary, Pons & Tree-like Cerebellum -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <path d="M252,135 Q282,122 302,144 M318,116 Q352,112 372,138 M244,174 Q278,162 296,182 M334,158 Q368,154 388,176" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M278,184 Q324,164 364,186 Q326,182 278,184 Z" fill="#fef08a"/>
+          <ellipse cx="326" cy="204" rx="18" ry="14" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="294" cy="214" r="11" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5"/>
+          <circle cx="292" cy="244" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="1.6"/>
+          <line x1="294" y1="225" x2="292" y2="236" stroke="#fbcfe8" stroke-width="2"/>
+          <ellipse cx="316" cy="252" rx="14" ry="16" fill="#a855f7" stroke="#e9d5ff" stroke-width="1.5"/>
+          <path d="M336,222 C376,214 406,236 396,268 C384,288 352,284 336,268 Z" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+          <path d="M342,248 L382,238 M342,248 L386,254 M342,248 L374,270" stroke="#064e3b" stroke-width="2" stroke-linecap="round"/>
+        </g>
       `;
 
     case 'ENDOCRINE':
       return `
-        <!-- Human Body Silhouette -->
-        <path d="M320,38 C342,38 356,54 354,78 L346,102 L396,128 L406,245 L384,248 L374,162 L370,275 L376,374 L334,374 L326,286 L314,286 L306,374 L264,374 L270,275 L266,162 L256,248 L234,245 L244,128 L294,102 L286,78 C284,54 298,38 320,38 Z" fill="rgba(148,163,184,0.16)" stroke="rgba(148,163,184,0.5)" stroke-width="2"/>
-        <!-- Pineal & Pituitary -->
-        <circle cx="326" cy="58" r="5" fill="#a855f7" stroke="#fff" stroke-width="1.2"/>
-        <circle cx="315" cy="67" r="6" fill="#facc15" stroke="#fff" stroke-width="1.4"/>
-        <!-- Thyroid (Butterfly in Neck) -->
-        <path d="M306,126 C302,138 312,148 320,140 C328,148 338,138 334,126 C328,132 312,132 306,126 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.6"/>
-        <!-- Thymus -->
-        <ellipse cx="320" cy="168" rx="12" ry="14" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
-        <!-- Kidneys & Adrenal Glands -->
-        <ellipse cx="296" cy="230" rx="11" ry="18" fill="#991b1b" stroke="#fca5a5" stroke-width="1.4"/>
-        <ellipse cx="344" cy="230" rx="11" ry="18" fill="#991b1b" stroke="#fca5a5" stroke-width="1.4"/>
-        <path d="M286,214 Q296,204 306,214 Z" fill="#fde047" stroke="#fff" stroke-width="1.2"/>
-        <path d="M334,214 Q344,204 354,214 Z" fill="#fde047" stroke="#fff" stroke-width="1.2"/>
-        <!-- Pancreas -->
-        <path d="M302,234 L344,230 L342,242 L300,244 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.4"/>
-        <!-- Ovaries (Pelvic) & Testes (Lower) -->
-        <circle cx="298" cy="304" r="6.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.4"/>
-        <circle cx="342" cy="304" r="6.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.4"/>
-        <ellipse cx="312" cy="356" rx="6" ry="9" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.4"/>
-        <ellipse cx="328" cy="356" rx="6" ry="9" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.4"/>
+        <!-- STEP 1: Human Body Silhouette -->
+        <g class="art-layer draw-step-1">
+          <path d="M320,38 C342,38 356,54 354,78 L346,102 L396,128 L406,245 L384,248 L374,162 L370,275 L376,374 L334,374 L326,286 L314,286 L306,374 L264,374 L270,275 L266,162 L256,248 L234,245 L244,128 L294,102 L286,78 C284,54 298,38 320,38 Z" fill="rgba(148,163,184,0.16)" stroke="rgba(148,163,184,0.5)" stroke-width="2"/>
+        </g>
+        <!-- STEP 2: All Endocrine Glands -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <circle cx="326" cy="58" r="5" fill="#a855f7" stroke="#fff" stroke-width="1.2"/>
+          <circle cx="315" cy="67" r="6" fill="#facc15" stroke="#fff" stroke-width="1.4"/>
+          <path d="M306,126 C302,138 312,148 320,140 C328,148 338,138 334,126 C328,132 312,132 306,126 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.6"/>
+          <ellipse cx="320" cy="168" rx="12" ry="14" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
+          <ellipse cx="296" cy="230" rx="11" ry="18" fill="#991b1b" stroke="#fca5a5" stroke-width="1.4"/>
+          <ellipse cx="344" cy="230" rx="11" ry="18" fill="#991b1b" stroke="#fca5a5" stroke-width="1.4"/>
+          <path d="M286,214 Q296,204 306,214 Z" fill="#fde047" stroke="#fff" stroke-width="1.2"/>
+          <path d="M334,214 Q344,204 354,214 Z" fill="#fde047" stroke="#fff" stroke-width="1.2"/>
+          <path d="M302,234 L344,230 L342,242 L300,244 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.4"/>
+          <circle cx="298" cy="304" r="6.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.4"/>
+          <circle cx="342" cy="304" r="6.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.4"/>
+          <ellipse cx="312" cy="356" rx="6" ry="9" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.4"/>
+          <ellipse cx="328" cy="356" rx="6" ry="9" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.4"/>
+        </g>
       `;
 
     case 'FLOWER':
       return `
-        <!-- Stem & Receptacle -->
-        <rect x="313" y="305" width="14" height="65" rx="4" fill="#15803d"/>
-        <!-- Sepals -->
-        <path d="M312,306 L264,318 L286,294 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
-        <path d="M328,306 L376,318 L354,294 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
-        <!-- Vibrant Petals -->
-        <path d="M300,295 C224,265 212,145 278,118 C296,155 304,225 306,295 Z" fill="#f43f5e" fill-opacity="0.82" stroke="#fecdd3" stroke-width="2"/>
-        <path d="M340,295 C416,265 428,145 362,118 C344,155 336,225 334,295 Z" fill="#f43f5e" fill-opacity="0.82" stroke="#fecdd3" stroke-width="2"/>
-        <!-- Stamens (Filaments + Anthers) -->
-        <path d="M304,230 Q268,165 256,116" fill="none" stroke="#fef08a" stroke-width="3"/>
-        <ellipse cx="255" cy="112" rx="9" ry="6" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
-        <path d="M336,230 Q372,165 384,116" fill="none" stroke="#fef08a" stroke-width="3"/>
-        <ellipse cx="385" cy="112" rx="9" ry="6" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
-        <!-- Central Pistil (Stigma, Style, Ovary, Ovule) -->
-        <path d="M302,64 C302,54 338,54 338,64 C338,74 328,76 327,86 L327,218 C352,232 356,282 320,298 C284,282 288,232 313,218 L313,86 C312,76 302,74 302,64 Z" fill="#fb923c" stroke="#ffedd5" stroke-width="2.2"/>
-        <!-- Ovule & Female Egg Cell inside Ovary -->
-        <ellipse cx="320" cy="260" rx="16" ry="24" fill="#fde047" stroke="#9a3412" stroke-width="1.8"/>
-        <circle cx="320" cy="266" r="5" fill="#dc2626"/>
-        <!-- Pollen Grain & Growing Pollen Tube -->
-        <circle cx="320" cy="56" r="6" fill="#facc15" stroke="#7c2d12" stroke-width="1.5"/>
-        <path id="pollenTubePath" d="M320,62 L320,256" fill="none" stroke="#7c2d12" stroke-width="3" stroke-dasharray="4,2"/>
+        <!-- STEP 1: Stem, Sepals, Petals & Central Pistil Outline -->
+        <g class="art-layer draw-step-1">
+          <rect x="313" y="305" width="14" height="65" rx="4" fill="#15803d"/>
+          <path d="M312,306 L264,318 L286,294 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
+          <path d="M328,306 L376,318 L354,294 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
+          <path d="M300,295 C224,265 212,145 278,118 C296,155 304,225 306,295 Z" fill="#f43f5e" fill-opacity="0.82" stroke="#fecdd3" stroke-width="2"/>
+          <path d="M340,295 C416,265 428,145 362,118 C344,155 336,225 334,295 Z" fill="#f43f5e" fill-opacity="0.82" stroke="#fecdd3" stroke-width="2"/>
+          <path d="M302,64 C302,54 338,54 338,64 C338,74 328,76 327,86 L327,218 C352,232 356,282 320,298 C284,282 288,232 313,218 L313,86 C312,76 302,74 302,64 Z" fill="#fb923c" stroke="#ffedd5" stroke-width="2.2"/>
+        </g>
+        <!-- STEP 2: Stamens (Anthers + Filaments), Ovule, Egg Cell & Pollen Tube -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <path d="M304,230 Q268,165 256,116" fill="none" stroke="#fef08a" stroke-width="3"/>
+          <ellipse cx="255" cy="112" rx="9" ry="6" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+          <path d="M336,230 Q372,165 384,116" fill="none" stroke="#fef08a" stroke-width="3"/>
+          <ellipse cx="385" cy="112" rx="9" ry="6" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+          <ellipse cx="320" cy="260" rx="16" ry="24" fill="#fde047" stroke="#9a3412" stroke-width="1.8"/>
+          <circle cx="320" cy="266" r="5" fill="#dc2626"/>
+          <circle cx="320" cy="56" r="6" fill="#facc15" stroke="#7c2d12" stroke-width="1.5"/>
+          <path id="pollenTubePath" d="M320,62 L320,256" fill="none" stroke="#7c2d12" stroke-width="3" stroke-dasharray="4,2"/>
+        </g>
         ${showFlow ? `
           <circle r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1.4">
             <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#pollenTubePath"/></animateMotion>
@@ -2847,37 +3063,33 @@ function getDiagramBaseSVG(diagId, showFlow) {
 
     case 'REPRO_HUMAN':
       return `
-        <!-- Left Panel: Male Reproductive System -->
-        <rect x="136" y="42" width="174" height="314" rx="14" fill="rgba(30,58,138,0.26)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
-        <text x="223" y="60" font-size="10.5" font-weight="800" fill="#7dd3fc" text-anchor="middle">(a) नर जनन तंत्र / Male</text>
-        <!-- Urinary Bladder -->
-        <ellipse cx="222" cy="128" rx="24" ry="20" fill="#eab308" stroke="#fef08a" stroke-width="1.6"/>
-        <!-- Seminal Vesicle & Prostate -->
-        <ellipse cx="206" cy="154" rx="9" ry="6" fill="#f97316"/>
-        <ellipse cx="218" cy="166" rx="11" ry="8" fill="#fb7185" stroke="#fff" stroke-width="1.2"/>
-        <!-- Scrotum & Testis -->
-        <path d="M166,244 C160,285 174,306 188,302 C202,298 204,268 196,244" fill="rgba(253,186,116,0.3)" stroke="#fdba74" stroke-width="2"/>
-        <ellipse cx="182" cy="276" rx="11" ry="15" fill="#f59e0b" stroke="#fef08a" stroke-width="1.8"/>
-        <!-- Vas Deferens Loop -->
-        <path d="M182,260 C150,235 152,145 206,148" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-        <!-- Urethra & Penis -->
-        <path d="M222,148 L222,195 L276,262 L262,274 L212,210" fill="#fb7185" stroke="#fecdd3" stroke-width="1.8"/>
-        <line x1="220" y1="148" x2="268" y2="266" stroke="#fde047" stroke-width="2.5"/>
+        <!-- STEP 1: Outer Frames, Uterus & Scrotum/Penis Contours -->
+        <g class="art-layer draw-step-1">
+          <rect x="136" y="42" width="174" height="314" rx="14" fill="rgba(30,58,138,0.26)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+          <text x="223" y="60" font-size="10.5" font-weight="800" fill="#7dd3fc" text-anchor="middle">(a) नर जनन तंत्र / Male</text>
+          <path d="M166,244 C160,285 174,306 188,302 C202,298 204,268 196,244" fill="rgba(253,186,116,0.3)" stroke="#fdba74" stroke-width="2"/>
+          <path d="M222,148 L222,195 L276,262 L262,274 L212,210" fill="#fb7185" stroke="#fecdd3" stroke-width="1.8"/>
 
-        <!-- Right Panel: Female Reproductive System -->
-        <rect x="330" y="42" width="174" height="314" rx="14" fill="rgba(157,23,77,0.22)" stroke="rgba(244,114,182,0.45)" stroke-width="1.5"/>
-        <text x="417" y="60" font-size="10.5" font-weight="800" fill="#f9a8d4" text-anchor="middle">(b) मादा जनन तंत्र / Female</text>
-        <!-- Left & Right Ovaries -->
-        <ellipse cx="364" cy="162" rx="13" ry="9" fill="#facc15" stroke="#fff" stroke-width="1.6"/>
-        <ellipse cx="470" cy="162" rx="13" ry="9" fill="#facc15" stroke="#fff" stroke-width="1.6"/>
-        <!-- Oviducts / Fallopian Tubes -->
-        <path d="M358,146 C356,116 386,118 398,136" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
-        <path d="M476,146 C478,116 448,118 436,136" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
-        <!-- Uterus -->
-        <path d="M394,132 L440,132 L430,232 L404,232 Z" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/>
-        <!-- Cervix & Vagina -->
-        <rect x="408" y="232" width="18" height="22" rx="4" fill="#be123c" stroke="#fecdd3" stroke-width="1.5"/>
-        <rect x="406" y="254" width="22" height="68" rx="6" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.8"/>
+          <rect x="330" y="42" width="174" height="314" rx="14" fill="rgba(157,23,77,0.22)" stroke="rgba(244,114,182,0.45)" stroke-width="1.5"/>
+          <text x="417" y="60" font-size="10.5" font-weight="800" fill="#f9a8d4" text-anchor="middle">(b) मादा जनन तंत्र / Female</text>
+          <path d="M394,132 L440,132 L430,232 L404,232 Z" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/>
+          <rect x="408" y="232" width="18" height="22" rx="4" fill="#be123c" stroke="#fecdd3" stroke-width="1.5"/>
+          <rect x="406" y="254" width="22" height="68" rx="6" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.8"/>
+        </g>
+        <!-- STEP 2: Testes, Vas Deferens, Glands, Ovaries & Fallopian Tubes -->
+        <g class="art-layer draw-step-2 ${s2Cls}">
+          <ellipse cx="222" cy="128" rx="24" ry="20" fill="#eab308" stroke="#fef08a" stroke-width="1.6"/>
+          <ellipse cx="206" cy="154" rx="9" ry="6" fill="#f97316"/>
+          <ellipse cx="218" cy="166" rx="11" ry="8" fill="#fb7185" stroke="#fff" stroke-width="1.2"/>
+          <ellipse cx="182" cy="276" rx="11" ry="15" fill="#f59e0b" stroke="#fef08a" stroke-width="1.8"/>
+          <path d="M182,260 C150,235 152,145 206,148" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="220" y1="148" x2="268" y2="266" stroke="#fde047" stroke-width="2.5"/>
+
+          <ellipse cx="364" cy="162" rx="13" ry="9" fill="#facc15" stroke="#fff" stroke-width="1.6"/>
+          <ellipse cx="470" cy="162" rx="13" ry="9" fill="#facc15" stroke="#fff" stroke-width="1.6"/>
+          <path d="M358,146 C356,116 386,118 398,136" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+          <path d="M476,146 C478,116 448,118 436,136" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+        </g>
       `;
 
     default:
@@ -2886,12 +3098,15 @@ function getDiagramBaseSVG(diagId, showFlow) {
 }
 
 /* ================= 6. STATE, CAMERA ZOOM/PAN & UI RENDERING ================= */
-let activeMode = 'LABEL'; // 'EXPLORE' | 'LABEL' | 'QUIZ' | 'MATCH'
+let activeMode = 'STUDY'; // Starts directly on Tab 1: Diagram Study!
+let activeChapterFilter = 0; // 0 = All, 5 = Ch.5, 6 = Ch.6, 7 = Ch.7
 let activeDiagIdx = 0;
 let activeDeckKey = 'REPRO';
 
+let isPencilSketch = false;
+let sketchStep = 3; // 1 = Outline, 2 = Internal, 3 = Complete + Labels
 let liveAnimEnabled = true;
-let expLabelMode = 0; // 0: Name + Tag, 1: Name Only, 2: Clean Diagram
+let expLabelMode = 0; // 0: All Labels, 1: Pointers Only, 2: Clean Artwork
 
 let isPeekMode = false;
 let peekTimer = null;
@@ -2976,10 +3191,26 @@ function focusOnPoint(px, py, targetZoom = 2.0) {
   applyCameraViewBox();
 }
 
+function scrollDiagBar(delta) {
+  const bar = document.getElementById('diagramsBar');
+  bar.scrollBy({ left: delta, behavior: 'smooth' });
+}
+
+function setChapterFilter(chNum) {
+  activeChapterFilter = chNum;
+  const firstMatch = DIAGRAMS.findIndex(d => chNum === 0 || d.chNum === chNum);
+  if (firstMatch !== -1 && (chNum !== 0 && DIAGRAMS[activeDiagIdx].chNum !== chNum)) {
+    loadDiagram(firstMatch);
+  } else {
+    updateAllUIText();
+  }
+}
+
 function renderDiagramTabs() {
   const bar = document.getElementById('diagramsBar');
   bar.innerHTML = '';
   DIAGRAMS.forEach((d, idx) => {
+    if (activeChapterFilter !== 0 && d.chNum !== activeChapterFilter) return;
     const btn = document.createElement('button');
     btn.className = 'diag-btn' +
       (idx === activeDiagIdx ? ' active' : '') +
@@ -3004,50 +3235,74 @@ function updateAllUIText() {
     ? `👋 स्वागत है, ${nm}! (नाम बदलें)`
     : `👋 Welcome, ${nm}! (Edit Name)`;
 
-  document.getElementById('modeExploreBtn').textContent = t.modeExplore;
-  document.getElementById('modeLabelBtn').textContent = t.modeLabel;
-  document.getElementById('modeQuizBtn').textContent = t.modeQuiz;
-  document.getElementById('modeMatchBtn').textContent = t.modeMatch;
+  document.getElementById('modeStudyLbl').textContent = t.modeStudy;
+  document.getElementById('modeLabelLbl').textContent = t.modeLabel;
+  document.getElementById('modeQuizLbl').textContent = t.modeQuiz;
+  document.getElementById('modeMatchLbl').textContent = t.modeMatch;
+
+  document.getElementById('pencilSketchLbl').textContent = isPencilSketch ? t.pencilOn : t.pencilOff;
+  document.getElementById('pencilSketchBtn').classList.toggle('sketch-active', isPencilSketch);
 
   document.getElementById('animFlowBtn').textContent = liveAnimEnabled
     ? (lang === 'hi' ? '⚡ लाइव प्रवाह: ON' : '⚡ Live Flow: ON')
     : (lang === 'hi' ? '⚡ लाइव प्रवाह: OFF' : '⚡ Live Flow: OFF');
   document.getElementById('animFlowBtn').classList.toggle('active', liveAnimEnabled);
 
-  const expModesHi = ['🏷️ सभी लेबल', '🏷️ तीर + बिंदु', '🏷️ साफ़ चित्र'];
-  const expModesEn = ['🏷️ All Labels', '🏷️ Pointers Only', '🏷️ Clean Artwork'];
+  const expModesHi = ['🏷️ सभी लेबल', '🏷️ तीर + बिंदु', '🏷️ खाली कॉपी अभ्यास'];
+  const expModesEn = ['🏷️ All Labels', '🏷️ Pointers Only', '🏷️ Blank Copy Practice'];
   document.getElementById('expLabelModeBtn').textContent = (lang === 'hi' ? expModesHi : expModesEn)[expLabelMode];
+
+  document.getElementById('stStep1').textContent = lang === 'hi' ? 'चरण 1: रूपरेखा' : 'Step 1: Outline';
+  document.getElementById('stStep2').textContent = lang === 'hi' ? 'चरण 2: आंतरिक भाग' : 'Step 2: Internal';
+  document.getElementById('stStep3').textContent = lang === 'hi' ? 'चरण 3: पूर्ण नामांकन' : 'Step 3: Full Labels';
+  [1, 2, 3].forEach(n => document.getElementById('stStep' + n).classList.toggle('active', sketchStep === n));
 
   document.getElementById('peekBtn').textContent = t.peekBtn;
   document.getElementById('hintBtn').textContent = t.hintBtn;
 
-  document.getElementById('deckReproBtn').textContent = lang === 'hi' ? '🧬 अलैंगिक जनन (Ch.7)' : '🧬 Asexual Repro (Ch.7)';
-  document.getElementById('deckHormoneBtn').textContent = lang === 'hi' ? '🧪 हार्मोन (Ch.6)' : '🧪 Hormones (Ch.6)';
-  document.getElementById('deckEnzymeBtn').textContent = lang === 'hi' ? '⚗️ एंजाइम व श्वसन (Ch.5)' : '⚗️ Enzymes & Resp. (Ch.5)';
+  document.getElementById('chAllBtn').textContent = lang === 'hi' ? 'सभी (10)' : 'All (10)';
+  document.getElementById('chAllBtn').classList.toggle('active', activeChapterFilter === 0);
+  document.getElementById('ch5Btn').classList.toggle('active', activeChapterFilter === 5);
+  document.getElementById('ch6Btn').classList.toggle('active', activeChapterFilter === 6);
+  document.getElementById('ch7Btn').classList.toggle('active', activeChapterFilter === 7);
+
+  document.getElementById('deckReproBtn').textContent = lang === 'hi' ? 'अलैंगिक जनन (Ch.7)' : 'Asexual Repro (Ch.7)';
+  document.getElementById('deckHormoneBtn').textContent = lang === 'hi' ? 'हार्मोन (Ch.6)' : 'Hormones (Ch.6)';
+  document.getElementById('deckEnzymeBtn').textContent = lang === 'hi' ? 'एंजाइम व श्वसन (Ch.5)' : 'Enzymes & Resp. (Ch.5)';
   document.getElementById('deckReproBtn').classList.toggle('active', activeDeckKey === 'REPRO');
   document.getElementById('deckHormoneBtn').classList.toggle('active', activeDeckKey === 'HORMONES');
   document.getElementById('deckEnzymeBtn').classList.toggle('active', activeDeckKey === 'ENZYMES');
 
-  const isExp = activeMode === 'EXPLORE';
+  const isStd = activeMode === 'STUDY';
   const isLbl = activeMode === 'LABEL';
   const isQiz = activeMode === 'QUIZ';
   const isMch = activeMode === 'MATCH';
 
-  document.getElementById('animFlowBtn').style.display = isExp ? 'inline-flex' : 'none';
-  document.getElementById('expLabelModeBtn').style.display = isExp ? 'inline-flex' : 'none';
+  document.getElementById('pencilSketchBtn').style.display = isStd ? 'inline-flex' : 'none';
+  document.getElementById('animFlowBtn').style.display = (isStd && !isPencilSketch) ? 'inline-flex' : 'none';
+  document.getElementById('expLabelModeBtn').style.display = isStd ? 'inline-flex' : 'none';
   document.getElementById('peekBtn').style.display = isLbl ? 'inline-flex' : 'none';
   document.getElementById('hintBtn').style.display = (isLbl || isQiz) ? 'inline-flex' : 'none';
+
+  ['chAllBtn', 'ch5Btn', 'ch6Btn', 'ch7Btn'].forEach(id => {
+    document.getElementById(id).style.display = isMch ? 'none' : 'inline-flex';
+  });
 
   document.getElementById('deckReproBtn').style.display = isMch ? 'inline-flex' : 'none';
   document.getElementById('deckHormoneBtn').style.display = isMch ? 'inline-flex' : 'none';
   document.getElementById('deckEnzymeBtn').style.display = isMch ? 'inline-flex' : 'none';
 
-  document.getElementById('diagramsBar').style.display = isMch ? 'none' : 'flex';
+  document.getElementById('diagramsNavWrap').style.display = isMch ? 'none' : 'flex';
   document.getElementById('zoomControls').style.display = isMch ? 'none' : 'flex';
   svgEl.style.display = isMch ? 'none' : 'block';
   matchBoxEl.classList.toggle('active', isMch);
 
-  document.getElementById('modeExploreBtn').classList.toggle('active', isExp);
+  const showSketchUI = isStd && isPencilSketch;
+  stageEl.classList.toggle('pencil-mode', showSketchUI);
+  svgEl.classList.toggle('sketch-svg', showSketchUI);
+  document.getElementById('sketchStepBar').classList.toggle('show', showSketchUI);
+
+  document.getElementById('modeStudyBtn').classList.toggle('active', isStd);
   document.getElementById('modeLabelBtn').classList.toggle('active', isLbl);
   document.getElementById('modeQuizBtn').classList.toggle('active', isQiz);
   document.getElementById('modeMatchBtn').classList.toggle('active', isMch);
@@ -3063,6 +3318,29 @@ function updateAllUIText() {
   renderDiagramTabs();
 }
 
+function togglePencilSketch() {
+  initAudio();
+  isPencilSketch = !isPencilSketch;
+  sketchStep = 3;
+  playSound('pop');
+  updateAllUIText();
+  renderDiagramSVG();
+  renderBottomPanel();
+  if (isPencilSketch) {
+    setBanner(UI_TEXT[lang].sketchReady);
+  } else {
+    setBanner(UI_TEXT[lang].studyReady);
+  }
+}
+
+function setSketchStep(stepNum) {
+  initAudio();
+  sketchStep = stepNum;
+  playSound('pop');
+  updateAllUIText();
+  renderDiagramSVG();
+}
+
 function toggleLang() {
   lang = lang === 'hi' ? 'en' : 'hi';
   safeSet(KEY_LANG, lang);
@@ -3074,7 +3352,7 @@ function toggleLang() {
   } else {
     renderDiagramSVG();
     renderBottomPanel();
-    if (activeMode === 'EXPLORE') setBanner(UI_TEXT[lang].exploreReady);
+    if (activeMode === 'STUDY') setBanner(isPencilSketch ? UI_TEXT[lang].sketchReady : UI_TEXT[lang].studyReady);
     else if (activeMode === 'LABEL' && !isPeekMode) setBanner(UI_TEXT[lang].labelReady);
     else if (activeMode === 'QUIZ') updateQuizBanner();
   }
@@ -3107,6 +3385,7 @@ function setMode(mode) {
   initAudio();
   stopSpeech();
   activeMode = mode;
+  if (mode !== 'STUDY') isPencilSketch = false;
   updateAllUIText();
   if (mode === 'MATCH') {
     loadMatchArena(activeDeckKey);
@@ -3127,6 +3406,7 @@ function loadDiagram(idx) {
   hintLabelId = null;
   selectedExploreId = diag.labels[0].id;
   traySearchQuery = '';
+  sketchStep = 3;
   sessionAttempts = 0;
   sessionCorrect = 0;
   sessionStars = 0;
@@ -3140,12 +3420,12 @@ function loadDiagram(idx) {
   resetZoom();
   updateAllUIText();
 
-  if (activeMode === 'EXPLORE') {
+  if (activeMode === 'STUDY') {
     isPeekMode = false;
     updateProgressUI();
     renderDiagramSVG();
     renderBottomPanel();
-    setBanner(UI_TEXT[lang].exploreReady);
+    setBanner(isPencilSketch ? UI_TEXT[lang].sketchReady : UI_TEXT[lang].studyReady);
     return;
   }
 
@@ -3240,18 +3520,18 @@ function updateProgressUI() {
   const diag = DIAGRAMS[activeDiagIdx];
   let pct = 0;
 
-  if (activeMode === 'EXPLORE') {
-    pill.textContent = `📖 ${diag.ch} (${diag.labels.length})`;
+  if (activeMode === 'STUDY') {
+    pill.textContent = `${diag.ch} (${diag.labels.length})`;
     pct = 100;
   } else if (activeMode === 'LABEL') {
-    pill.textContent = `🏷️ ${placedIds.size} / ${diag.labels.length}`;
+    pill.textContent = `${placedIds.size} / ${diag.labels.length}`;
     pct = (placedIds.size / diag.labels.length) * 100;
   } else if (activeMode === 'QUIZ') {
-    pill.textContent = `🧠 ${Math.min(quizIdx, quizQueue.length)} / ${quizQueue.length}`;
+    pill.textContent = `${Math.min(quizIdx, quizQueue.length)} / ${quizQueue.length}`;
     pct = (quizIdx / quizQueue.length) * 100;
   } else {
     const total = MATCH_DECKS[activeDeckKey].pairs.length;
-    pill.textContent = `🔬 ${matchedPairIds.size} / ${total}`;
+    pill.textContent = `${matchedPairIds.size} / ${total}`;
     pct = (matchedPairIds.size / total) * 100;
   }
   bar.style.width = `${Math.min(100, Math.round(pct))}%`;
@@ -3260,21 +3540,19 @@ function updateProgressUI() {
 /* ================= 7. SVG DIAGRAM & POINTER RENDERER ================= */
 function renderDiagramSVG() {
   const diag = DIAGRAMS[activeDiagIdx];
-  const showAnim = activeMode === 'EXPLORE' && liveAnimEnabled && diag.hasAnim;
+  const isSketch = activeMode === 'STUDY' && isPencilSketch;
+  const showAnim = activeMode === 'STUDY' && !isSketch && liveAnimEnabled && diag.hasAnim;
+  const stepLimit = isSketch ? sketchStep : 3;
 
   let svgHTML = `
-    <defs>
-      <filter id="glowShadow" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.75"/>
-      </filter>
-    </defs>
-    <!-- Subtle Grid Backdrop -->
-    <rect x="148" y="34" width="344" height="346" rx="18" fill="rgba(15, 23, 42, 0.55)" stroke="rgba(56, 189, 248, 0.28)" stroke-width="1.5"/>
-    ${getDiagramBaseSVG(diag.id, showAnim)}
+    <rect x="148" y="34" width="344" height="346" rx="18" fill="rgba(15, 23, 42, 0.55)" stroke="rgba(56, 189, 248, 0.28)" stroke-width="1.5" class="backdrop-card"/>
+    ${getDiagramBaseSVG(diag.id, showAnim, stepLimit)}
   `;
 
-  // Render Pointer Lines, Target Dots & Label Slot Boxes
-  if (!(activeMode === 'EXPLORE' && expLabelMode === 2)) {
+  // In Pencil Sketch Steps 1 & 2, hide pointers so students focus on drawing the shape first!
+  const hidePointersForStep = isSketch && sketchStep < 3;
+
+  if (!hidePointersForStep && !(activeMode === 'STUDY' && expLabelMode === 2)) {
     diag.labels.forEach(lbl => {
       const isLeft = lbl.side === 'L';
       const boxW = 128;
@@ -3286,39 +3564,37 @@ function renderDiagramSVG() {
 
       const isPlaced = placedIds.has(lbl.id);
       const isRevealed =
-        (activeMode === 'EXPLORE' && expLabelMode === 0) ||
+        (activeMode === 'STUDY' && expLabelMode === 0) ||
         (activeMode === 'LABEL' && (isPeekMode || isPlaced)) ||
         (activeMode === 'QUIZ' && isPlaced);
 
       const isHinted = hintLabelId === lbl.id;
-      const isExpSelected = activeMode === 'EXPLORE' && selectedExploreId === lbl.id;
+      const isExpSelected = activeMode === 'STUDY' && selectedExploreId === lbl.id;
 
-      let boxFill = 'rgba(15, 23, 42, 0.92)';
-      let boxStroke = '#38bdf8';
+      let boxFill = isSketch ? 'rgba(255,255,255,0.9)' : 'rgba(15, 23, 42, 0.92)';
+      let boxStroke = isSketch ? '#334155' : '#38bdf8';
       if (isPlaced && (activeMode === 'LABEL' || activeMode === 'QUIZ')) {
         boxFill = '#15803d';
         boxStroke = '#86efac';
       } else if (isExpSelected) {
-        boxFill = '#b45309';
-        boxStroke = '#fde047';
-      } else if (activeMode === 'EXPLORE' && expLabelMode === 0) {
+        boxFill = isSketch ? '#fef08a' : '#b45309';
+        boxStroke = isSketch ? '#0f172a' : '#fde047';
+      } else if (activeMode === 'STUDY' && expLabelMode === 0 && !isSketch) {
         boxFill = 'rgba(30, 58, 138, 0.88)';
         boxStroke = '#60a5fa';
       }
 
       const displayText = isRevealed ? (lang === 'hi' ? lbl.hi : lbl.en) : '?';
-      const textCol = isRevealed ? '#ffffff' : '#fde047';
+      const textCol = isSketch ? '#0f172a' : (isRevealed ? '#ffffff' : '#fde047');
       const fontSize = displayText.length > 18 ? 9.4 : (displayText.length > 14 ? 10.2 : 11);
+      const lineStroke = isSketch ? '#1e293b' : (isHinted ? '#fde047' : '#94a3b8');
 
       svgHTML += `
         <g class="pointer-group" data-label-id="${lbl.id}">
-          <!-- Leader Line -->
-          <polyline points="${anchorX},${lbl.ly} ${midX},${lbl.ly} ${lbl.tx},${lbl.ty}" fill="none" stroke="${isHinted ? '#fde047' : '#94a3b8'}" stroke-width="${isHinted ? '2.4' : '1.6'}" stroke-dasharray="${isRevealed ? 'none' : '3,2'}"/>
-          <!-- Organ Target Hit Circle -->
-          <circle cx="${lbl.tx}" cy="${lbl.ty}" r="${activeMode === 'QUIZ' ? '9' : '5.5'}" fill="${isHinted ? '#f97316' : (isPlaced ? '#22c55e' : '#fde047')}" stroke="#0f172a" stroke-width="1.8" style="cursor:pointer;" class="slot-target" data-label-id="${lbl.id}"/>
-          ${!(activeMode === 'EXPLORE' && expLabelMode === 1) ? `
-            <!-- Label Slot Box -->
-            <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="8" fill="${boxFill}" stroke="${boxStroke}" stroke-width="${isHinted ? '2.5' : '1.6'}" class="slot-box ${isHinted ? 'hint-glow' : ''}" data-label-id="${lbl.id}"/>
+          <polyline points="${anchorX},${lbl.ly} ${midX},${lbl.ly} ${lbl.tx},${lbl.ty}" fill="none" stroke="${lineStroke}" stroke-width="${isHinted ? '2.4' : '1.6'}" stroke-dasharray="${isRevealed ? 'none' : '3,2'}"/>
+          <circle cx="${lbl.tx}" cy="${lbl.ty}" r="${activeMode === 'QUIZ' ? '9' : '5'}" fill="${isSketch ? '#1e293b' : (isHinted ? '#f97316' : (isPlaced ? '#22c55e' : '#fde047'))}" stroke="${isSketch ? '#ffffff' : '#0f172a'}" stroke-width="1.6" style="cursor:pointer;" class="slot-target" data-label-id="${lbl.id}"/>
+          ${!(activeMode === 'STUDY' && expLabelMode === 1) ? `
+            <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="${isSketch ? '4' : '8'}" fill="${boxFill}" stroke="${boxStroke}" stroke-width="${isHinted ? '2.5' : '1.5'}" class="slot-box ${isHinted ? 'hint-glow' : ''}" data-label-id="${lbl.id}"/>
             <text x="${boxX + boxW / 2}" y="${lbl.ly + 4}" font-size="${fontSize}" font-weight="800" fill="${textCol}" text-anchor="middle" pointer-events="none">${displayText}</text>
           ` : ''}
         </g>
@@ -3328,7 +3604,6 @@ function renderDiagramSVG() {
 
   svgEl.innerHTML = svgHTML;
 
-  // Bind click events to slots & organ target dots
   svgEl.querySelectorAll('.slot-box, .slot-target').forEach(el => {
     el.addEventListener('click', (ev) => {
       ev.stopPropagation();
@@ -3343,8 +3618,8 @@ function handleSlotTap(lbl, ev) {
   if (mapPanState && mapPanState.moved) return;
   initAudio();
 
-  // 1. EXPLORE MODE
-  if (activeMode === 'EXPLORE') {
+  // 1. DIAGRAM STUDY MODE
+  if (activeMode === 'STUDY') {
     selectedExploreId = lbl.id;
     playSound('pop');
     renderDiagramSVG();
@@ -3426,8 +3701,8 @@ function updateQuizBanner() {
   const q = quizQueue[quizIdx];
   if (!q) return;
   setBanner(lang === 'hi'
-    ? `🧠 कार्य पहचानें व चित्र पर टैप करें: "${q.fnHi}"`
-    : `🧠 Identify & tap on diagram: "${q.fnEn}"`);
+    ? `कार्य पहचानें व चित्र पर टैप करें: "${q.fnHi}"`
+    : `Identify & tap on diagram: "${q.fnEn}"`);
 }
 
 /* ================= 8. BOTTOM PANEL RENDERER ================= */
@@ -3462,8 +3737,24 @@ function renderBottomPanel() {
     return;
   }
 
-  // EXPLORE MODE
-  if (activeMode === 'EXPLORE') {
+  // DIAGRAM STUDY MODE (Either Pencil Sketch Exam Tip OR Organ Function Card)
+  if (activeMode === 'STUDY') {
+    if (isPencilSketch) {
+      bottomEl.innerHTML = `
+        <div class="fact-card-strip sketch-tip-card">
+          <div class="fact-main">
+            <div class="fact-title-row">
+              <span class="fact-state-name">✏️ ${lang === 'hi' ? diag.hi : diag.en} — बोर्ड कॉपी ड्रॉइंग गाइड</span>
+              <span class="fact-cap-pill">${diag.ch}</span>
+            </div>
+            <div class="fact-body">${lang === 'hi' ? diag.tipHi : diag.tipEn}</div>
+          </div>
+          <button class="fact-speak-btn" onclick="speakSketchTip()">${UI_TEXT[lang].listenFn}</button>
+        </div>
+      `;
+      return;
+    }
+
     const lbl = diag.labels.find(l => l.id === selectedExploreId) || diag.labels[0];
     bottomEl.innerHTML = `
       <div class="fact-card-strip">
@@ -3490,7 +3781,7 @@ function renderBottomPanel() {
     bottomEl.innerHTML = `
       <div class="quiz-strip">
         <div class="quiz-q-col">
-          <div class="quiz-meta">🧠 ${lang === 'hi' ? `प्रश्न ${quizIdx + 1} / ${quizQueue.length}` : `Question ${quizIdx + 1} / ${quizQueue.length}`} • ${UI_TEXT[lang].quizTapHint}</div>
+          <div class="quiz-meta">${lang === 'hi' ? `प्रश्न ${quizIdx + 1} / ${quizQueue.length}` : `Question ${quizIdx + 1} / ${quizQueue.length}`} • ${UI_TEXT[lang].quizTapHint}</div>
           <div class="quiz-prompt">${lang === 'hi' ? q.fnHi : q.fnEn}</div>
         </div>
         <button class="fact-speak-btn" onclick="speakQuizPrompt()">🔊</button>
@@ -3576,6 +3867,12 @@ function speakExploreLabel() {
   speakText(`${lbl.hi}। ${lbl.fnHi}`, `${lbl.en}. ${lbl.fnEn}`, false);
 }
 
+function speakSketchTip() {
+  const diag = DIAGRAMS[activeDiagIdx];
+  initAudio();
+  speakText(diag.tipHi, diag.tipEn, false);
+}
+
 function speakQuizPrompt() {
   const q = quizQueue[quizIdx];
   if (!q) return;
@@ -3612,7 +3909,7 @@ function loadMatchArena(key) {
   updateProgressUI();
   renderMatchArena();
   renderBottomPanel();
-  setBanner(lang === 'hi' ? `🔬 ${deck.hi} — सही जोड़ी मिलाएँ!` : `🔬 ${deck.en} — Match the correct pairs!`);
+  setBanner(lang === 'hi' ? `${deck.hi} — सही जोड़ी मिलाएँ!` : `${deck.en} — Match the correct pairs!`);
 }
 
 function renderMatchArena() {
@@ -3681,13 +3978,13 @@ function selectMatchSide(side, id) {
 
 /* ================= 10. ZOOM/PAN + SCROLL-SAFE LABEL DRAG ENGINE ================= */
 stageEl.addEventListener('mousedown', (e) => {
-  if (activeMode === 'MATCH' || e.target.closest('.zoom-controls')) return;
+  if (activeMode === 'MATCH' || e.target.closest('.zoom-controls') || e.target.closest('#sketchStepBar')) return;
   mapPanState = { startX: e.clientX, startY: e.clientY, origDx: panOffset.dx, origDy: panOffset.dy, moved: false };
   stageEl.classList.add('panning');
 });
 
 stageEl.addEventListener('touchstart', (e) => {
-  if (activeMode === 'MATCH' || e.target.closest('.zoom-controls')) return;
+  if (activeMode === 'MATCH' || e.target.closest('.zoom-controls') || e.target.closest('#sketchStepBar')) return;
   if (e.touches.length === 2) {
     const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
     pinchState = { startDist: d, startZoom: zoomLevel };
@@ -3821,7 +4118,6 @@ function onPointerEnd(e) {
     return;
   }
 
-  // Hit-test exact slot box/dot under drop point OR SVG proximity
   let directHit = false;
   if (document.elementsFromPoint) {
     const hits = document.elementsFromPoint(dropX, dropY);
@@ -3932,7 +4228,7 @@ function showStageReportCard() {
     hintBox.style.display = 'none';
   }
 
-  const shareMsg = `🧬 *GYANU AI by Rishi Sir* — कक्षा 10 बायो-डायग्राम लैब\n\n🏆 विद्यार्थी: *${nm}*\n📘 मॉड्यूल: *${moduleName}*\n🎯 सटीकता: *${acc}%* | 🔥 बेस्ट कॉम्बो: *${bestStreak}x* | ⭐ कुल स्टार्स: *${totalStars}*\n\nआप भी NCERT कक्षा 10 जीवविज्ञान के चित्र व कार्य खेल-खेल में सीखें:\nhttps://10thsciencebiolab.vercel.app`;
+  const shareMsg = `*GYANU AI by Rishi Sir* — कक्षा 10 बायो-डायग्राम लैब\n\n🏆 विद्यार्थी: *${nm}*\n📘 मॉड्यूल: *${moduleName}*\n🎯 सटीकता: *${acc}%* | 🔥 बेस्ट कॉम्बो: *${bestStreak}x* | ⭐ कुल स्टार्स: *${totalStars}*\n\nआप भी NCERT कक्षा 10 जीवविज्ञान के चित्र, पेंसिल स्केच व कार्य खेल-खेल में सीखें:\nhttps://10thsciencebiolab.vercel.app`;
   document.getElementById('repShareLink').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
 
   document.getElementById('reportModal').classList.add('open');
@@ -3972,6 +4268,7 @@ function startApp() {
   }
   document.getElementById('startOverlay').style.display = 'none';
   resizeConfetti();
+  activeMode = 'STUDY'; // Always start on Tab 1: Diagram Study
   updateAllUIText();
   loadDiagram(0);
 }
